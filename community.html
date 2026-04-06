@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"/><script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Community — CareerOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1524;--card:#161d2e;--card2:#1c2438;--border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--font:'Outfit',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+.page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ph{font-size:24px;font-weight:800}
+.ps{font-size:13px;color:var(--text2);margin-top:3px}
+.ask-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:9px 20px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font)}
+.layout{display:grid;grid-template-columns:1fr 270px;gap:20px}
+.channels{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+.ch{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer}
+.ch.active{background:var(--accent);color:#0a0e1a;border-color:var(--accent)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;transition:all .2s}
+.qc:hover{border-color:rgba(0,212,255,.3)}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.qauthor{font-size:13px;font-weight:700}
+.qtime{font-size:11px;color:var(--text3)}
+.pinbadge{font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.3);margin-left:8px}
+.qtit{font-size:14.5px;font-weight:600;margin-bottom:5px;cursor:pointer;line-height:1.4}
+.qtit:hover{color:var(--accent)}
+.qbody{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:8px}
+.qtags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.qtag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--card2);color:var(--text2);border:1px solid var(--border)}
+.qactions{display:flex;gap:6px;align-items:center}
+.abtn{background:none;border:none;color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:7px;transition:all .2s;font-family:var(--font)}
+.abtn:hover{background:var(--card2);color:var(--text)}
+.abtn.voted{color:var(--accent)}
+.replies{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.replies.open{display:block}
+.reply{display:flex;gap:9px;margin-bottom:9px}
+.rav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.rbox{background:var(--bg2);border-radius:9px;padding:9px 13px;flex:1}
+.rauth{font-size:12px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.rtext{font-size:13px;color:var(--text2);line-height:1.6;white-space:pre-wrap}
+.rcode{background:var(--bg);border-radius:7px;padding:9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#7dd3fc;margin-top:7px;overflow-x:auto}
+.rtime{font-size:10px;color:var(--text3);margin-left:auto}
+.rinpwrap{display:flex;gap:7px;margin-top:10px;align-items:flex-end}
+.rinp{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:9px 13px;color:var(--text);font-size:13px;outline:none;resize:none;font-family:var(--font);min-height:38px;max-height:90px;line-height:1.5}
+.rinp:focus{border-color:var(--accent)}
+.sendbtn{width:36px;height:36px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;font-size:14px;flex-shrink:0}
+.side-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.side-tit{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.onl{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.onlav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;position:relative}
+.dot{position:absolute;bottom:0;right:0;width:7px;height:7px;border-radius:50%;background:var(--accent3);border:1px solid var(--bg2)}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)}
+.stat-row:last-child{border:none}
+.statv{font-weight:700;color:var(--accent)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.active{opacity:1;pointer-events:all}
+.mbox{background:var(--bg2);border:1px solid var(--border);border-radius:18px;width:100%;max-width:580px;max-height:88vh;overflow-y:auto}
+.mhead{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2)}
+.mtit{font-size:16px;font-weight:800}
+.mx{background:var(--card2);border:none;color:var(--text2);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:16px;font-family:var(--font)}
+.mbody{padding:20px}
+.fg{margin-bottom:14px}
+.fl{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:block}
+.fi{width:100%;padding:9px 13px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;outline:none;font-family:var(--font)}
+.fi:focus{border-color:var(--accent)}
+.sub{width:100%;padding:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer;font-family:var(--font)}
+@media(max-width:768px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">C</div><span class="logo-text">CareerOS</span></a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a><a href="learn.html">📚 Learn</a>
+    <a href="aptitude.html">🧮 Aptitude</a><a href="coding.html">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a><a href="blogs.html">✍️ Blogs</a>
+    <a href="community.html" class="active">💬 Community</a>
+    <a href="resume.html">📄 Resume</a><a href="chatbot.html">🤖 AI</a>
+  </div>
+  <button class="nav-cta" onclick="openAsk()">❓ Ask Question</button>
+</nav>
+<div class="wrap">
+  <div class="page-hdr">
+    <div><div class="ph">💬 Community Forum</div><div class="ps">Ask questions · Pin important posts · Threaded replies · Upvote answers</div></div>
+    <button class="ask-btn" onclick="openAsk()">❓ Ask a Question</button>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="channels">
+        <button class="ch active" onclick="setCh('all',this)">🌐 All</button>
+        <button class="ch" onclick="setCh('dsa',this)">🌳 DSA</button>
+        <button class="ch" onclick="setCh('aptitude',this)">🧮 Aptitude</button>
+        <button class="ch" onclick="setCh('java',this)">☕ Java</button>
+        <button class="ch" onclick="setCh('placement',this)">🏢 Placement</button>
+        <button class="ch" onclick="setCh('resume',this)">📄 Resume</button>
+        <button class="ch" onclick="setCh('career',this)">🎯 Career</button>
+      </div>
+      <div id="feed"></div>
+    </div>
+    <div>
+      <div class="side-card">
+        <div class="side-tit">🟢 Online Now</div>
+        <div id="online"></div>
+      </div>
+      <div class="side-card">
+        <div class="side-tit">📊 Community Stats</div>
+        <div class="stat-row"><span>Members</span><span class="statv">12,847</span></div>
+        <div class="stat-row"><span>Questions</span><span class="statv">4,231</span></div>
+        <div class="stat-row"><span>Answers</span><span class="statv">18,503</span></div>
+        <div class="stat-row"><span>Active Today</span><span class="statv">342</span></div>
+      </div>
+      <div class="side-card">
+        <div class="side-tit">🔥 Hot Topics</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text2)">
+          <div>🌳 TCS NQT Coding 2025</div>
+          <div>🧮 Percentage Shortcuts</div>
+          <div>☕ Spring Boot Annotations</div>
+          <div>📄 Resume for Freshers</div>
+          <div>🏢 Infosys SP vs DSE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Ask Modal -->
+<div class="mo" id="askMo"><div class="mbox">
+  <div class="mhead"><div class="mtit">❓ Ask a Question</div><button class="mx" onclick="document.getElementById('askMo').classList.remove('active')">✕</button></div>
+  <div class="mbody">
+    <div class="fg"><label class="fl">Question *</label><input class="fi" id="qt" placeholder="e.g. How to solve Two Sum efficiently?"/></div>
+    <div class="fg"><label class="fl">Details</label><textarea class="fi" id="qb" style="min-height:90px;resize:vertical" placeholder="Explain what you tried..."></textarea></div>
+    <div class="fg"><label class="fl">Category</label><select class="fi" id="qcat"><option value="dsa">DSA & Coding</option><option value="aptitude">Aptitude</option><option value="java">Java</option><option value="placement">Placement</option><option value="resume">Resume</option><option value="career">Career</option></select></div>
+    <div class="fg"><label class="fl">Your Name</label><input class="fi" id="qname" placeholder="Your name"/></div>
+    <button class="sub" onclick="submitQ()">🚀 Post Question</button>
+  </div>
+</div></div>
+<script>
+const AVC=['#7c3aed','#0891b2','#059669','#dc2626','#d97706','#2563eb','#9333ea','#0e7490'];
+const POSTS=[
+  {id:1,pinned:true,cat:'dsa',author:'Rahul S',av:'#7c3aed',time:'2h ago',votes:47,
+   title:'📌 [PINNED] TCS NQT 2025 Coding Questions — Share Your Experience',
+   body:'Community thread for TCS NQT 2025 coding questions. Share what appeared in your exam slot.',
+   tags:['TCS','NQT','Coding','2025'],
+   replies:[
+     {author:'Priya N',av:'#0891b2',time:'1h ago',text:'My slot Jan 15: Q1 = max sum non-adjacent elements. Q2 = string reversal keeping special chars.',code:'// Q1 - House Robber variant\nint rob(int[] a){\n  int p=0,c=0;\n  for(int n:a){int t=Math.max(c,p+n);p=c;c=t;}\n  return c;\n}'},
+     {author:'Amit K',av:'#059669',time:'45m ago',text:'My slot: Two pointer for sorted array sum + string compression. Medium level. Java got full marks.'},
+     {author:'Sneha R',av:'#dc2626',time:'30m ago',text:'Pro tip: Submit even partial solution. TCS gives marks per test case. I got 2/10 for Q2 and still cleared!'}
+   ]},
+  {id:2,pinned:false,cat:'aptitude',author:'Deepa M',av:'#d97706',time:'4h ago',votes:31,
+   title:'Struggling with Time & Work — LCM method help needed',
+   body:'I always take too long on T&W problems. Can someone explain the LCM method step by step?',
+   tags:['Aptitude','Time-Work','Shortcut'],
+   replies:[
+     {author:'Kavitha S',av:'#9333ea',time:'3h ago',text:'LCM method is super easy:\n1. LCM of all days = total work units\n2. Each person rate = LCM / days\n3. Combined rate = sum of rates\n4. Days together = LCM / combined rate',code:'// A=12 days, B=18 days\nLCM(12,18) = 36 total work\nA = 3 units/day\nB = 2 units/day\nTogether = 5/day → 36/5 = 7.2 days ✓'},
+     {author:'Ravi K',av:'#0e7490',time:'2h ago',text:'Also remember: if A is 3x efficient as B and B takes 12 days → A takes 4 days. Together = 4×12/(4+12) = 3 days.'}
+   ]},
+  {id:3,pinned:false,cat:'java',author:'Arjun D',av:'#2563eb',time:'6h ago',votes:28,
+   title:'@Component vs @Service vs @Repository — what\'s the actual difference?',
+   body:'I know all three are stereotypes but interview keeps asking for practical differences.',
+   tags:['Java','Spring Boot','Annotations'],
+   replies:[
+     {author:'Priya N',av:'#0891b2',time:'5h ago',text:'Key difference is @Repository: it adds exception translation — converts database-specific exceptions (like SQLExceptions) to Spring\'s DataAccessException hierarchy.',code:'@Component  // generic managed bean\n@Service    // business logic layer\n@Repository // data access: adds exception translation!'}
+   ]},
+  {id:4,pinned:false,cat:'placement',author:'Sneha K',av:'#dc2626',time:'8h ago',votes:55,
+   title:'Infosys SP vs DSE — which to choose? Need advice',
+   body:'Got both Infosys SP (3.6 LPA) and DSE (5 LPA). DSE pay is better but heard SP has better culture. What should I choose?',
+   tags:['Infosys','SP','DSE','Package'],
+   replies:[
+     {author:'Rahul S',av:'#7c3aed',time:'7h ago',text:'Go DSE without thinking. The 1.4 LPA difference compounds hugely. DSE = digital roles (cloud, AI, data). SP = mostly legacy maintenance.'},
+     {author:'Vikram P',av:'#9333ea',time:'6h ago',text:'Chose DSE last year — best decision. Better tech, better projects, faster growth. Work culture difference is negligible. Always pick higher pay + better tech as fresher.'}
+   ]},
+  {id:5,pinned:false,cat:'resume',author:'Kavitha S',av:'#9333ea',time:'10h ago',votes:19,
+   title:'Should I put 7.2 CGPA on resume? Will it hurt my application?',
+   body:'My CGPA is 7.2 from a tier-3 college. Should I mention it for TCS/Infosys applications?',
+   tags:['Resume','CGPA','TCS'],
+   replies:[
+     {author:'Arjun D',av:'#2563eb',time:'9h ago',text:'TCS cutoff = 6.5 CGPA. 7.2 clears it. ALWAYS include it — NOT including it looks like you\'re hiding something and ATS flags incomplete resumes.'},
+     {author:'Ravi K',av:'#0e7490',time:'8h ago',text:'7.2 is fine. Focus on making your Projects section strong with quantified achievements. HR cares more about what you built once you\'re above 7.0.'}
+   ]},
+  {id:6,pinned:false,cat:'dsa',author:'Ravi K',av:'#0e7490',time:'12h ago',votes:38,
+   title:'Trees vs Graphs — which DSA topic to prioritize for placements?',
+   body:'Limited time (2 weeks). Should I focus on Trees or Graphs? Which appears more in campus placements?',
+   tags:['DSA','Trees','Graphs','Priority'],
+   replies:[
+     {author:'Amit K',av:'#059669',time:'11h ago',text:'Service companies (TCS/Infosys/Wipro): Trees >> Graphs. Focus on BFS/DFS traversal, inorder, LCA, height, diameter, path sum.',code:'// Most asked: BFS Level Order\nvoid bfs(TreeNode root){\n  Queue<TreeNode> q=new LinkedList<>();\n  q.offer(root);\n  while(!q.isEmpty()){\n    TreeNode n=q.poll();\n    // process n\n    if(n.left!=null)q.offer(n.left);\n    if(n.right!=null)q.offer(n.right);\n  }\n}'},
+     {author:'Sneha R',av:'#dc2626',time:'10h ago',text:'2-week plan: Week1 = Arrays + Strings + Trees. Week2 = LinkedList + Stack/Queue + Basic Graph. Covers ~80% of service company questions.'}
+   ]}
+];
+
+let allPosts=[...JSON.parse(localStorage.getItem('commPosts')||'[]'),...POSTS];
+let curCh='all';
+
+function setCh(ch,btn){curCh=ch;document.querySelectorAll('.ch').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+
+function render(){
+  const list=allPosts.filter(p=>curCh==='all'||p.cat===curCh);
+  const pinned=list.filter(p=>p.pinned);
+  const normal=list.filter(p=>!p.pinned).sort((a,b)=>b.votes-a.votes);
+  const feed=document.getElementById('feed');
+  feed.innerHTML=[...pinned,...normal].map(p=>`<div class="qc" id="post-${p.id}">
+    <div class="qtop"><div class="qav" style="background:${p.av}">${p.author.charAt(0)}</div>
+      <div><div class="qauthor">${p.author}${p.pinned?'<span class="pinbadge">📌 Pinned</span>':''}</div><div class="qtime">${p.time} · ${p.cat.toUpperCase()}</div></div></div>
+    <div class="qtit" onclick="toggleReplies(${p.id})">${p.title}</div>
+    ${p.body?`<div class="qbody">${p.body}</div>`:''}
+    <div class="qtags">${p.tags.map(t=>`<span class="qtag">${t}</span>`).join('')}</div>
+    <div class="qactions">
+      <button class="abtn" onclick="vote(${p.id},this)">⬆ ${p.votes} Upvotes</button>
+      <button class="abtn ${p.replies.length?'answered':''}">💬 ${p.replies.length} Replies</button>
+      <button class="abtn" onclick="togglePin(${p.id})">📌 ${p.pinned?'Unpin':'Pin'}</button>
+      <button class="abtn" onclick="toggleReplies(${p.id})">↩ Reply</button>
+    </div>
+    <div class="replies" id="rep-${p.id}">
+      ${p.replies.map(r=>`<div class="reply"><div class="rav" style="background:${r.av}">${r.author.charAt(0)}</div>
+        <div class="rbox"><div class="rauth">${r.author}<span class="rtime">${r.time}</span></div>
+          <div class="rtext">${r.text}</div>${r.code?`<pre class="rcode">${r.code}</pre>`:''}</div></div>`).join('')}
+      <div class="rinpwrap">
+        <textarea class="rinp" id="ri-${p.id}" placeholder="Write a reply..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px'"></textarea>
+        <button class="sendbtn" onclick="sendReply(${p.id})">➤</button>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function toggleReplies(id){const el=document.getElementById('rep-'+id);el.classList.toggle('open');if(el.classList.contains('open'))document.getElementById('ri-'+id)?.focus();}
+function vote(id,btn){const p=allPosts.find(x=>x.id===id);if(!p)return;if(!btn.classList.contains('voted')){p.votes++;btn.classList.add('voted');}else{p.votes--;btn.classList.remove('voted');}btn.textContent='⬆ '+p.votes+' Upvotes';}
+function togglePin(id){const p=allPosts.find(x=>x.id===id);if(!p)return;p.pinned=!p.pinned;render();}
+function sendReply(id){
+  const inp=document.getElementById('ri-'+id);const text=inp.value.trim();if(!text)return;
+  const p=allPosts.find(x=>x.id===id);if(!p)return;
+  p.replies.push({author:'You',av:'#00d4ff',time:'Just now',text,code:''});
+  inp.value='';render();const el=document.getElementById('rep-'+id);if(el)el.classList.add('open');
+}
+function openAsk(){document.getElementById('askMo').classList.add('active');}
+function submitQ(){
+  const title=document.getElementById('qt').value.trim();
+  const body=document.getElementById('qb').value.trim();
+  const cat=document.getElementById('qcat').value;
+  const name=document.getElementById('qname').value.trim()||'Anonymous';
+  if(!title){alert('Enter a question title.');return;}
+  const cols=['#7c3aed','#0891b2','#059669','#dc2626','#d97706','#2563eb'];
+  const nq={id:Date.now(),pinned:false,cat,author:name,av:cols[Math.floor(Math.random()*cols.length)],time:'Just now',votes:0,title,body,tags:[cat],replies:[]};
+  const stored=JSON.parse(localStorage.getItem('commPosts')||'[]');
+  stored.unshift(nq);localStorage.setItem('commPosts',JSON.stringify(stored));
+  allPosts.unshift(nq);
+  document.getElementById('askMo').classList.remove('active');
+  document.getElementById('qt').value='';document.getElementById('qb').value='';document.getElementById('qname').value='';
+  render();alert('✅ Question posted!');
+}
+const ONLINE=[{n:'Rahul S',c:'#7c3aed'},{n:'Priya N',c:'#0891b2'},{n:'Amit K',c:'#059669'},{n:'Sneha R',c:'#dc2626'},{n:'Kavitha S',c:'#9333ea'}];
+document.getElementById('online').innerHTML=ONLINE.map(u=>`<div class="onl"><div class="onlav" style="background:${u.c}">${u.n.charAt(0)}<span class="dot"></span></div>${u.n}</div>`).join('');
+document.querySelectorAll('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');}));
+render();
+</script>
+</body></html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Learn – CareerOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1524;--bg3:#141929;--card:#161d2e;--card2:#1c2438;--border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 20px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:opacity .2s}
+
+/* LAYOUT */
+.learn-layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:280px;background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;flex-shrink:0}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.sb-section{margin-bottom:4px}
+.sb-category{padding:10px 20px;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:all .15s;cursor:pointer;border-left:3px solid transparent}
+.sb-item:hover{background:var(--card);color:var(--text);border-left-color:var(--border)}
+.sb-item.active{background:rgba(0,212,255,.08);color:var(--accent);border-left-color:var(--accent)}
+.sb-item .sb-icon{font-size:16px;width:20px;text-align:center}
+.sb-item .sb-badge{margin-left:auto;font-size:10px;background:var(--card2);color:var(--text3);padding:2px 7px;border-radius:100px}
+.sb-item .sb-badge.new{background:rgba(16,185,129,.15);color:var(--accent3)}
+
+/* MAIN */
+.main-content{flex:1;padding:32px;overflow-y:auto;max-width:1000px}
+.page-title{font-size:28px;font-weight:800;margin-bottom:6px}
+.page-sub{color:var(--text2);font-size:15px;margin-bottom:28px}
+
+/* TOPIC SECTION */
+.topic-section{margin-bottom:48px}
+.topic-section-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.topic-section-icon{font-size:36px}
+.topic-section-title{font-size:22px;font-weight:800}
+.topic-section-meta{font-size:13px;color:var(--text2);margin-top:2px}
+.subtopics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.subtopic-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s}
+.subtopic-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(0,212,255,.08)}
+.subtopic-header{padding:16px 18px;display:flex;align-items:flex-start;gap:12px}
+.subtopic-num{width:28px;height:28px;border-radius:7px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);flex-shrink:0;margin-top:2px}
+.subtopic-info{flex:1}
+.subtopic-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.subtopic-desc{font-size:12px;color:var(--text2);line-height:1.4}
+.subtopic-actions{display:flex;border-top:1px solid var(--border)}
+.sub-btn{flex:1;padding:11px 8px;font-size:13px;font-weight:600;border:none;background:transparent;cursor:pointer;font-family:var(--font);color:var(--text2);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.sub-btn:hover{background:var(--card2)}
+.sub-btn.learn-btn:hover{color:var(--accent3)}
+.sub-btn.test-btn:hover{color:var(--accent)}
+.sub-btn.dl-btn:hover{color:var(--gold)}
+.sub-btn:not(:last-child){border-right:1px solid var(--border)}
+.difficulty-row{display:flex;gap:8px;padding:0 18px 14px;flex-wrap:wrap}
+.diff-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px}
+.diff-easy{background:rgba(16,185,129,.1);color:var(--accent3);border:1px solid rgba(16,185,129,.2)}
+.diff-med{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)}
+.diff-hard{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:flex;align-items:flex-start;justify-content:center;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;padding:20px;overflow-y:auto}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;width:100%;max-width:680px;transform:translateY(-20px);transition:transform .3s;margin:auto}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:20px;font-weight:800}
+.modal-close{background:none;border:none;color:var(--text2);font-size:24px;cursor:pointer;padding:4px;line-height:1;font-family:var(--font)}
+.modal-close:hover{color:var(--text)}
+.content-body{line-height:1.8;color:var(--text2);font-size:14px}
+.content-body h3{color:var(--text);font-size:16px;margin:18px 0 8px;font-weight:700}
+.content-body p{margin-bottom:12px}
+.content-body pre{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13px;color:var(--accent3);line-height:1.6}
+.content-body ul{padding-left:20px;margin-bottom:12px}
+.content-body li{margin-bottom:6px}
+.content-body .complexity{display:flex;gap:16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0}
+.complexity-item{text-align:center}
+.complexity-item label{font-size:10px;color:var(--text3);display:block;text-transform:uppercase}
+.complexity-item span{font-size:15px;font-weight:700;color:var(--accent);font-family:var(--mono)}
+.dl-btn-main{background:linear-gradient(135deg,var(--gold),#d97706);color:#000;border:none;padding:12px 24px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font);margin-top:16px;width:100%;transition:opacity .2s}
+.dl-btn-main:hover{opacity:.85}
+
+/* MOCK TEST */
+.quiz-wrap{display:flex;flex-direction:column;gap:14px}
+.quiz-q{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px}
+.quiz-q-text{font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:7px}
+.quiz-opt{padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;cursor:pointer;text-align:left;font-family:var(--font);transition:all .2s}
+.quiz-opt:hover{border-color:var(--accent);color:var(--text)}
+.quiz-opt.correct{background:rgba(16,185,129,.15);border-color:var(--accent3);color:var(--accent3)}
+.quiz-opt.wrong{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--red)}
+.quiz-opt.reveal{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);color:var(--accent3)}
+.quiz-expl{font-size:12px;color:var(--text2);margin-top:10px;padding:8px;background:var(--bg2);border-radius:6px;display:none}
+.quiz-submit{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:12px 28px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font);margin-top:12px}
+.quiz-score{font-size:24px;font-weight:800;text-align:center;padding:20px;color:var(--accent)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">C</div><span class="logo-text">CareerOS</span></a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="learn.html" class="active">📚 Learn</a>
+    <a href="aptitude.html">🧮 Aptitude</a>
+    <a href="coding.html">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a>
+    <a href="blogs.html">✍️ Blogs</a>
+    <a href="community.html">💬 Community</a>
+    <a href="resume.html">📄 Resume</a>
+    <a href="chatbot.html">🤖 AI Chat</a>
+  </div>
+  <button class="nav-cta">Start Learning →</button>
+</nav>
+
+<div class="learn-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-category">Core DSA</div>
+    <a class="sb-item active" onclick="scrollTo('dsa')"><span class="sb-icon">🧮</span>Data Structures & Algo<span class="sb-badge">24</span></a>
+    <div style="padding-left:16px">
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Arrays & Strings')">↳ Arrays & Strings</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Linked Lists')">↳ Linked Lists</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Binary Trees')">↳ Binary Trees</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Dynamic Programming')">↳ Dynamic Programming</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Graphs (BFS/DFS)')">↳ Graphs</a>
+    </div>
+    <a class="sb-item" onclick="scrollTo('system')"><span class="sb-icon">🏗️</span>System Design<span class="sb-badge">10</span></a>
+    <div class="sb-category">Aptitude</div>
+    <a class="sb-item" onclick="scrollTo('quant')"><span class="sb-icon">📐</span>Quantitative Aptitude<span class="sb-badge">20</span></a>
+    <div style="padding-left:16px">
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Number System')">↳ Number System</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Percentages')">↳ Percentages</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Profit & Loss')">↳ Profit & Loss</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Time & Work')">↳ Time & Work</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Simple Interest & Compound Interest')">↳ SI & CI</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Permutations and Combinations')">↳ P & C</a>
+      <a class="sb-item" style="font-size:12px;padding:5px 10px" onclick="scrollToSub('Probability')">↳ Probability</a>
+    </div>
+    <a class="sb-item" onclick="scrollTo('logical')"><span class="sb-icon">🧩</span>Logical Reasoning<span class="sb-badge">15</span></a>
+    <a class="sb-item" onclick="scrollTo('verbal')"><span class="sb-icon">📝</span>Verbal Ability<span class="sb-badge">12</span></a>
+    <div class="sb-category">CS Core</div>
+    <a class="sb-item" onclick="scrollTo('cs')"><span class="sb-icon">💻</span>CS Fundamentals<span class="sb-badge">18</span></a>
+    <a class="sb-item" onclick="scrollTo('dbms')"><span class="sb-icon">🗄️</span>DBMS & SQL<span class="sb-badge new">12</span></a>
+    <a class="sb-item" onclick="scrollTo('os')"><span class="sb-icon">⚙️</span>Operating Systems<span class="sb-badge">10</span></a>
+    <a class="sb-item" onclick="scrollTo('cn')"><span class="sb-icon">🌐</span>Computer Networks<span class="sb-badge">10</span></a>
+    <div class="sb-category">Programming</div>
+    <a class="sb-item" onclick="scrollTo('java')"><span class="sb-icon">☕</span>Java & Spring Boot<span class="sb-badge">16</span></a>
+    <a class="sb-item" onclick="scrollTo('python')"><span class="sb-icon">🐍</span>Python<span class="sb-badge">14</span></a>
+    <div class="sb-category">Interview Prep</div>
+    <a class="sb-item" onclick="scrollTo('interview')"><span class="sb-icon">🎤</span>Interview Q&A<span class="sb-badge new">50+</span></a>
+    <a class="sb-item" onclick="scrollTo('placement')"><span class="sb-icon">🏆</span>Placement Prep<span class="sb-badge new">new</span></a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-title">📚 Learning Hub</div>
+    <div class="page-sub">Master every topic with in-depth notes, practice problems, and mock tests — just like GeeksForGeeks, but smarter.</div>
+
+    <!-- DSA -->
+    <div class="topic-section" id="dsa">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">🧮</div>
+        <div>
+          <div class="topic-section-title">Data Structures & Algorithms</div>
+          <div class="topic-section-meta">24 subtopics · 480 problems · Beginner to Advanced</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="dsaGrid"></div>
+    </div>
+
+    <!-- QUANT -->
+    <div class="topic-section" id="quant">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">📐</div>
+        <div>
+          <div class="topic-section-title">Quantitative Aptitude</div>
+          <div class="topic-section-meta">20 subtopics · 600 questions · TCS/Wipro/Infosys focus</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="quantGrid"></div>
+    </div>
+
+    <!-- LOGICAL -->
+    <div class="topic-section" id="logical">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">🧩</div>
+        <div>
+          <div class="topic-section-title">Logical Reasoning</div>
+          <div class="topic-section-meta">15 subtopics · 450 questions</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="logicalGrid"></div>
+    </div>
+
+    <!-- VERBAL -->
+    <div class="topic-section" id="verbal">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">📝</div>
+        <div>
+          <div class="topic-section-title">Verbal Ability</div>
+          <div class="topic-section-meta">12 subtopics · 360 questions</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="verbalGrid"></div>
+    </div>
+
+    <!-- CS CORE -->
+    <div class="topic-section" id="cs">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">💻</div>
+        <div>
+          <div class="topic-section-title">CS Fundamentals</div>
+          <div class="topic-section-meta">DBMS · OS · CN · OOP · Compiler Design</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="csGrid"></div>
+    </div>
+
+    <!-- SYSTEM DESIGN -->
+    <div class="topic-section" id="system">
+      <div class="topic-section-header">
+        <div class="topic-section-icon">🏗️</div>
+        <div>
+          <div class="topic-section-title">System Design</div>
+          <div class="topic-section-meta">10 subtopics · Case studies · For SDE-2+</div>
+        </div>
+      </div>
+      <div class="subtopics-grid" id="systemGrid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- LEARN MODAL -->
+<div class="modal-overlay" id="learnModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="learnModalTitle">Topic Notes</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div id="learnModalBody"></div>
+  </div>
+</div>
+
+<!-- TEST MODAL -->
+<div class="modal-overlay" id="testModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="testModalTitle">Mock Test</div>
+      <button class="modal-close" onclick="closeTestModal()">×</button>
+    </div>
+    <div id="testModalBody"></div>
+  </div>
+</div>
+
+<script>
+function scrollTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function slugify(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+function scrollToSub(name){
+  const id='sub-'+slugify(name);
+  const el=document.getElementById(id);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.style.outline='2px solid var(--accent)';
+    setTimeout(()=>el.style.outline='',2000);
+  }
+}
+function closeModal(){document.getElementById('learnModal').classList.remove('active');}
+function closeTestModal(){document.getElementById('testModal').classList.remove('active');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');}));
+
+// DATA
+const topics = {
+  dsa: [
+    {name:'Arrays & Strings',desc:'Foundation of DSA. Master traversal, sliding window, two pointers.',tags:['Easy','Medium'],q:40},
+    {name:'Linked Lists',desc:'Singly, doubly, circular. Reversal, cycle detection, merge.',tags:['Easy','Medium'],q:30},
+    {name:'Stacks & Queues',desc:'LIFO/FIFO structures. Monotonic stacks, deque problems.',tags:['Easy','Medium'],q:25},
+    {name:'Binary Trees',desc:'Traversals, height, LCA, path sum, diameter.',tags:['Medium'],q:35},
+    {name:'Binary Search Trees',desc:'Insert, delete, search. Inorder = sorted. AVL & Red-Black intro.',tags:['Medium'],q:25},
+    {name:'Heaps & Priority Queue',desc:'Min/Max heap, heap sort, top-K problems.',tags:['Medium'],q:20},
+    {name:'Graphs (BFS/DFS)',desc:'Adjacency list/matrix, traversals, connected components.',tags:['Medium','Hard'],q:40},
+    {name:'Dynamic Programming',desc:'Memoization, tabulation. LCS, LIS, knapsack, coin change.',tags:['Hard'],q:50},
+    {name:'Sorting Algorithms',desc:'Bubble, selection, insertion, merge, quick, heap sort.',tags:['Easy','Medium'],q:20},
+    {name:'Binary Search',desc:'Classic BS, rotated array, search in 2D matrix.',tags:['Medium'],q:30},
+    {name:'Recursion & Backtracking',desc:'Subsets, permutations, N-queens, sudoku solver.',tags:['Medium','Hard'],q:25},
+    {name:'Tries',desc:'Prefix trees for autocomplete, spell check, word search.',tags:['Medium'],q:15},
+  ],
+  quant: [
+    {name:'Number System',desc:'HCF, LCM, divisibility rules, prime factorization, remainders.',tags:['Easy','Medium'],q:50},
+    {name:'Percentages',desc:'Percentage change, profit/loss, discounts, successive discounts.',tags:['Easy'],q:40},
+    {name:'Ratios & Proportions',desc:'Direct/inverse proportion, compound ratio, componendo.',tags:['Easy','Medium'],q:35},
+    {name:'Averages & Mixtures',desc:'Weighted average, alligation method, mixture problems.',tags:['Medium'],q:30},
+    {name:'Time, Speed & Distance',desc:'Relative speed, trains, boats & streams, circular track.',tags:['Medium'],q:45},
+    {name:'Time & Work',desc:'Pipe and cistern, efficiency method, work done in parts.',tags:['Medium'],q:35},
+    {name:'Simple & Compound Interest',desc:'SI/CI formulas, installments, doubling time.',tags:['Easy','Medium'],q:30},
+    {name:'Profit, Loss & Discounts',desc:'CP, SP, MP, discount%, profit%, loss%.',tags:['Easy'],q:30},
+    {name:'Permutation & Combination',desc:'nPr, nCr, circular arrangements, distribution.',tags:['Medium','Hard'],q:35},
+    {name:'Probability',desc:'Classical, addition, multiplication rules, conditional probability.',tags:['Medium'],q:30},
+  ],
+  logical: [
+    {name:'Syllogisms',desc:'Venn diagram method, all/some/no patterns, conclusion validity.',tags:['Easy','Medium'],q:40},
+    {name:'Blood Relations',desc:'Family tree, coded relations, generation problems.',tags:['Easy'],q:35},
+    {name:'Seating Arrangements',desc:'Linear, circular, mixed arrangements with conditions.',tags:['Medium'],q:40},
+    {name:'Direction Sense',desc:'Cardinal directions, relative displacement, map reading.',tags:['Easy'],q:25},
+    {name:'Coding-Decoding',desc:'Letter/number codes, shift patterns, conditional coding.',tags:['Medium'],q:35},
+    {name:'Series & Sequences',desc:'Number series, letter series, mixed series, missing terms.',tags:['Easy','Medium'],q:50},
+    {name:'Puzzles & Input-Output',desc:'Machine input, word/number rearrangement, step-by-step.',tags:['Medium','Hard'],q:30},
+    {name:'Inequalities',desc:'Linear inequalities, coded inequalities, conclusion-based.',tags:['Medium'],q:30},
+  ],
+  verbal: [
+    {name:'Reading Comprehension',desc:'Main idea, inference, tone, vocabulary in context.',tags:['Medium'],q:40},
+    {name:'Synonyms & Antonyms',desc:'Word meanings, contextual usage, root words.',tags:['Easy'],q:50},
+    {name:'Sentence Correction',desc:'Grammar errors, verb-subject agreement, tense, prepositions.',tags:['Medium'],q:40},
+    {name:'Fill in the Blanks',desc:'Single/double blanks, contextual grammar, vocabulary.',tags:['Easy','Medium'],q:35},
+    {name:'Para Jumbles',desc:'Coherent paragraph building, topic and concluding sentences.',tags:['Medium','Hard'],q:30},
+    {name:'Idioms & Phrases',desc:'Common idioms, phrases, phrasal verbs for placement tests.',tags:['Medium'],q:40},
+  ],
+  cs: [
+    {name:'OOP Concepts',desc:'Encapsulation, inheritance, polymorphism, abstraction with examples.',tags:['Easy','Medium'],q:40},
+    {name:'DBMS & SQL',desc:'Normalization, ACID, joins, indexing, transactions, stored procedures.',tags:['Medium'],q:45},
+    {name:'Operating Systems',desc:'Processes, threads, scheduling, deadlock, memory management.',tags:['Medium','Hard'],q:40},
+    {name:'Computer Networks',desc:'OSI model, TCP/IP, HTTP, DNS, routing, subnetting.',tags:['Medium'],q:35},
+    {name:'Compiler Design',desc:'Lexical analysis, parsing, syntax trees, code generation.',tags:['Hard'],q:25},
+    {name:'Software Engineering',desc:'SDLC, Agile, SOLID principles, design patterns.',tags:['Medium'],q:30},
+  ],
+  system: [
+    {name:'Scalability Basics',desc:'Horizontal vs vertical scaling, load balancing, caching strategies.',tags:['Medium'],q:10},
+    {name:'Database Design',desc:'SQL vs NoSQL, CAP theorem, sharding, replication.',tags:['Hard'],q:10},
+    {name:'Microservices',desc:'Service decomposition, API gateway, service mesh, containers.',tags:['Hard'],q:10},
+    {name:'Design: URL Shortener',desc:'Step-by-step design of bit.ly/tinyurl — full case study.',tags:['Medium'],q:5},
+    {name:'Design: Twitter',desc:'Feed generation, fan-out, caching, CDN, search.',tags:['Hard'],q:5},
+  ]
+};
+
+// CONTENT for learn modal
+const learnContent = {
+  'Arrays & Strings': `
+    <h3>📌 What are Arrays?</h3>
+    <p>An array is a linear data structure that stores elements of the same type in contiguous memory locations. Arrays provide O(1) random access using index.</p>
+    <div class="complexity"><div class="complexity-item"><label>Access</label><span>O(1)</span></div><div class="complexity-item"><label>Search</label><span>O(n)</span></div><div class="complexity-item"><label>Insert</label><span>O(n)</span></div><div class="complexity-item"><label>Delete</label><span>O(n)</span></div></div>
+    <h3>🔑 Key Techniques</h3>
+    <ul>
+      <li><strong>Two Pointers:</strong> Start one pointer at each end and move inward. Used in sorted array problems, palindrome checks.</li>
+      <li><strong>Sliding Window:</strong> Maintain a window of fixed/variable size. Used in max subarray sum, longest substring without repeat.</li>
+      <li><strong>Prefix Sum:</strong> Precompute cumulative sums for O(1) range queries.</li>
+      <li><strong>Kadane's Algorithm:</strong> Find maximum subarray sum in O(n).</li>
+    </ul>
+    <h3>💻 Code: Two Sum (Hash Map)</h3>
+    <pre>// O(n) time, O(n) space
+function twoSum(nums, target) {
+    const map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+        map.set(nums[i], i);
+    }
+    return [];
+}</pre>
+    <h3>💻 Code: Kadane's Algorithm</h3>
+    <pre>function maxSubarraySum(nums) {
+    let maxSum = nums[0];
+    let currentSum = nums[0];
+    for (let i = 1; i < nums.length; i++) {
+        currentSum = Math.max(nums[i], currentSum + nums[i]);
+        maxSum = Math.max(maxSum, currentSum);
+    }
+    return maxSum;
+}</pre>
+    <h3>📝 Must-Know Problems</h3>
+    <ul>
+      <li>Two Sum, Three Sum, Four Sum</li>
+      <li>Maximum Subarray (Kadane's)</li>
+      <li>Best Time to Buy and Sell Stock</li>
+      <li>Container With Most Water</li>
+      <li>Trapping Rain Water</li>
+      <li>Longest Substring Without Repeating Characters</li>
+    </ul>`,
+
+  'Dynamic Programming': `
+    <h3>📌 What is Dynamic Programming?</h3>
+    <p>DP is an optimization technique that solves problems by breaking them into overlapping subproblems and storing results (memoization/tabulation) to avoid redundant computations.</p>
+    <h3>🔑 Two Approaches</h3>
+    <ul>
+      <li><strong>Top-Down (Memoization):</strong> Recursive + cache. Natural, easy to write.</li>
+      <li><strong>Bottom-Up (Tabulation):</strong> Iterative. More space-efficient.</li>
+    </ul>
+    <h3>💻 Code: Fibonacci</h3>
+    <pre>// Memoization
+function fib(n, memo = {}) {
+    if (n <= 1) return n;
+    if (memo[n]) return memo[n];
+    return memo[n] = fib(n-1, memo) + fib(n-2, memo);
+}
+
+// Tabulation
+function fibTab(n) {
+    const dp = [0, 1];
+    for (let i = 2; i <= n; i++) dp[i] = dp[i-1] + dp[i-2];
+    return dp[n];
+}</pre>
+    <h3>💻 Code: 0/1 Knapsack</h3>
+    <pre>function knapsack(weights, values, capacity) {
+    const n = weights.length;
+    const dp = Array(n+1).fill(null).map(() => Array(capacity+1).fill(0));
+    for (let i = 1; i <= n; i++) {
+        for (let w = 0; w <= capacity; w++) {
+            dp[i][w] = dp[i-1][w];
+            if (weights[i-1] <= w) {
+                dp[i][w] = Math.max(dp[i][w], dp[i-1][w-weights[i-1]] + values[i-1]);
+            }
+        }
+    }
+    return dp[n][capacity];
+}</pre>
+    <h3>📝 Classic DP Problems</h3>
+    <ul>
+      <li>Longest Common Subsequence (LCS)</li>
+      <li>Longest Increasing Subsequence (LIS)</li>
+      <li>0/1 Knapsack</li>
+      <li>Coin Change (min coins)</li>
+      <li>Edit Distance (Levenshtein)</li>
+      <li>Matrix Chain Multiplication</li>
+    </ul>`,
+
+  'Number System': `
+    <h3>📌 Key Concepts</h3>
+    <ul>
+      <li><strong>HCF/GCD:</strong> Highest Common Factor using Euclidean Algorithm: gcd(a,b) = gcd(b, a%b)</li>
+      <li><strong>LCM:</strong> LCM(a,b) = (a×b) / GCD(a,b)</li>
+      <li><strong>Divisibility Rules:</strong> 2(last digit even), 3(digit sum div by 3), 4(last 2 digits), 9(digit sum div by 9)</li>
+    </ul>
+    <h3>🔑 Remainder Theorem (Fermat's Little Theorem)</h3>
+    <p>For prime p: a^(p-1) ≡ 1 (mod p). Used in large power remainders.</p>
+    <h3>💻 Quick Formulas</h3>
+    <pre>GCD(a, b):
+  while b != 0:
+    a, b = b, a % b
+  return a
+
+LCM(a, b) = (a * b) // GCD(a, b)
+
+Sum of 1 to n = n(n+1)/2
+Sum of squares = n(n+1)(2n+1)/6
+Sum of cubes = [n(n+1)/2]²</pre>
+    <h3>📝 Important Rules</h3>
+    <ul>
+      <li>Last digit of powers follow cycles (2: cycle 4, 3: cycle 4, 7: cycle 4)</li>
+      <li>For TCS NQT: Focus on remainders with Cyclicity method</li>
+      <li>Wilson's Theorem: (p-1)! ≡ -1 (mod p) for prime p</li>
+    </ul>`
+};
+
+// QUIZ DATA
+const quizData = {
+  'Arrays & Strings': [
+    {q:'What is the time complexity of Kadane\'s algorithm?',opts:['O(n²)','O(n log n)','O(n)','O(1)'],ans:2,expl:'Kadane\'s uses a single pass through the array making it O(n).'},
+    {q:'Two Sum problem: Given [2,7,11,15], target=9. What indices are returned?',opts:['[1,2]','[0,1]','[0,2]','[1,3]'],ans:1,expl:'2+7=9, at indices 0 and 1.'},
+    {q:'Which technique is best for "Longest Substring Without Repeating Characters"?',opts:['Two Pointers','Sliding Window','Prefix Sum','Binary Search'],ans:1,expl:'Sliding window maintains current window and expands/shrinks as needed.'},
+    {q:'Space complexity of prefix sum array?',opts:['O(1)','O(n)','O(n²)','O(log n)'],ans:1,expl:'We store n+1 values in the prefix sum array.'},
+    {q:'In two pointer technique for sorted array palindrome check, we start pointers at:',opts:['Both at start','Both at end','One at start, one at end','Both at middle'],ans:2,expl:'Classic two pointer: left=0, right=n-1, move inward.'},
+  ],
+  'Number System': [
+    {q:'Find the LCM of 12 and 18.',opts:['36','72','24','54'],ans:0,expl:'GCD(12,18)=6. LCM=(12×18)/6=36.'},
+    {q:'Which number is divisible by 9?',opts:['12345','54321','11111','99999'],ans:3,expl:'Sum of digits of 99999 = 45, which is divisible by 9.'},
+    {q:'Last digit of 7^100?',opts:['1','7','9','3'],ans:0,expl:'7 has cycle 4: 7,9,3,1. 100 mod 4 = 0, so last digit = 1.'},
+    {q:'What is GCD(48, 36)?',opts:['6','12','18','24'],ans:1,expl:'48=36×1+12, 36=12×3+0. GCD=12.'},
+    {q:'How many factors does 60 have?',opts:['8','10','12','14'],ans:2,expl:'60=2²×3×5. Factors=(2+1)(1+1)(1+1)=12.'},
+  ],
+  'Syllogisms': [
+    {q:'All dogs are animals. All animals are living. Conclusion: All dogs are living.',opts:['True','False','Uncertain','Partially true'],ans:0,expl:'Transitive property: All dogs → animals → living. So all dogs are living.'},
+    {q:'Some cats are dogs. All dogs are animals. Conclusion: Some cats are animals.',opts:['True','False','Uncertain','Cannot determine'],ans:0,expl:'Some cats are dogs AND all dogs are animals, so those cats are also animals.'},
+    {q:'No table is chair. Some chairs are sofas. Conclusion: No sofa is table.',opts:['True','False','Uncertain','Both True and False'],ans:2,expl:'We cannot determine the sofa-table relationship from given premises alone.'},
+  ],
+  'OOP Concepts': [
+    {q:'Which OOP principle restricts direct access to an object\'s data?',opts:['Inheritance','Polymorphism','Encapsulation','Abstraction'],ans:2,expl:'Encapsulation bundles data and methods, restricting direct access via private/protected.'},
+    {q:'Method overloading is an example of:',opts:['Runtime polymorphism','Compile-time polymorphism','Inheritance','Abstraction'],ans:1,expl:'Overloading is resolved at compile time (static binding).'},
+    {q:'Which keyword prevents method overriding in Java?',opts:['static','abstract','final','private'],ans:2,expl:'final methods cannot be overridden in subclasses.'},
+  ]
+};
+
+function getQuizForTopic(name) {
+  // Try exact match first, then fallback
+  for (const key of Object.keys(quizData)) {
+    if (name.includes(key) || key.includes(name.split(' ')[0])) return quizData[key];
+  }
+  // Default quiz
+  return [
+    {q:`Which approach is best for this topic?`,opts:['Brute Force','Optimal Algorithm','Random Guess','All equal'],ans:1,expl:'Always aim for the optimal algorithm!'},
+    {q:'Practice makes:',opts:['Perfect','Good','Average','Better'],ans:0,expl:'Consistent practice is the key to mastery.'},
+  ];
+}
+
+function renderGrid(containerId, items) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = items.map((item, i) => `
+    <div class="subtopic-card" id="sub-${slugify(item.name)}">
+      <div class="subtopic-header">
+        <div class="subtopic-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="subtopic-info">
+          <div class="subtopic-name">${item.name}</div>
+          <div class="subtopic-desc">${item.desc}</div>
+        </div>
+      </div>
+      <div class="difficulty-row">
+        ${item.tags.map(t=>`<span class="diff-tag ${t==='Easy'?'diff-easy':t==='Medium'?'diff-med':'diff-hard'}">${t}</span>`).join('')}
+        <span class="diff-tag diff-easy" style="margin-left:auto">${item.q} Q's</span>
+      </div>
+      <div class="subtopic-actions">
+        <a class="sub-btn learn-btn" onclick="openLearn('${item.name.replace(/'/g,"\\'")}')">📖 Learn</a>
+        <a class="sub-btn test-btn" onclick="openTest('${item.name.replace(/'/g,"\\'")}')">🎯 Mock Test</a>
+        <a class="sub-btn dl-btn" onclick="downloadTopic('${item.name.replace(/'/g,"\\'")}')">⬇️ Download</a>
+      </div>
+    </div>`).join('');
+}
+
+function openLearn(name) {
+  document.getElementById('learnModalTitle').textContent = '📖 ' + name;
+  const content = learnContent[name] || `
+    <div class="content-body">
+      <h3>📌 Overview</h3>
+      <p>This topic covers all essential concepts of <strong>${name}</strong> with examples, techniques, and code snippets.</p>
+      <h3>🔑 Key Concepts</h3>
+      <ul>
+        <li>Foundation principles and definitions</li>
+        <li>Core techniques and algorithms</li>
+        <li>Time and space complexity analysis</li>
+        <li>Common patterns and tricks</li>
+        <li>Interview-focused tips</li>
+      </ul>
+      <h3>💻 Example Code</h3>
+      <pre>// Example implementation for ${name}
+// Full notes available in downloadable PDF
+
+function example() {
+    // Core algorithm here
+    console.log("${name} implemented!");
+}</pre>
+      <h3>📝 Practice Problems</h3>
+      <ul>
+        <li>Problem 1: Basic implementation</li>
+        <li>Problem 2: Optimization challenge</li>
+        <li>Problem 3: Real-world application</li>
+      </ul>
+    </div>`;
+  document.getElementById('learnModalBody').innerHTML = `
+    <div class="content-body">${content}</div>
+    <button class="dl-btn-main" onclick="downloadTopic('${name.replace(/'/g,"\\'")}')">⬇️ Download Full Notes (PDF)</button>`;
+  document.getElementById('learnModal').classList.add('active');
+}
+
+function openTest(name) {
+  document.getElementById('testModalTitle').textContent = '🎯 Mock Test: ' + name;
+  const qs = getQuizForTopic(name);
+  let answered = {};
+  document.getElementById('testModalBody').innerHTML = `
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px">${qs.length} questions · No time limit · Click an option to answer</div>
+    <div class="quiz-wrap">
+      ${qs.map((q,i)=>`
+        <div class="quiz-q" id="q${i}">
+          <div class="quiz-q-text">${i+1}. ${q.q}</div>
+          <div class="quiz-options">
+            ${q.opts.map((o,j)=>`<button class="quiz-opt" onclick="answerQ(${i},${j},${q.ans})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+          </div>
+          <div class="quiz-expl" id="expl${i}">💡 ${q.expl}</div>
+        </div>`).join('')}
+    </div>
+    <div id="quizResult"></div>`;
+
+  window.answerQ = function(qi, chosen, correct) {
+    if (answered[qi] !== undefined) return;
+    answered[qi] = chosen;
+    const qEl = document.getElementById('q'+qi);
+    const opts = qEl.querySelectorAll('.quiz-opt');
+    opts.forEach((o,j)=>{
+      if(j===correct) o.classList.add('correct');
+      else if(j===chosen) o.classList.add('wrong');
+      opts[j].disabled = true;
+    });
+    document.getElementById('expl'+qi).style.display='block';
+    if(Object.keys(answered).length === qs.length) {
+      const score = Object.entries(answered).filter(([i,v])=>v==qs[i].ans).length;
+      document.getElementById('quizResult').innerHTML=`
+        <div class="quiz-score">${score}/${qs.length} Correct 🎉</div>
+        <div style="text-align:center;color:var(--text2);font-size:14px">${score===qs.length?'Perfect score! 🏆':score>qs.length/2?'Good job! Keep practicing.':'Review the notes and try again.'}</div>`;
+    }
+  };
+  document.getElementById('testModal').classList.add('active');
+}
+
+function downloadTopic(name) {
+  const content = `CAREEROS - ${name}\n${'='.repeat(50)}\n\nThis document contains complete notes for: ${name}\n\nTopics covered:\n- Core concepts\n- Key algorithms & techniques\n- Time/Space complexity\n- Code examples\n- Practice problems\n- Interview tips\n\n${'='.repeat(50)}\nDownloaded from CareerOS Platform\n`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name.replace(/\s+/g,'-').toLowerCase() + '-notes.txt';
+  a.click();
+}
+
+// Render all grids
+renderGrid('dsaGrid', topics.dsa);
+renderGrid('quantGrid', topics.quant);
+renderGrid('logicalGrid', topics.logical);
+renderGrid('verbalGrid', topics.verbal);
+renderGrid('csGrid', topics.cs);
+renderGrid('systemGrid', topics.system);
+
+// Sidebar active tracking
+document.querySelectorAll('.sb-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

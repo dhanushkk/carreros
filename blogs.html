@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"/><script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Blogs — CareerOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1524;--card:#161d2e;--card2:#1c2438;--border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--font:'Outfit',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px}
+.page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.ph{font-size:26px;font-weight:800}
+.ps{font-size:13px;color:var(--text2);margin-top:4px}
+.write-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font)}
+.layout{display:grid;grid-template-columns:1fr 280px;gap:20px}
+.filters{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.fb{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:12px;font-weight:600;cursor:pointer}
+.fb.active{background:var(--accent);color:#0a0e1a;border-color:var(--accent)}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;cursor:pointer;transition:all .2s}
+.blog-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(0,212,255,.08);transform:translateY(-2px)}
+.btop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bcat{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.c-dsa{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.c-apt{background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.2)}
+.c-java{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)}
+.c-place{background:rgba(124,58,237,.1);color:#a78bfa;border:1px solid rgba(124,58,237,.2)}
+.c-career{background:rgba(16,185,129,.1);color:var(--accent3);border:1px solid rgba(16,185,129,.2)}
+.c-inter{background:rgba(0,212,255,.08);color:var(--accent);border:1px solid rgba(0,212,255,.15)}
+.bsrc{font-size:11px;color:var(--text3);margin-left:auto}
+.btit{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.4}
+.bexc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bftr{display:flex;align-items:center;gap:10px}
+.bauthor{font-size:12px;color:var(--text2)}
+.btime{font-size:11px;color:var(--text3);margin-left:auto}
+.like-btn{background:var(--card2);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:7px;font-size:11px;cursor:pointer;font-family:var(--font)}
+.like-btn:hover{color:var(--red);border-color:var(--red)}
+.side-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.side-tit{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.trend-item{padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px}
+.trend-item:last-child{border:none}
+.src-link{display:block;color:var(--accent);font-size:13px;text-decoration:none;margin-bottom:6px}
+.src-link:hover{text-decoration:underline}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.active{opacity:1;pointer-events:all}
+.mbox{background:var(--bg2);border:1px solid var(--border);border-radius:18px;width:100%;max-width:720px;max-height:90vh;overflow-y:auto}
+.mhead{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2)}
+.mtit{font-size:17px;font-weight:800}
+.mx{background:var(--card2);border:none;color:var(--text2);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;font-family:var(--font)}
+.mbody{padding:22px;font-size:14px;line-height:1.8;color:var(--text2)}
+.mbody h2{font-size:18px;font-weight:800;color:var(--text);margin:18px 0 8px}
+.mbody h3{font-size:15px;font-weight:700;color:var(--text);margin:14px 0 6px}
+.mbody ul{padding-left:18px;margin-bottom:12px}
+.mbody li{margin-bottom:5px}
+.mbody strong{color:var(--text)}
+.mbody pre{background:var(--bg);border-radius:9px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7dd3fc;overflow-x:auto;margin:10px 0;border:1px solid var(--border)}
+.write-form{padding:22px}
+.fg{margin-bottom:16px}
+.fl{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:block}
+.fi{width:100%;padding:10px 13px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;outline:none;font-family:var(--font)}
+.fi:focus{border-color:var(--accent)}
+.sub{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:var(--font)}
+@media(max-width:768px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">C</div><span class="logo-text">CareerOS</span></a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a><a href="learn.html">📚 Learn</a>
+    <a href="aptitude.html">🧮 Aptitude</a><a href="coding.html">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a><a href="blogs.html" class="active">✍️ Blogs</a>
+    <a href="community.html">💬 Community</a><a href="resume.html">📄 Resume</a><a href="chatbot.html">🤖 AI</a>
+  </div>
+  <button class="nav-cta" onclick="openWrite()">✍️ Write Blog</button>
+</nav>
+<div class="wrap">
+  <div class="page-hdr">
+    <div><div class="ph">✍️ CareerOS Blogs</div><div class="ps">Articles · Interview Experiences · Guides · Aggregated from top sources</div></div>
+    <button class="write-btn" onclick="openWrite()">✍️ Write Blog</button>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="filters">
+        <button class="fb active" onclick="setCat('all',this)">All</button>
+        <button class="fb" onclick="setCat('dsa',this)">DSA</button>
+        <button class="fb" onclick="setCat('aptitude',this)">Aptitude</button>
+        <button class="fb" onclick="setCat('java',this)">Java</button>
+        <button class="fb" onclick="setCat('placement',this)">Placement</button>
+        <button class="fb" onclick="setCat('career',this)">Career</button>
+        <button class="fb" onclick="setCat('interview',this)">Interviews</button>
+      </div>
+      <div id="blog-list"></div>
+    </div>
+    <div>
+      <div class="side-card"><div class="side-tit">🔥 Trending</div><div id="trending"></div></div>
+      <div class="side-card">
+        <div class="side-tit">📰 External Sources</div>
+        <a href="https://www.geeksforgeeks.org" target="_blank" class="src-link">↗ GeeksForGeeks</a>
+        <a href="https://leetcode.com/discuss" target="_blank" class="src-link">↗ LeetCode Discuss</a>
+        <a href="https://www.interviewbit.com" target="_blank" class="src-link">↗ InterviewBit</a>
+        <a href="https://www.indiabix.com" target="_blank" class="src-link">↗ IndiaBix</a>
+        <a href="https://www.ambitionbox.com/interviews" target="_blank" class="src-link">↗ AmbitionBox</a>
+        <a href="https://dev.to" target="_blank" class="src-link">↗ DEV Community</a>
+        <a href="https://www.geeksforgeeks.org/must-do-coding-questions-company-wise" target="_blank" class="src-link">↗ GFG Company Questions</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Read Modal -->
+<div class="mo" id="readMo"><div class="mbox">
+  <div class="mhead"><div class="mtit" id="read-tit">Blog</div><button class="mx" onclick="document.getElementById('readMo').classList.remove('active')">✕</button></div>
+  <div class="mbody" id="read-body"></div>
+</div></div>
+<!-- Write Modal -->
+<div class="mo" id="writeMo"><div class="mbox">
+  <div class="mhead"><div class="mtit">✍️ Write a Blog</div><button class="mx" onclick="document.getElementById('writeMo').classList.remove('active')">✕</button></div>
+  <div class="write-form">
+    <div class="fg"><label class="fl">Title *</label><input class="fi" id="bt" placeholder="e.g. My TCS NQT 2025 Experience"/></div>
+    <div class="fg"><label class="fl">Category</label><select class="fi" id="bc"><option value="placement">Placement Experience</option><option value="dsa">DSA & Coding</option><option value="aptitude">Aptitude</option><option value="java">Java & Spring Boot</option><option value="career">Career Advice</option><option value="interview">Interview Experience</option></select></div>
+    <div class="fg"><label class="fl">Content *</label><textarea class="fi" id="bcont" style="min-height:130px;resize:vertical" placeholder="Share your experience...&#10;&#10;Use ## for headings, ### for sub-headings"></textarea></div>
+    <div class="fg"><label class="fl">Tags (comma separated)</label><input class="fi" id="btags" placeholder="TCS, Java, Arrays"/></div>
+    <button class="sub" onclick="submitBlog()">🚀 Publish</button>
+  </div>
+</div></div>
+<script>
+const BLOGS=[
+  {id:1,cat:'placement',title:'How I cracked TCS NQT 2025 — Complete Experience',author:'Rahul S',time:'1d ago',src:'CareerOS',likes:142,excerpt:'I appeared for TCS NQT in January 2025. Here is my complete experience — aptitude, coding round, what I did differently to score top 5%.',content:'<h2>My TCS NQT Journey</h2><p>I appeared for TCS NQT 2025 in January. Here\'s everything you need to know.</p><h3>Aptitude Section</h3><ul><li>Number System: 3-4 questions, cyclicity and unit digits</li><li>Percentages: 4-5 questions, very calculation-heavy</li><li>Time & Work: 3 questions — use LCM method</li><li>Blood Relations: 2 questions — always draw family tree</li></ul><h3>Coding Round</h3><p>2 questions in 60 minutes. Both medium difficulty.</p><pre>// Q1: Max sum of non-adjacent elements\nint rob(int[] a) {\n    int p=0,c=0;\n    for(int n:a){int t=Math.max(c,p+n);p=c;c=t;}\n    return c;\n}</pre><h3>My Prep Strategy</h3><p>CareerOS Aptitude Hub daily — 10 questions per topic. For coding: 150 LeetCode problems on Arrays, Strings, DP.</p><p><strong>Result: Selected! 3.36 LPA</strong></p>'},
+  {id:2,cat:'java',title:'Top 10 Spring Boot Interview Questions at Infosys',author:'Priya N',time:'2d ago',src:'CareerOS',likes:98,excerpt:'After multiple Infosys interviews, compiled most commonly asked Spring Boot questions with code examples.',content:'<h2>Spring Boot at Infosys</h2><h3>1. @RestController vs @Controller</h3><p><strong>@Controller</strong> returns view names. <strong>@RestController</strong> = @Controller + @ResponseBody, returns JSON directly.</p><pre>@RestController\n@RequestMapping("/api")\npublic class UserController {\n    @GetMapping("/users")\n    public List<User> getUsers() {\n        return userService.findAll(); // JSON auto-serialized\n    }\n}</pre><h3>2. @Component vs @Service vs @Repository</h3><p>All are @Component specializations. @Repository adds exception translation for DB errors.</p><h3>3. What is Auto-Configuration?</h3><p>@SpringBootApplication enables @EnableAutoConfiguration which reads META-INF/spring.factories and auto-configures beans based on classpath.</p>'},
+  {id:3,cat:'dsa',title:'Dynamic Programming: From Zero to Hero in 2 Weeks',author:'Amit K',time:'3d ago',src:'CareerOS',likes:215,excerpt:'My 2-week plan to master DP — basic memoization to LCS, Knapsack, Matrix Chain. Complete with problems and code.',content:'<h2>2-Week DP Plan</h2><h3>Week 1: Foundations</h3><ul><li>Day 1-2: Fibonacci (top-down, bottom-up, space optimized)</li><li>Day 3-4: 1D DP — Climbing Stairs, House Robber, Coin Change</li><li>Day 5-7: 2D DP — Grid Paths, Edit Distance, LCS</li></ul><h3>Key Template</h3><pre>// Memoization template\nfunction dp(state, memo):\n    if base_case: return base\n    if state in memo: return memo[state]\n    result = combine(dp(sub1), dp(sub2))\n    memo[state] = result\n    return result</pre><h3>Week 2: Patterns</h3><ul><li>0/1 Knapsack and variants (Subset Sum, Partition)</li><li>Longest Increasing Subsequence</li><li>Interval DP (Matrix Chain)</li></ul>'},
+  {id:4,cat:'interview',title:'Wipro Elite NLTH 2025 — All Rounds Detailed',author:'Sneha R',time:'1d ago',src:'AmbitionBox',likes:87,excerpt:'Cleared Wipro Elite NLTH this year. Detailed breakdown of aptitude, essay, coding, and technical interview rounds.',content:'<h2>Wipro Elite NLTH 2025</h2><h3>Round 1: Aptitude (50 min, 60 questions)</h3><p>3 sections: Verbal (24Q), Analytical (24Q), Reading Comprehension (12Q).</p><h3>Round 2: Essay (20 min)</h3><p>Topic: "AI Impact on Software Jobs". 200-300 words. Intro → 2 for + 1 against → Conclusion.</p><h3>Round 3: Coding (60 min)</h3><p>2 questions on HackerEarth. One string, one array. Java recommended.</p><h3>Technical Interview (45 min)</h3><ul><li>OOP concepts with real-world examples</li><li>ArrayList vs LinkedList complexity</li><li>SQL: 2nd highest salary query</li><li>Deep dive into your resume project</li></ul>'},
+  {id:5,cat:'career',title:'How to Write a Resume That Gets Shortlisted in 30 Seconds',author:'Arjun D',time:'4d ago',src:'CareerOS',likes:334,excerpt:'Recruiters spend 30 seconds on a resume. Optimize every section — section order, ATS friendliness, and quantification.',content:'<h2>The 30-Second Resume</h2><h3>Section Order That Works</h3><ol><li>Contact Information</li><li>Professional Summary (3 sentences)</li><li>Technical Skills (ATS keywords)</li><li>Projects (most important for freshers!)</li><li>Education (CGPA only if >7.5)</li><li>Certifications</li></ol><h3>Golden Rules</h3><ul><li>1 page for &lt;3 years experience</li><li>No tables, columns, images (ATS-friendly)</li><li>Action verbs: Developed, Implemented, Reduced, Optimized</li><li>Quantify everything: "Reduced API response time by 40%"</li></ul><pre>// Good project description:\nCareerOS — AI Career Platform | Java 17, Spring Boot, MySQL\n• Built 5 REST APIs achieving &lt;200ms response time\n• Integrated OpenRouter AI for real-time chatbot\n• Resume builder used by 200+ students</pre>'},
+  {id:6,cat:'aptitude',title:'Quantitative Aptitude Shortcuts for TCS NQT',author:'Kavitha S',time:'2d ago',src:'IndiaBix',likes:176,excerpt:'20+ time-saving shortcuts for the most common aptitude topics in TCS NQT — percentages, T&W, P&L, probability.',content:'<h2>TCS NQT Aptitude Shortcuts</h2><h3>Percentage</h3><ul><li>x% of y = y% of x (swap trick!)</li><li>Successive %: a then b → a+b+ab/100</li></ul><h3>Time & Work — LCM Method</h3><pre>A does in 12 days, B in 18 days:\nLCM(12,18) = 36 total work\nA rate = 3 units/day, B rate = 2 units/day\nTogether = 5/day → Days = 36/5 = 7.2 days</pre><h3>Profit & Loss Tricks</h3><ul><li>Same SP, x% profit and x% loss → always x²/100 % LOSS</li><li>Discount d%, Profit p% → CP = SP×(100-d)/(100+p)</li></ul><h3>Probability Facts</h3><ul><li>Cards: 52 total, 4 suits (13 each), 12 face cards</li><li>Dice: P(sum=7) = 1/6 (most common sum)</li></ul>'},
+  {id:7,cat:'dsa',title:'20 Must-Solve Array Problems for Placements',author:'Vikram P',time:'5h ago',src:'LeetCode',likes:203,excerpt:'The definitive 20 array problems every placement aspirant must solve — from Two Sum to Trapping Rain Water.',content:'<h2>Must-Solve Array Problems</h2><h3>Easy</h3><ul><li>Two Sum (HashMap)</li><li>Best Time to Buy Stock (track min)</li><li>Move Zeros (two pointer)</li><li>Missing Number (sum formula)</li><li>Maximum Subarray (Kadane\'s)</li><li>Second Maximum (single pass)</li></ul><h3>Medium</h3><ul><li>3Sum (sort + two pointer)</li><li>Subarray Sum = K (prefix sum + map)</li><li>Merge Intervals (sort by start)</li><li>Find Duplicate (Floyd\'s cycle)</li><li>Top K Frequent (min-heap)</li></ul><h3>Hard</h3><ul><li>Trapping Rain Water (two pointer)</li><li>Largest Rectangle in Histogram (monotonic stack)</li></ul><pre>// Kadane\'s — most important\nint maxSub(int[] a) {\n    int cur=a[0], max=a[0];\n    for(int i=1;i&lt;a.length;i++){\n        cur=Math.max(a[i],cur+a[i]);\n        max=Math.max(max,cur);\n    }\n    return max;\n}</pre>'},
+  {id:8,cat:'interview',title:'Cognizant GenC Next 2025 — All Rounds + Salary',author:'Deepa M',time:'3d ago',src:'AmbitionBox',likes:129,excerpt:'Cleared Cognizant GenC Next with 8.2 LPA. Detailed breakdown of online assessment, coding, technical, and HR rounds.',content:'<h2>Cognizant GenC Next 2025</h2><p>Package: 8.2 LPA | Location: Bangalore | Total Rounds: 4</p><h3>Round 1: Online Assessment (90 min)</h3><p>AMCAT-based. 4 sections: English (18Q), Quant (16Q), Logical (14Q), Programming (25Q).</p><h3>Round 2: Coding (45 min, 2 problems)</h3><p>Both medium level on HackerEarth. One string, one array. Use Java with clean comments.</p><h3>Round 3: Technical Interview (60 min)</h3><ul><li>OOP: polymorphism real-world example</li><li>ArrayList vs LinkedList time complexity</li><li>Thread vs Runnable difference</li><li>SQL: 2nd highest salary</li><li>Deep dive into CareerOS project!</li></ul><h3>Round 4: HR (30 min)</h3><p>Standard HR questions. Research Cognizant\'s recent projects before interview.</p>'}
+];
+
+let allBlogs=[...JSON.parse(localStorage.getItem('userBlogs')||'[]').reverse(),...BLOGS];
+let curCat='all';
+
+const AV_COLS=['#7c3aed','#0891b2','#059669','#dc2626','#d97706','#2563eb'];
+const CAT_CLASSES={dsa:'c-dsa',aptitude:'c-apt',java:'c-java',placement:'c-place',career:'c-career',interview:'c-inter'};
+const CAT_LABELS={dsa:'DSA',aptitude:'Aptitude',java:'Java',placement:'Placement',career:'Career',interview:'Interview'};
+
+function setCat(cat,btn){curCat=cat;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+
+function render(){
+  const list=allBlogs.filter(b=>curCat==='all'||b.cat===curCat);
+  const el=document.getElementById('blog-list');
+  if(!list.length){el.innerHTML='<div style="text-align:center;padding:60px;color:var(--text2)">No blogs found.</div>';return;}
+  el.innerHTML=list.map(b=>`<div class="blog-card" onclick="readBlog(${b.id})">
+    <div class="btop"><span class="bcat ${CAT_CLASSES[b.cat]||'c-career'}">${CAT_LABELS[b.cat]||'Blog'}</span><span class="bsrc">📰 ${b.src}</span></div>
+    <div class="btit">${b.title}</div>
+    <div class="bexc">${b.excerpt}</div>
+    <div class="bftr"><span class="bauthor">👤 ${b.author}</span>
+      <button class="like-btn" onclick="event.stopPropagation();likeBlog(${b.id},this)">❤️ ${b.likes}</button>
+      <span class="btime">${b.time}</span></div>
+  </div>`).join('');
+
+  const top=[...allBlogs].sort((a,b)=>b.likes-a.likes).slice(0,5);
+  document.getElementById('trending').innerHTML=top.map(b=>`<div class="trend-item" onclick="readBlog(${b.id})">${b.title}</div>`).join('');
+}
+
+function readBlog(id){
+  const b=allBlogs.find(x=>x.id===id);if(!b)return;
+  document.getElementById('read-tit').textContent=b.title;
+  document.getElementById('read-body').innerHTML=
+    `<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+      <div style="width:34px;height:34px;border-radius:50%;background:${AV_COLS[id%AV_COLS.length]};display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff">${b.author.charAt(0)}</div>
+      <div><div style="font-weight:700;font-size:14px">${b.author}</div><div style="font-size:12px;color:var(--text3)">${b.time} · Source: ${b.src}</div></div></div>`+b.content;
+  document.getElementById('readMo').classList.add('active');
+}
+
+function likeBlog(id,btn){
+  const b=allBlogs.find(x=>x.id===id);if(!b)return;
+  b.likes++;btn.textContent='❤️ '+b.likes;btn.style.color='var(--red)';
+}
+
+function openWrite(){document.getElementById('writeMo').classList.add('active');}
+
+function submitBlog(){
+  const title=document.getElementById('bt').value.trim();
+  const content=document.getElementById('bcont').value.trim();
+  const cat=document.getElementById('bc').value;
+  const tags=document.getElementById('btags').value;
+  if(!title||!content){alert('Fill title and content.');return;}
+  const id=Date.now();
+  const nb={id,cat,title,author:'You',time:'Just now',src:'CareerOS Community',likes:0,
+    excerpt:content.substring(0,150)+'...',
+    content:content.replace(/## (.+)/g,'<h2>$1</h2>').replace(/### (.+)/g,'<h3>$1</h3>').replace(/\n\n/g,'<br/><br/>')};
+  const stored=JSON.parse(localStorage.getItem('userBlogs')||'[]');
+  stored.push(nb);localStorage.setItem('userBlogs',JSON.stringify(stored));
+  allBlogs.unshift(nb);render();
+  document.getElementById('writeMo').classList.remove('active');
+  document.getElementById('bt').value='';document.getElementById('bcont').value='';
+  alert('✅ Blog published!');
+}
+
+document.querySelectorAll('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');}));
+render();
+</script>
+</body></html>

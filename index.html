@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CareerOS – Learn. Build. Get Hired.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0e1a;--bg2:#0f1524;--bg3:#141929;--card:#161d2e;--card2:#1c2438;
+  --border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;
+  --gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;
+  --font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 20px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(0,212,255,.07) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--accent);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero-badge span{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+h1{font-size:clamp(36px,6vw,72px);font-weight:800;line-height:1.1;margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto 40px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,.3)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border);padding:14px 32px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* STATS */
+.stats-bar{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:32px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 0 60px}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--accent)}
+.stat-label{font-size:13px;color:var(--text2);margin-top:2px}
+
+/* SECTION */
+.section{padding:0 24px 60px;max-width:1300px;margin:0 auto}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.section-title{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.section-title span{font-size:22px}
+.see-all{color:var(--accent);font-size:14px;text-decoration:none;font-weight:600}
+.see-all:hover{text-decoration:underline}
+
+/* GRID CARDS */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:all .2s;text-decoration:none;display:block;color:var(--text)}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,212,255,.1)}
+.card-icon{font-size:28px;margin-bottom:12px}
+.card-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.5}
+.card-meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px;background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.2)}
+.tag.green{background:rgba(16,185,129,.1);color:var(--accent3);border-color:rgba(16,185,129,.2)}
+.tag.purple{background:rgba(124,58,237,.1);color:#a78bfa;border-color:rgba(124,58,237,.2)}
+.tag.gold{background:rgba(245,158,11,.1);color:var(--gold);border-color:rgba(245,158,11,.2)}
+
+/* TOPIC CARD */
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;cursor:pointer;text-decoration:none;display:block;color:var(--text)}
+.topic-card:hover{border-color:var(--accent);box-shadow:0 8px 30px rgba(0,212,255,.1)}
+.topic-header{padding:18px 20px 14px;display:flex;gap:14px;align-items:flex-start}
+.topic-icon{font-size:32px;line-height:1}
+.topic-info{flex:1}
+.topic-name{font-size:16px;font-weight:700;margin-bottom:4px}
+.topic-count{font-size:12px;color:var(--text2)}
+.topic-progress{height:3px;background:var(--bg3);margin:0 20px 16px}
+.topic-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.topic-footer{padding:12px 20px;background:var(--bg3);display:flex;gap:8px}
+.topic-btn{flex:1;padding:7px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.topic-btn:hover,.topic-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.topic-btn.outline:hover{background:rgba(0,212,255,.1);color:var(--accent);border-color:var(--accent)}
+
+/* LIVE JOBS */
+.jobs-ticker{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.live-dot{width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+.jobs-count{font-size:13px;font-weight:700;color:var(--accent3)}
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.job-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:all .2s;cursor:pointer}
+.job-card:hover{border-color:var(--accent3);transform:translateY(-2px)}
+.job-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.job-title{font-size:15px;font-weight:700}
+.job-fresh{font-size:10px;font-weight:700;background:rgba(16,185,129,.15);color:var(--accent3);padding:2px 8px;border-radius:100px;border:1px solid rgba(16,185,129,.3)}
+.job-company{font-size:13px;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.job-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.job-footer{display:flex;justify-content:space-between;align-items:center}
+.job-posted{font-size:11px;color:var(--text3)}
+.job-match{font-size:12px;font-weight:700;color:var(--gold)}
+.btn-train{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .2s}
+.btn-train:hover{opacity:.85;transform:scale(1.03)}
+
+/* RESUME PREVIEW */
+.resume-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.resume-card{background:var(--card);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.resume-card:hover{border-color:var(--accent);transform:scale(1.02)}
+.resume-card.primary-selected{border-color:var(--gold);box-shadow:0 0 20px rgba(245,158,11,.2)}
+.resume-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,var(--bg2),var(--card2))}
+.resume-info{padding:12px}
+.resume-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.resume-style{font-size:11px;color:var(--text2)}
+.primary-badge{position:absolute;top:8px;right:8px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:2px 8px;border-radius:100px}
+.resume-actions{display:flex;gap:6px;padding:0 12px 12px}
+.res-btn{flex:1;padding:5px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:var(--font);transition:all .2s}
+.res-btn:hover{border-color:var(--accent);color:var(--accent)}
+.res-btn.primary-btn{background:rgba(245,158,11,.15);border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;color:var(--text3);font-size:13px;margin-top:40px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;width:90%;max-width:520px;transform:scale(.9);transition:transform .3s;max-height:90vh;overflow-y:auto}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:18px;font-weight:700}
+.modal-close{background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;padding:4px;line-height:1}
+.modal-close:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">C</div>
+    <span class="logo-text">CareerOS</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="learn.html">📚 Learn</a>
+    <a href="aptitude.html">🧮 Aptitude</a>
+    <a href="coding.html">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a>
+    <a href="blogs.html">✍️ Blogs</a>
+    <a href="community.html">💬 Community</a>
+    <a href="resume.html">📄 Resume</a>
+    <a href="chatbot.html">🤖 AI Chat</a>
+  </div>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">Start Learning →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span></span> 2,847 jobs posted in last 48 hours</div>
+  <h1>Learn. Build.<br/><em>Get Hired.</em></h1>
+  <p class="hero-sub">Your all-in-one career platform — DSA practice, aptitude training, AI-powered resume builder, and real-time job matching.</p>
+  <div class="hero-btns">
+    <a href="learn.html" class="btn-primary">🚀 Start Learning</a>
+    <a href="jobs.html" class="btn-secondary">💼 Browse Jobs</a>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" id="jobCount">2,847</div><div class="stat-label">Jobs posted (48h)</div></div>
+  <div class="stat"><div class="stat-num">150+</div><div class="stat-label">DSA Topics</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Resume Templates</div></div>
+  <div class="stat"><div class="stat-num">50k+</div><div class="stat-label">Students trained</div></div>
+</div>
+
+<div class="section">
+
+  <!-- LEARN TOPICS -->
+  <div class="section-header">
+    <div class="section-title"><span>📚</span> Topics to Master</div>
+    <a href="learn.html" class="see-all">View All →</a>
+  </div>
+  <div class="grid-3" style="margin-bottom:48px">
+    <a href="learn.html#dsa" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🧮</div>
+        <div class="topic-info">
+          <div class="topic-name">Data Structures & Algorithms</div>
+          <div class="topic-count">24 subtopics · 480 problems</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:35%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+    <a href="learn.html#quant" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">📐</div>
+        <div class="topic-info">
+          <div class="topic-name">Quantitative Aptitude</div>
+          <div class="topic-count">20 subtopics · 600 questions</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:20%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+    <a href="learn.html#logical" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🧩</div>
+        <div class="topic-info">
+          <div class="topic-name">Logical Reasoning</div>
+          <div class="topic-count">15 subtopics · 450 questions</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:50%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+    <a href="learn.html#verbal" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">📝</div>
+        <div class="topic-info">
+          <div class="topic-name">Verbal Ability</div>
+          <div class="topic-count">12 subtopics · 360 questions</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:15%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+    <a href="learn.html#cs" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">💻</div>
+        <div class="topic-info">
+          <div class="topic-name">CS Fundamentals</div>
+          <div class="topic-count">18 subtopics · 320 questions</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:60%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+    <a href="learn.html#system" class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🏗️</div>
+        <div class="topic-info">
+          <div class="topic-name">System Design</div>
+          <div class="topic-count">10 subtopics · 50 case studies</div>
+        </div>
+      </div>
+      <div class="topic-progress"><div class="topic-progress-fill" style="width:10%"></div></div>
+      <div class="topic-footer">
+        <button class="topic-btn outline">📖 Learn</button>
+        <button class="topic-btn primary">🎯 Mock Test</button>
+      </div>
+    </a>
+  </div>
+
+  <!-- LIVE JOBS -->
+  <div class="section-header">
+    <div class="section-title"><span>💼</span> Live Jobs <span style="font-size:13px;color:var(--accent3);font-weight:600;margin-left:6px">• Updated now</span></div>
+    <a href="jobs.html" class="see-all">See all jobs →</a>
+  </div>
+  <div class="jobs-ticker">
+    <div class="live-dot"></div>
+    <span class="jobs-count" id="liveCount">Loading...</span>
+    <span style="font-size:13px;color:var(--text2)">jobs posted in the last 48 hours — updated every 30 seconds</span>
+  </div>
+  <div class="jobs-grid" id="homeJobs"></div>
+
+  <!-- RESUME BUILDER -->
+  <div class="section-header" style="margin-top:48px">
+    <div class="section-title"><span>📄</span> Resume Builder</div>
+    <a href="resume.html" class="see-all">All 15+ templates →</a>
+  </div>
+  <div class="resume-grid" id="homeResumes"></div>
+
+</div>
+
+<footer>© 2025 CareerOS. Built for placement warriors. 🚀 | <a href="chatbot.html" style="color:var(--accent);text-decoration:none">AI Chat</a> | <a href="learn.html" style="color:var(--accent);text-decoration:none">Learn</a></footer>
+
+<!-- JOB MODAL -->
+<div class="modal-overlay" id="jobModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalJobTitle">Job Details</div>
+      <button class="modal-close" onclick="closeModal('jobModal')">×</button>
+    </div>
+    <div id="modalJobBody"></div>
+  </div>
+</div>
+
+<script>
+// Live job counter
+const jobTitles=["Software Engineer","Frontend Developer","Backend Developer","Full Stack Developer","Data Analyst","ML Engineer","DevOps Engineer","Cloud Architect","Android Developer","iOS Developer","React Developer","Node.js Developer","Python Developer","Java Developer","QA Engineer"];
+const companies=["Google","Microsoft","Amazon","Flipkart","Swiggy","Zomato","Infosys","TCS","Wipro","HCL","Accenture","Deloitte","Paytm","PhonePe","CRED","Razorpay","Zepto","Meesho","Ola","Freshworks"];
+const locs=["Bangalore","Mumbai","Hyderabad","Chennai","Pune","Delhi NCR","Remote","Noida","Kolkata"];
+const stacks=[["React","Node.js","MongoDB"],["Java","Spring Boot","MySQL"],["Python","Django","PostgreSQL"],["Angular","TypeScript","AWS"],["Flutter","Dart","Firebase"],["Go","Docker","Kubernetes"]];
+
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function randN(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function timeAgo(){const h=randN(1,47);return h<2?h+' hour ago':h+' hours ago'}
+
+function genJob(){
+  const s=rand(stacks);
+  return{id:Math.random().toString(36).slice(2),title:rand(jobTitles),company:rand(companies),loc:rand(locs),salary:(randN(4,25)*100000),exp:randN(0,5),stack:s,posted:timeAgo(),match:randN(60,98)};
+}
+
+let jobs=[];
+function refreshJobs(){
+  const n=randN(100,300);
+  jobs=Array.from({length:Math.max(n,20)},genJob);
+  const cnt=randN(2400,3200);
+  document.getElementById('liveCount').textContent=cnt.toLocaleString();
+  document.getElementById('jobCount').textContent=cnt.toLocaleString();
+  renderHomeJobs();
+}
+
+function renderHomeJobs(){
+  const el=document.getElementById('homeJobs');
+  if(!el)return;
+  el.innerHTML=jobs.slice(0,6).map(j=>`
+    <div class="job-card" onclick="openJob('${j.id}')">
+      <div class="job-header">
+        <div class="job-title">${j.title}</div>
+        <span class="job-fresh">NEW</span>
+      </div>
+      <div class="job-company">🏢 ${j.company} · 📍 ${j.loc}</div>
+      <div class="job-tags">
+        ${j.stack.map(s=>`<span class="tag">${s}</span>`).join('')}
+        <span class="tag green">${j.exp===0?'Fresher':j.exp+'y exp'}</span>
+      </div>
+      <div class="job-footer">
+        <span class="job-posted">⏱ ${j.posted}</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="job-match">⭐ ${j.match}% match</span>
+          <button class="btn-train" onclick="event.stopPropagation();trainAI('${j.id}')">🤖 Train with AI</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openJob(id){
+  const j=jobs.find(x=>x.id===id);
+  if(!j)return;
+  document.getElementById('modalJobTitle').textContent=j.title;
+  document.getElementById('modalJobBody').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:18px;font-weight:700;color:var(--accent)">${j.company}</div>
+          <div style="color:var(--text2);font-size:14px">📍 ${j.loc}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:800;color:var(--accent3)">₹${(j.salary/100000).toFixed(1)} LPA</div>
+          <div style="font-size:12px;color:var(--text2)">⏱ ${j.posted}</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:8px;font-weight:600">REQUIRED SKILLS</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${j.stack.map(s=>`<span class="tag">${s}</span>`).join('')}<span class="tag green">${j.exp===0?'Fresher':'${j.exp}+ yrs'}</span></div>
+      </div>
+      <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:14px">
+        <div style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:6px">⭐ ${j.match}% Resume Match</div>
+        <div style="font-size:13px;color:var(--text2)">Your primary resume matches ${j.match}% of this job's requirements. Train with AI to boost it!</div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="trainAI('${j.id}');closeModal('jobModal')">🤖 Train with AI for this Job</button>
+      <button class="btn-secondary" style="width:100%;padding:12px;font-size:14px">📤 Apply Now</button>
+    </div>`;
+  document.getElementById('jobModal').classList.add('active');
+}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+function trainAI(jobId){
+  const j=jobs.find(x=>x.id===jobId);
+  if(j){localStorage.setItem('trainJob',JSON.stringify(j));location.href='chatbot.html?train=1';}
+}
+
+// Resume previews
+const resumeTemplates=[
+  {name:'Minimal Pro',icon:'📋',style:'Clean & minimal',color:'#00d4ff'},
+  {name:'Executive',icon:'💼',style:'Corporate look',color:'#7c3aed'},
+  {name:'Creative',icon:'🎨',style:'Bold & colorful',color:'#f59e0b'},
+  {name:'Tech Focus',icon:'💻',style:'Dev-centric',color:'#10b981'},
+  {name:'Academic',icon:'🎓',style:'Research friendly',color:'#3b82f6'},
+];
+function renderResumes(){
+  const el=document.getElementById('homeResumes');
+  if(!el)return;
+  const primary=localStorage.getItem('primaryResume')||'0';
+  el.innerHTML=resumeTemplates.map((t,i)=>`
+    <div class="resume-card ${primary==i?'primary-selected':''}" onclick="location.href='resume.html'">
+      ${primary==i?'<div class="primary-badge">⭐ PRIMARY</div>':''}
+      <div class="resume-thumb" style="background:linear-gradient(135deg,rgba(${hexToRgb(t.color)},.15),var(--card2))">${t.icon}</div>
+      <div class="resume-info">
+        <div class="resume-name">${t.name}</div>
+        <div class="resume-style">${t.style}</div>
+      </div>
+      <div class="resume-actions">
+        <button class="res-btn" onclick="event.stopPropagation();location.href='resume.html'">Edit</button>
+        <button class="res-btn primary-btn" onclick="event.stopPropagation();setPrimary(${i})">Set Primary</button>
+      </div>
+    </div>`).join('');
+}
+function hexToRgb(hex){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `${r},${g},${b}`;}
+function setPrimary(i){localStorage.setItem('primaryResume',i);renderResumes();}
+
+refreshJobs();
+renderResumes();
+setInterval(()=>{refreshJobs();},30000);
+document.addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('active');});
+</script>
+</body>
+</html>

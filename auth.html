@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CareerOS – Sign In / Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0e1a;--bg2:#0f1524;--card:#161d2e;--card2:#1c2438;
+  --border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;
+  --red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--font:'Outfit',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+body::before{content:'';position:absolute;top:-300px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(0,212,255,.06) 0%,transparent 70%);pointer-events:none}
+body::after{content:'';position:absolute;bottom:-200px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.06) 0%,transparent 70%);pointer-events:none}
+.logo-wrap{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:28px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.logo-text{font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 32px;width:100%;max-width:440px;position:relative;z-index:1}
+.auth-card::before{content:'';position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(124,58,237,.1));z-index:-1;opacity:0;transition:opacity .3s}
+.auth-card:hover::before{opacity:1}
+.tabs{display:flex;background:var(--bg2);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px}
+.tab{flex:1;padding:9px;border-radius:7px;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.field{margin-bottom:16px}
+label{font-size:13px;font-weight:600;color:var(--text2);display:block;margin-bottom:6px}
+input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--font);font-size:15px;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--accent)}
+input::placeholder{color:var(--text2)}
+.info-box{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--accent);margin-bottom:16px;display:none;align-items:flex-start;gap:8px;word-break:break-word}
+.info-box.show{display:flex}
+.info-box.error{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25);color:var(--red)}
+.info-box.success{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25);color:var(--accent3)}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;padding:13px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.switch-note{text-align:center;font-size:13px;color:var(--text2);margin-top:18px}
+.switch-note a{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="auth-card">
+  <a class="logo-wrap" href="index.html">
+    <div class="logo-icon">C</div>
+    <span class="logo-text">CareerOS</span>
+  </a>
+
+  <div class="info-box" id="alertBox"><span id="alertMsg"></span></div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab active" onclick="switchTab('login')">Sign In</button>
+    <button class="tab" onclick="switchTab('register')">Register</button>
+  </div>
+
+  <!-- ===== LOGIN ===== -->
+  <div id="loginFlow">
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+    <button class="submit-btn" id="loginBtn" onclick="doLogin()">
+      <span class="spinner" id="loginSpin"></span>Sign In &rarr;
+    </button>
+    <div class="switch-note">Don't have an account? <a onclick="switchTab('register')">Register</a></div>
+  </div>
+
+  <!-- ===== REGISTER ===== -->
+  <div id="registerFlow" style="display:none">
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Your full name"/>
+    </div>
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+    <button class="submit-btn" id="regBtn" onclick="doRegister()">
+      <span class="spinner" id="regSpin"></span>Create Account &rarr;
+    </button>
+    <div class="switch-note">Already have an account? <a onclick="switchTab('login')">Sign In</a></div>
+  </div>
+</div>
+
+<script>
+const USERS_KEY   = 'careeros_users';
+const SESSION_KEY = 'careeros_session';
+
+const getUsers   = () => { try{ return JSON.parse(localStorage.getItem(USERS_KEY)||'{}'); }catch{ return {}; } };
+const saveUsers  = u  => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+const saveSession= s  => localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+
+let alertTimer = null;
+function showAlert(msg, type='info', autohide=5000){
+  clearTimeout(alertTimer);
+  const box = document.getElementById('alertBox');
+  box.className = 'info-box show ' + type;
+  document.getElementById('alertMsg').textContent = msg;
+  if(autohide > 0) alertTimer = setTimeout(() => box.classList.remove('show'), autohide);
+}
+
+function setSpinner(id, on){ document.getElementById(id).style.display = on ? 'inline-block' : 'none'; }
+
+// Redirect if already logged in
+(function(){
+  let s = null;
+  try{ s = JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); }catch{}
+  if(s && s.email){
+    const dest = sessionStorage.getItem('careeros_redirect') || 'index.html';
+    sessionStorage.removeItem('careeros_redirect');
+    window.location.replace(dest);
+  }
+})();
+
+// Default tab: register if no users yet, else login
+(function(){
+  switchTab(Object.keys(getUsers()).length === 0 ? 'register' : 'login');
+})();
+
+function switchTab(tab){
+  document.getElementById('loginFlow').style.display    = tab === 'login'    ? '' : 'none';
+  document.getElementById('registerFlow').style.display = tab === 'register' ? '' : 'none';
+  document.querySelectorAll('.tab').forEach((t,i) =>
+    t.classList.toggle('active', (i===0&&tab==='login') || (i===1&&tab==='register'))
+  );
+  document.getElementById('alertBox').classList.remove('show');
+}
+
+// ── LOGIN ────────────────────────────────────────────────────────────────────
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showAlert('Enter a valid email address.','error'); return; }
+
+  const users = getUsers();
+  if(!users[email]){ showAlert('No account found. Please register first.','error'); return; }
+
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; setSpinner('loginSpin', true);
+
+  setTimeout(() => {
+    saveSession({ email, name: users[email].name, loggedAt: Date.now() });
+    btn.disabled = false; setSpinner('loginSpin', false);
+    showAlert('Signed in! Redirecting...', 'success');
+    setTimeout(() => {
+      const dest = sessionStorage.getItem('careeros_redirect') || 'index.html';
+      sessionStorage.removeItem('careeros_redirect');
+      window.location.replace(dest);
+    }, 800);
+  }, 500);
+}
+
+// ── REGISTER ─────────────────────────────────────────────────────────────────
+function doRegister(){
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+
+  if(!name){ showAlert('Please enter your full name.','error'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showAlert('Enter a valid email address.','error'); return; }
+
+  const users = getUsers();
+  if(users[email]){ showAlert('Account already exists. Please sign in.','error'); switchTab('login'); return; }
+
+  const btn = document.getElementById('regBtn');
+  btn.disabled = true; setSpinner('regSpin', true);
+
+  setTimeout(() => {
+    users[email] = { name, email, registeredAt: Date.now() };
+    saveUsers(users);
+    saveSession({ email, name, loggedAt: Date.now() });
+    btn.disabled = false; setSpinner('regSpin', false);
+    showAlert('Account created! Redirecting...', 'success');
+    setTimeout(() => {
+      const dest = sessionStorage.getItem('careeros_redirect') || 'index.html';
+      sessionStorage.removeItem('careeros_redirect');
+      window.location.replace(dest);
+    }, 800);
+  }, 500);
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Enter') return;
+  if(document.getElementById('loginFlow').style.display !== 'none') doLogin();
+  else doRegister();
+});
+</script>
+</body>
+</html>

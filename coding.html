@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Coding Practice — CareerOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1524;--card:#161d2e;--card2:#1c2438;--border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+.wrap{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--border);padding:14px 10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;flex-shrink:0}
+.sb-lbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin:14px 0 5px;display:block}
+.sb-btn{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left}
+.sb-btn:hover,.sb-btn.active{background:rgba(0,212,255,.08);color:var(--accent)}
+.sb-n{margin-left:auto;font-size:10px;background:var(--card2);color:var(--text3);padding:1px 5px;border-radius:8px}
+.main{flex:1;padding:22px 26px}
+.ph{font-size:26px;font-weight:800;margin-bottom:4px}
+.ps{font-size:13px;color:var(--text2);margin-bottom:18px}
+.fb{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.fb input{padding:7px 12px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;outline:none;font-family:var(--font);width:220px}
+.fb input:focus{border-color:var(--accent)}
+.fd{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.fd.active{background:var(--accent);color:#0a0e1a;border-color:var(--accent)}
+.ts{margin-bottom:38px}
+.th{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ti{font-size:24px}
+.tn{font-size:18px;font-weight:800}
+.tm{font-size:12px;color:var(--text2);margin-top:2px}
+.pr{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--card);border:1px solid var(--border);border-radius:11px;margin-bottom:7px;cursor:pointer;transition:all .2s}
+.pr:hover{border-color:var(--accent);background:var(--card2)}
+.pn{font-size:12px;font-weight:700;color:var(--text3);width:28px;text-align:center;flex-shrink:0}
+.pt{flex:1;font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.dtags{display:flex;gap:5px;flex-wrap:wrap}
+.de{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+.de.Easy{background:rgba(16,185,129,.1);color:var(--accent3);border:1px solid rgba(16,185,129,.2)}
+.de.Medium{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)}
+.de.Hard{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.ct{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:rgba(0,212,255,.08);color:var(--accent);border:1px solid rgba(0,212,255,.15)}
+.ptm{font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto}
+.dl-all{margin-left:auto;background:rgba(124,58,237,.1);color:#a78bfa;border:1px solid rgba(124,58,237,.25);padding:5px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font)}
+/* Modal */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.active{opacity:1;pointer-events:all}
+.md{background:var(--bg2);border:1px solid var(--border);border-radius:18px;width:100%;max-width:980px;max-height:92vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.ml{padding:20px;border-right:1px solid var(--border);overflow-y:auto;max-height:92vh}
+.mr{padding:20px;background:var(--bg);overflow-y:auto;max-height:92vh}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.mtit{font-size:17px;font-weight:800;line-height:1.3;flex:1;margin-right:10px}
+.cx{background:var(--card2);border:none;color:var(--text2);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:17px;font-family:var(--font);flex-shrink:0}
+.dc{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:10px}
+.desc{font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:12px}
+.ex{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:11px 13px;margin-bottom:8px;font-size:12.5px}
+.exl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.exc{font-family:var(--mono);color:var(--text2);white-space:pre-wrap}
+.ap{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.15);border-radius:9px;padding:11px 13px;margin-bottom:10px;font-size:13px;color:var(--text2);line-height:1.7}
+.apl{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.cx2{background:rgba(245,158,11,.08);color:var(--gold);border:1px solid rgba(245,158,11,.2);padding:6px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);margin-right:7px}
+.sx{background:rgba(16,185,129,.08);color:var(--accent3);border:1px solid rgba(16,185,129,.2);padding:6px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.hint{display:none;margin-top:10px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:9px;padding:11px 13px;font-size:13px;color:#fbbf24;line-height:1.6}
+.tabs{display:flex;gap:2px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.tab{padding:5px 12px;border-radius:7px;border:none;background:none;color:var(--text2);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.tab.active{background:var(--card2);color:var(--accent)}
+.code{background:#0d1117;border-radius:10px;padding:14px;font-family:var(--mono);font-size:11.5px;color:#e6edf3;overflow-x:auto;white-space:pre;line-height:1.7;border:1px solid #30363d;margin-bottom:10px}
+.cx3{width:100%;padding:9px;background:rgba(124,58,237,.12);color:#a78bfa;border:1px solid rgba(124,58,237,.25);border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font);margin-top:6px}
+.cpx{display:flex;gap:8px;margin-bottom:12px}
+.cpchip{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:5px 11px;font-size:12px;font-family:var(--mono)}
+.cpchip label{display:block;font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;font-family:var(--font)}
+.cpchip span{color:var(--accent);font-weight:700}
+@media(max-width:768px){.md{grid-template-columns:1fr}.sidebar{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">C</div><span class="logo-text">CareerOS</span></a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a><a href="learn.html">📚 Learn</a>
+    <a href="aptitude.html">🧮 Aptitude</a><a href="coding.html" class="active">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a><a href="resume.html">📄 Resume</a><a href="chatbot.html">🤖 AI</a>
+  </div>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">🤖 AI Coach</button>
+</nav>
+<div class="wrap">
+<aside class="sidebar">
+  <span class="sb-lbl">Topics</span>
+  <button class="sb-btn active" onclick="sc('arrays')">📦 Arrays <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('strings')">🔤 Strings <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('linkedlist')">🔗 Linked Lists <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('stacks')">📚 Stack & Queue <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('trees')">🌳 Trees & BST <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('dp')">🎯 Dynamic Prog <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('graphs')">🕸️ Graphs <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('sorting')">🔢 Sorting <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('hashing')">🗃️ Hashing <span class="sb-n">10</span></button>
+  <button class="sb-btn" onclick="sc('greedy')">🏆 Greedy <span class="sb-n">10</span></button>
+  <span class="sb-lbl">Filter</span>
+  <button class="sb-btn" onclick="fd('Easy')">🟢 Easy</button>
+  <button class="sb-btn" onclick="fd('Medium')">🟡 Medium</button>
+  <button class="sb-btn" onclick="fd('Hard')">🔴 Hard</button>
+  <button class="sb-btn" onclick="fd('')">🔵 All</button>
+  <span class="sb-lbl">Company</span>
+  <button class="sb-btn" onclick="fc('TCS')">TCS</button>
+  <button class="sb-btn" onclick="fc('Amazon')">Amazon</button>
+  <button class="sb-btn" onclick="fc('Google')">Google</button>
+  <button class="sb-btn" onclick="fc('')">All Companies</button>
+</aside>
+<main class="main">
+  <div class="ph">💻 Coding Practice</div>
+  <div class="ps">10 problems per topic · Java + Python solutions · Downloadable PDF notes</div>
+  <div class="fb">
+    <input placeholder="🔍 Search problems..." oninput="fs(this.value)"/>
+    <button class="fd active" onclick="fdb('',this)">All</button>
+    <button class="fd" onclick="fdb('Easy',this)">🟢 Easy</button>
+    <button class="fd" onclick="fdb('Medium',this)">🟡 Medium</button>
+    <button class="fd" onclick="fdb('Hard',this)">🔴 Hard</button>
+  </div>
+  <div id="cont"></div>
+</main>
+</div>
+<!-- Modal -->
+<div class="mo" id="mo">
+  <div class="md">
+    <div class="ml" id="ml"></div>
+    <div class="mr" id="mr"></div>
+  </div>
+</div>
+<script>
+const T=[
+{id:'arrays',icon:'📦',title:'Arrays',meta:'Two Pointer · Sliding Window · Prefix Sum · Binary Search',
+ P:[
+  {id:'a1',n:'Maximum Subarray (Kadane\'s)',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Find the contiguous subarray with the largest sum.',
+   ex:[{i:'[-2,1,-3,4,-1,2,1,-5,4]',o:'6 (subarray [4,-1,2,1])'}],
+   ap:'Track current sum and max sum. If current sum goes negative, reset it to 0.',
+   hint:'curSum = max(num, curSum+num); maxSum = max(maxSum, curSum)',
+   java:`public static int maxSubArray(int[] nums) {
+    int cur = nums[0], max = nums[0];
+    for (int i = 1; i < nums.length; i++) {
+        cur = Math.max(nums[i], cur + nums[i]);
+        max = Math.max(max, cur);
+    }
+    return max;
+}`,
+   py:`def max_subarray(nums):
+    cur = max_sum = nums[0]
+    for n in nums[1:]:
+        cur = max(n, cur + n)
+        max_sum = max(max_sum, cur)
+    return max_sum`},
+  {id:'a2',n:'Best Time to Buy and Sell Stock',d:'Easy',cos:['TCS','Amazon','Google'],t:'O(n)',s:'O(1)',
+   desc:'Find the maximum profit from one buy-sell transaction.',
+   ex:[{i:'[7,1,5,3,6,4]',o:'5 (buy at 1, sell at 6)'}],
+   ap:'Track minimum price seen so far and compute profit at each step.',
+   hint:'profit = max(profit, price - minPrice)',
+   java:`public static int maxProfit(int[] prices) {
+    int minP = prices[0], profit = 0;
+    for (int p : prices) {
+        minP = Math.min(minP, p);
+        profit = Math.max(profit, p - minP);
+    }
+    return profit;
+}`,
+   py:`def max_profit(prices):
+    min_p, profit = prices[0], 0
+    for p in prices:
+        min_p = min(min_p, p)
+        profit = max(profit, p - min_p)
+    return profit`},
+  {id:'a3',n:'Product of Array Except Self',d:'Medium',cos:['Amazon','Google'],t:'O(n)',s:'O(1)',
+   desc:'Return an array where each element is the product of all other elements (no division).',
+   ex:[{i:'[1,2,3,4]',o:'[24,12,8,6]'}],
+   ap:'Two passes: left pass stores prefix products, right pass multiplies suffix products.',
+   hint:'res[i] = product of all left * product of all right',
+   java:`public static int[] productExceptSelf(int[] nums) {
+    int n = nums.length;
+    int[] res = new int[n];
+    res[0] = 1;
+    for (int i = 1; i < n; i++) res[i] = res[i-1] * nums[i-1];
+    int right = 1;
+    for (int i = n-1; i >= 0; i--) { res[i] *= right; right *= nums[i]; }
+    return res;
+}`,
+   py:`def product_except_self(nums):
+    n = len(nums); res = [1]*n
+    for i in range(1, n): res[i] = res[i-1] * nums[i-1]
+    right = 1
+    for i in range(n-1, -1, -1):
+        res[i] *= right; right *= nums[i]
+    return res`},
+  {id:'a4',n:'Rotate Array',d:'Medium',cos:['TCS','Infosys'],t:'O(n)',s:'O(1)',
+   desc:'Rotate array to the right by k steps in-place.',
+   ex:[{i:'[1,2,3,4,5,6,7], k=3',o:'[5,6,7,1,2,3,4]'}],
+   ap:'Reverse entire array, then reverse first k, then reverse rest.',
+   hint:'Three reverses: all → first k → last n-k',
+   java:`public static void rotate(int[] nums, int k) {
+    k %= nums.length;
+    reverse(nums, 0, nums.length-1);
+    reverse(nums, 0, k-1);
+    reverse(nums, k, nums.length-1);
+}
+static void reverse(int[] a, int l, int r) {
+    while (l < r) { int t=a[l]; a[l++]=a[r]; a[r--]=t; }
+}`,
+   py:`def rotate(nums, k):
+    k %= len(nums)
+    nums[:] = nums[-k:] + nums[:-k]`},
+  {id:'a5',n:'Move Zeroes',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(1)',
+   desc:'Move all 0s to the end while maintaining relative order of non-zero elements.',
+   ex:[{i:'[0,1,0,3,12]',o:'[1,3,12,0,0]'}],
+   ap:'Two pointer: place non-zero elements at the front, fill rest with zeros.',
+   hint:'insertPos pointer moves only when non-zero element is placed.',
+   java:`public static void moveZeroes(int[] nums) {
+    int pos = 0;
+    for (int n : nums) if (n != 0) nums[pos++] = n;
+    while (pos < nums.length) nums[pos++] = 0;
+}`,
+   py:`def move_zeroes(nums):
+    pos = 0
+    for n in nums:
+        if n != 0: nums[pos] = n; pos += 1
+    while pos < len(nums): nums[pos] = 0; pos += 1`},
+  {id:'a6',n:'Find All Duplicates',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Find all elements that appear twice in array where 1 ≤ a[i] ≤ n.',
+   ex:[{i:'[4,3,2,7,8,2,3,1]',o:'[2,3]'}],
+   ap:'Use index as hash: negate nums[abs(num)-1]. If already negative, it\'s a duplicate.',
+   hint:'If nums[abs(n)-1] < 0, add abs(n) to result.',
+   java:`public static List<Integer> findDuplicates(int[] nums) {
+    List<Integer> res = new ArrayList<>();
+    for (int n : nums) {
+        int i = Math.abs(n) - 1;
+        if (nums[i] < 0) res.add(i + 1);
+        else nums[i] = -nums[i];
+    }
+    return res;
+}`,
+   py:`def find_duplicates(nums):
+    res = []
+    for n in nums:
+        i = abs(n) - 1
+        if nums[i] < 0: res.append(i+1)
+        else: nums[i] = -nums[i]
+    return res`},
+  {id:'a7',n:'Sliding Window Maximum',d:'Hard',cos:['Amazon','Google'],t:'O(n)',s:'O(k)',
+   desc:'Return max values in each sliding window of size k.',
+   ex:[{i:'nums=[1,3,-1,-3,5,3,6,7], k=3',o:'[3,3,5,5,6,7]'}],
+   ap:'Use a deque storing indices in decreasing order of values. Remove out-of-window indices.',
+   hint:'Deque front = current window max. Pop from back while smaller than current.',
+   java:`public static int[] maxSlidingWindow(int[] nums, int k) {
+    int n=nums.length; int[] res=new int[n-k+1]; Deque<Integer> dq=new ArrayDeque<>();
+    for(int i=0;i<n;i++){
+        while(!dq.isEmpty()&&dq.peek()<i-k+1)dq.poll();
+        while(!dq.isEmpty()&&nums[dq.peekLast()]<nums[i])dq.pollLast();
+        dq.offer(i);
+        if(i>=k-1)res[i-k+1]=nums[dq.peek()];
+    }
+    return res;
+}`,
+   py:`from collections import deque
+def max_sliding_window(nums, k):
+    dq, res = deque(), []
+    for i, n in enumerate(nums):
+        while dq and dq[0] < i-k+1: dq.popleft()
+        while dq and nums[dq[-1]] < n: dq.pop()
+        dq.append(i)
+        if i >= k-1: res.append(nums[dq[0]])
+    return res`},
+  {id:'a8',n:'Subarray Sum Equals K',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(n)',
+   desc:'Count the number of subarrays that sum to k.',
+   ex:[{i:'nums=[1,1,1], k=2',o:'2'}],
+   ap:'Prefix sum + HashMap. For each prefix sum, check how many previous prefix sums equal (current - k).',
+   hint:'count += map.get(prefixSum - k)',
+   java:`public static int subarraySum(int[] nums, int k) {
+    Map<Integer,Integer> m=new HashMap<>(); m.put(0,1);
+    int sum=0,count=0;
+    for(int n:nums){sum+=n;count+=m.getOrDefault(sum-k,0);m.merge(sum,1,Integer::sum);}
+    return count;
+}`,
+   py:`from collections import defaultdict
+def subarray_sum(nums, k):
+    m = defaultdict(int); m[0] = 1
+    s = count = 0
+    for n in nums:
+        s += n; count += m[s-k]; m[s] += 1
+    return count`},
+  {id:'a9',n:'Trapping Rain Water',d:'Hard',cos:['Amazon','Google'],t:'O(n)',s:'O(1)',
+   desc:'Given elevation map, compute how much water it can trap after raining.',
+   ex:[{i:'[0,1,0,2,1,0,1,3,2,1,2,1]',o:'6'}],
+   ap:'Two pointers. Water at position = min(maxLeft, maxRight) - height[i].',
+   hint:'Move the pointer with smaller max inward.',
+   java:`public static int trap(int[] h) {
+    int l=0,r=h.length-1,ml=0,mr=0,res=0;
+    while(l<r){
+        if(h[l]<h[r]){if(h[l]>=ml)ml=h[l];else res+=ml-h[l];l++;}
+        else{if(h[r]>=mr)mr=h[r];else res+=mr-h[r];r--;}
+    }
+    return res;
+}`,
+   py:`def trap(h):
+    l,r,ml,mr,res=0,len(h)-1,0,0,0
+    while l<r:
+        if h[l]<h[r]:
+            if h[l]>=ml: ml=h[l]
+            else: res+=ml-h[l]
+            l+=1
+        else:
+            if h[r]>=mr: mr=h[r]
+            else: res+=mr-h[r]
+            r-=1
+    return res`},
+  {id:'a10',n:'3Sum',d:'Medium',cos:['Amazon','Google'],t:'O(n²)',s:'O(1)',
+   desc:'Find all unique triplets that sum to zero.',
+   ex:[{i:'[-1,0,1,2,-1,-4]',o:'[[-1,-1,2],[-1,0,1]]'}],
+   ap:'Sort array. Fix one element, use two pointers for the rest. Skip duplicates.',
+   hint:'Sort first! Then for each i, two pointers l=i+1, r=n-1.',
+   java:`public static List<List<Integer>> threeSum(int[] nums) {
+    Arrays.sort(nums); List<List<Integer>> res=new ArrayList<>();
+    for(int i=0;i<nums.length-2;i++){
+        if(i>0&&nums[i]==nums[i-1])continue;
+        int l=i+1,r=nums.length-1;
+        while(l<r){
+            int s=nums[i]+nums[l]+nums[r];
+            if(s==0){res.add(Arrays.asList(nums[i],nums[l],nums[r]));while(l<r&&nums[l]==nums[l+1])l++;while(l<r&&nums[r]==nums[r-1])r--;l++;r--;}
+            else if(s<0)l++;else r--;
+        }
+    }
+    return res;
+}`,
+   py:`def three_sum(nums):
+    nums.sort(); res=[]
+    for i in range(len(nums)-2):
+        if i>0 and nums[i]==nums[i-1]: continue
+        l,r=i+1,len(nums)-1
+        while l<r:
+            s=nums[i]+nums[l]+nums[r]
+            if s==0:
+                res.append([nums[i],nums[l],nums[r]])
+                while l<r and nums[l]==nums[l+1]: l+=1
+                while l<r and nums[r]==nums[r-1]: r-=1
+                l+=1;r-=1
+            elif s<0: l+=1
+            else: r-=1
+    return res`}
+ ]},
+
+{id:'strings',icon:'🔤',title:'Strings',meta:'Sliding Window · Two Pointer · KMP · Anagram',
+ P:[
+  {id:'st1',n:'Longest Substring Without Repeating',d:'Medium',cos:['TCS','Amazon','Google'],t:'O(n)',s:'O(min(n,m))',
+   desc:'Find the length of the longest substring without repeating characters.',
+   ex:[{i:'"abcabcbb"',o:'3 (abc)'}],
+   ap:'Sliding window with a HashMap/HashSet. Expand right, shrink left when duplicate found.',
+   hint:'Use map of char→index. When duplicate found, move left to max(left, map[char]+1).',
+   java:`public static int lengthOfLongestSubstring(String s) {
+    Map<Character,Integer> m=new HashMap<>(); int max=0,l=0;
+    for(int r=0;r<s.length();r++){
+        if(m.containsKey(s.charAt(r)))l=Math.max(l,m.get(s.charAt(r))+1);
+        m.put(s.charAt(r),r);max=Math.max(max,r-l+1);
+    }
+    return max;
+}`,
+   py:`def length_of_longest_substring(s):
+    m,l,max_len={},0,0
+    for r,c in enumerate(s):
+        if c in m: l=max(l,m[c]+1)
+        m[c]=r; max_len=max(max_len,r-l+1)
+    return max_len`},
+  {id:'st2',n:'Valid Palindrome',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(1)',
+   desc:'Determine if a string is a palindrome considering only alphanumeric characters.',
+   ex:[{i:'"A man, a plan, a canal: Panama"',o:'true'}],
+   ap:'Two pointers from both ends, skip non-alphanumeric, compare characters case-insensitively.',
+   hint:'Character.isLetterOrDigit() and Character.toLowerCase() in Java.',
+   java:`public static boolean isPalindrome(String s) {
+    int l=0,r=s.length()-1;
+    while(l<r){
+        while(l<r&&!Character.isLetterOrDigit(s.charAt(l)))l++;
+        while(l<r&&!Character.isLetterOrDigit(s.charAt(r)))r--;
+        if(Character.toLowerCase(s.charAt(l))!=Character.toLowerCase(s.charAt(r)))return false;
+        l++;r--;
+    }
+    return true;
+}`,
+   py:`def is_palindrome(s):
+    s=''.join(c.lower() for c in s if c.isalnum())
+    return s==s[::-1]`},
+  {id:'st3',n:'Reverse Words in String',d:'Medium',cos:['TCS','Infosys'],t:'O(n)',s:'O(n)',
+   desc:'Reverse the words in a string (handle multiple spaces).',
+   ex:[{i:'"  hello world  "',o:'"world hello"'}],
+   ap:'Split by spaces, filter empty, reverse the list, join with single space.',
+   hint:'Use split("\\\\s+") in Java or split() in Python which handles multiple spaces.',
+   java:`public static String reverseWords(String s) {
+    String[] words=s.trim().split("\\s+");
+    StringBuilder sb=new StringBuilder();
+    for(int i=words.length-1;i>=0;i--){sb.append(words[i]);if(i>0)sb.append(' ');}
+    return sb.toString();
+}`,
+   py:`def reverse_words(s):
+    return ' '.join(s.split()[::-1])`},
+  {id:'st4',n:'Minimum Window Substring',d:'Hard',cos:['Amazon','Google'],t:'O(n)',s:'O(k)',
+   desc:'Find minimum window in s which contains all characters of t.',
+   ex:[{i:'s="ADOBECODEBANC", t="ABC"',o:'"BANC"'}],
+   ap:'Sliding window with two frequency maps. Expand right until valid, shrink left for minimum.',
+   hint:'Track "formed" count — how many unique chars have required frequency.',
+   java:`public static String minWindow(String s,String t){
+    Map<Character,Integer> need=new HashMap<>(),win=new HashMap<>();
+    for(char c:t.toCharArray())need.merge(c,1,Integer::sum);
+    int l=0,formed=0,best=Integer.MAX_VALUE,bl=0;
+    for(int r=0;r<s.length();r++){
+        char c=s.charAt(r);win.merge(c,1,Integer::sum);
+        if(need.containsKey(c)&&win.get(c).equals(need.get(c)))formed++;
+        while(formed==need.size()){
+            if(r-l+1<best){best=r-l+1;bl=l;}
+            char lc=s.charAt(l);win.merge(lc,-1,Integer::sum);
+            if(need.containsKey(lc)&&win.get(lc)<need.get(lc))formed--;l++;
+        }
+    }
+    return best==Integer.MAX_VALUE?"":s.substring(bl,bl+best);
+}`,
+   py:`from collections import Counter
+def min_window(s,t):
+    need,win=Counter(t),{}
+    l=formed=best=0;bl=br=-1
+    for r,c in enumerate(s):
+        win[c]=win.get(c,0)+1
+        if c in need and win[c]==need[c]: formed+=1
+        while formed==len(need):
+            if best==0 or r-l+1<best: best=r-l+1;bl,br=l,r
+            lc=s[l];win[lc]-=1
+            if lc in need and win[lc]<need[lc]: formed-=1
+            l+=1
+    return s[bl:br+1]`},
+  {id:'st5',n:'Group Anagrams',d:'Medium',cos:['Amazon','TCS'],t:'O(n·k log k)',s:'O(n·k)',
+   desc:'Group strings that are anagrams of each other.',
+   ex:[{i:'["eat","tea","tan","ate","nat","bat"]',o:'[["bat"],["nat","tan"],["ate","eat","tea"]]'}],
+   ap:'Use sorted string as HashMap key. Group all strings with the same sorted key.',
+   hint:'sorted("eat") == sorted("ate") == "aet"',
+   java:`public static List<List<String>> groupAnagrams(String[] strs){
+    Map<String,List<String>> m=new HashMap<>();
+    for(String s:strs){char[] c=s.toCharArray();Arrays.sort(c);m.computeIfAbsent(new String(c),k->new ArrayList<>()).add(s);}
+    return new ArrayList<>(m.values());
+}`,
+   py:`from collections import defaultdict
+def group_anagrams(strs):
+    m=defaultdict(list)
+    for s in strs: m[tuple(sorted(s))].append(s)
+    return list(m.values())`},
+  {id:'st6',n:'Longest Common Prefix',d:'Easy',cos:['TCS','Wipro'],t:'O(n·m)',s:'O(1)',
+   desc:'Find the longest common prefix string amongst an array of strings.',
+   ex:[{i:'["flower","flow","flight"]',o:'"fl"'}],
+   ap:'Compare characters column by column. Stop when mismatch or end of any string.',
+   hint:'Use first string as reference, check its chars against all others.',
+   java:`public static String longestCommonPrefix(String[] strs){
+    if(strs.length==0)return "";
+    String p=strs[0];
+    for(String s:strs)while(!s.startsWith(p))p=p.substring(0,p.length()-1);
+    return p;
+}`,
+   py:`def longest_common_prefix(strs):
+    p=strs[0]
+    for s in strs:
+        while not s.startswith(p): p=p[:-1]
+    return p`},
+  {id:'st7',n:'Count and Say',d:'Medium',cos:['TCS','Amazon'],t:'O(2^n)',s:'O(2^n)',
+   desc:'Generate the nth term of the count-and-say sequence.',
+   ex:[{i:'n=4',o:'"1211" (1→11→21→1211)'}],
+   ap:'Start with "1", iteratively describe previous term: count consecutive same digits.',
+   hint:'Scan consecutive equal chars, append count then char.',
+   java:`public static String countAndSay(int n){
+    String s="1";
+    for(int i=1;i<n;i++){
+        StringBuilder sb=new StringBuilder();int j=0;
+        while(j<s.length()){char c=s.charAt(j);int cnt=0;while(j<s.length()&&s.charAt(j)==c){j++;cnt++;}sb.append(cnt).append(c);}
+        s=sb.toString();
+    }
+    return s;
+}`,
+   py:`def count_and_say(n):
+    s='1'
+    for _ in range(n-1):
+        ns,i='',0
+        while i<len(s):
+            c,cnt=s[i],0
+            while i<len(s) and s[i]==c: i+=1;cnt+=1
+            ns+=str(cnt)+c
+        s=ns
+    return s`},
+  {id:'st8',n:'Roman to Integer',d:'Easy',cos:['TCS','Infosys'],t:'O(n)',s:'O(1)',
+   desc:'Convert a Roman numeral string to an integer.',
+   ex:[{i:'"MCMXCIV"',o:'1994'}],
+   ap:'Map Roman symbols to values. If current value < next value, subtract it; otherwise add.',
+   hint:'Process right to left: if val < prev val, subtract; else add.',
+   java:`public static int romanToInt(String s){
+    Map<Character,Integer> m=Map.of('I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000);
+    int res=0,prev=0;
+    for(int i=s.length()-1;i>=0;i--){int v=m.get(s.charAt(i));res+=v<prev?-v:v;prev=v;}
+    return res;
+}`,
+   py:`def roman_to_int(s):
+    m={'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000}
+    res,prev=0,0
+    for c in reversed(s):
+        v=m[c]; res+=(-v if v<prev else v); prev=v
+    return res`},
+  {id:'st9',n:'String Compression',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Compress string in-place: "aabccc" → "a2bc3". Return new length.',
+   ex:[{i:'["a","a","b","b","c","c","c"]',o:'6, chars=["a","2","b","2","c","3"]'}],
+   ap:'Two pointers: read and write. Count consecutive chars, write char then count if >1.',
+   hint:'Write index w moves independently from read index r.',
+   java:`public static int compress(char[] c){
+    int w=0,r=0;
+    while(r<c.length){
+        char ch=c[r];int cnt=0;
+        while(r<c.length&&c[r]==ch){r++;cnt++;}
+        c[w++]=ch;
+        if(cnt>1)for(char d:String.valueOf(cnt).toCharArray())c[w++]=d;
+    }
+    return w;
+}`,
+   py:`def compress(chars):
+    w=r=0
+    while r<len(chars):
+        ch,cnt=chars[r],0
+        while r<len(chars) and chars[r]==ch: r+=1;cnt+=1
+        chars[w]=ch;w+=1
+        if cnt>1:
+            for d in str(cnt): chars[w]=d;w+=1
+    return w`},
+  {id:'st10',n:'Word Break',d:'Medium',cos:['Amazon','Google'],t:'O(n²)',s:'O(n)',
+   desc:'Determine if string s can be segmented into words from the dictionary.',
+   ex:[{i:'s="leetcode", wordDict=["leet","code"]',o:'true'}],
+   ap:'DP: dp[i]=true if s[0..i] can be segmented. For each i, check all j<i where dp[j] is true.',
+   hint:'dp[0]=true (empty). dp[i]=any(dp[j] and s[j:i] in set) for j<i.',
+   java:`public static boolean wordBreak(String s,List<String> dict){
+    Set<String> ws=new HashSet<>(dict);boolean[] dp=new boolean[s.length()+1];dp[0]=true;
+    for(int i=1;i<=s.length();i++)for(int j=0;j<i;j++)if(dp[j]&&ws.contains(s.substring(j,i))){dp[i]=true;break;}
+    return dp[s.length()];
+}`,
+   py:`def word_break(s,word_dict):
+    ws=set(word_dict);dp=[False]*(len(s)+1);dp[0]=True
+    for i in range(1,len(s)+1):
+        for j in range(i):
+            if dp[j] and s[j:i] in ws: dp[i]=True;break
+    return dp[len(s)]`}
+ ]},
+
+{id:'linkedlist',icon:'🔗',title:'Linked Lists',meta:'Fast & Slow Pointer · Reverse · Merge · Cycle Detection',
+ P:[
+  {id:'ll1',n:'Reverse Linked List',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Reverse a singly linked list in-place.',
+   ex:[{i:'1→2→3→4→5',o:'5→4→3→2→1'}],
+   ap:'Iterative: maintain prev and curr pointers. At each step, reverse the link.',
+   hint:'prev=null, curr=head. Next=curr.next, curr.next=prev, prev=curr, curr=next.',
+   java:`public static ListNode reverseList(ListNode head){
+    ListNode prev=null,curr=head;
+    while(curr!=null){ListNode next=curr.next;curr.next=prev;prev=curr;curr=next;}
+    return prev;
+}`,
+   py:`def reverse_list(head):
+    prev,curr=None,head
+    while curr:
+        nxt=curr.next;curr.next=prev;prev=curr;curr=nxt
+    return prev`},
+  {id:'ll2',n:'Detect Cycle in Linked List',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Determine if a linked list has a cycle.',
+   ex:[{i:'3→2→0→-4 (tail connects to node 1)',o:'true'}],
+   ap:'Floyd\'s algorithm: slow moves 1 step, fast moves 2. If they meet, cycle exists.',
+   hint:'If fast or fast.next is null → no cycle. If fast==slow → cycle.',
+   java:`public static boolean hasCycle(ListNode head){
+    ListNode s=head,f=head;
+    while(f!=null&&f.next!=null){s=s.next;f=f.next.next;if(s==f)return true;}
+    return false;
+}`,
+   py:`def has_cycle(head):
+    s=f=head
+    while f and f.next:
+        s=s.next;f=f.next.next
+        if s==f: return True
+    return False`},
+  {id:'ll3',n:'Merge Two Sorted Lists',d:'Easy',cos:['TCS','Amazon','Google'],t:'O(n+m)',s:'O(1)',
+   desc:'Merge two sorted linked lists into one sorted list.',
+   ex:[{i:'1→2→4, 1→3→4',o:'1→1→2→3→4→4'}],
+   ap:'Compare heads of both lists, attach smaller one to result. Advance that pointer.',
+   hint:'Use a dummy head node to simplify edge cases.',
+   java:`public static ListNode mergeTwoLists(ListNode l1,ListNode l2){
+    ListNode dummy=new ListNode(0),cur=dummy;
+    while(l1!=null&&l2!=null){
+        if(l1.val<=l2.val){cur.next=l1;l1=l1.next;}else{cur.next=l2;l2=l2.next;}cur=cur.next;
+    }
+    cur.next=l1!=null?l1:l2;return dummy.next;
+}`,
+   py:`def merge_two_lists(l1,l2):
+    dummy=cur=type('N',(),{'val':0,'next':None})()
+    while l1 and l2:
+        if l1.val<=l2.val: cur.next=l1;l1=l1.next
+        else: cur.next=l2;l2=l2.next
+        cur=cur.next
+    cur.next=l1 or l2;return dummy.next`},
+  {id:'ll4',n:'Remove Nth Node From End',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Remove the nth node from the end of the list in one pass.',
+   ex:[{i:'1→2→3→4→5, n=2',o:'1→2→3→5'}],
+   ap:'Two pointers: advance fast n steps ahead. Move both until fast reaches end.',
+   hint:'Use dummy head. When fast.next==null, slow.next is the node to remove.',
+   java:`public static ListNode removeNthFromEnd(ListNode head,int n){
+    ListNode dummy=new ListNode(0);dummy.next=head;
+    ListNode f=dummy,s=dummy;
+    for(int i=0;i<=n;i++)f=f.next;
+    while(f!=null){f=f.next;s=s.next;}
+    s.next=s.next.next;return dummy.next;
+}`,
+   py:`def remove_nth_from_end(head,n):
+    dummy=type('N',(),{'val':0,'next':head})()
+    f=s=dummy
+    for _ in range(n+1): f=f.next
+    while f: f=f.next;s=s.next
+    s.next=s.next.next;return dummy.next`},
+  {id:'ll5',n:'Middle of Linked List',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(1)',
+   desc:'Return the middle node of the linked list (second middle if even length).',
+   ex:[{i:'1→2→3→4→5',o:'node 3'}],
+   ap:'Fast and slow pointers: slow moves 1 step, fast moves 2. When fast ends, slow is at middle.',
+   hint:'When fast==null or fast.next==null, slow is the answer.',
+   java:`public static ListNode middleNode(ListNode head){
+    ListNode s=head,f=head;
+    while(f!=null&&f.next!=null){s=s.next;f=f.next.next;}
+    return s;
+}`,
+   py:`def middle_node(head):
+    s=f=head
+    while f and f.next: s=s.next;f=f.next.next
+    return s`},
+  {id:'ll6',n:'Palindrome Linked List',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Check if a linked list is a palindrome.',
+   ex:[{i:'1→2→2→1',o:'true'}],
+   ap:'Find middle, reverse second half, compare both halves from start.',
+   hint:'Fast/slow to find middle → reverse from middle → compare → restore.',
+   java:`public static boolean isPalindrome(ListNode head){
+    ListNode s=head,f=head;
+    while(f!=null&&f.next!=null){s=s.next;f=f.next.next;}
+    ListNode rev=null,cur=s;
+    while(cur!=null){ListNode nxt=cur.next;cur.next=rev;rev=cur;cur=nxt;}
+    ListNode l=head,r=rev;
+    while(r!=null){if(l.val!=r.val)return false;l=l.next;r=r.next;}
+    return true;
+}`,
+   py:`def is_palindrome(head):
+    s=f=head
+    while f and f.next: s=s.next;f=f.next.next
+    prev=None
+    while s: nxt=s.next;s.next=prev;prev=s;s=nxt
+    l,r=head,prev
+    while r:
+        if l.val!=r.val: return False
+        l=l.next;r=r.next
+    return True`},
+  {id:'ll7',n:'Intersection of Two Linked Lists',d:'Easy',cos:['TCS','Amazon'],t:'O(n+m)',s:'O(1)',
+   desc:'Find the node at which two linked lists intersect.',
+   ex:[{i:'List A: 4→1→8→4→5, List B: 5→6→1→8→4→5',o:'node with value 8'}],
+   ap:'Two pointers: when one reaches end, redirect to other list\'s head. They meet at intersection.',
+   hint:'a+b == b+a in length. Both travel same total distance.',
+   java:`public static ListNode getIntersectionNode(ListNode hA,ListNode hB){
+    ListNode a=hA,b=hB;
+    while(a!=b){a=a==null?hB:a.next;b=b==null?hA:b.next;}
+    return a;
+}`,
+   py:`def get_intersection_node(hA,hB):
+    a,b=hA,hB
+    while a!=b: a=hB if a is None else a.next;b=hA if b is None else b.next
+    return a`},
+  {id:'ll8',n:'Add Two Numbers',d:'Medium',cos:['Amazon','Google'],t:'O(max(m,n))',s:'O(max(m,n))',
+   desc:'Add two numbers represented as reversed linked lists.',
+   ex:[{i:'2→4→3 + 5→6→4',o:'7→0→8 (342+465=807)'}],
+   ap:'Traverse both lists simultaneously adding digits and carry.',
+   hint:'While l1 or l2 or carry != 0: sum = l1.val + l2.val + carry.',
+   java:`public static ListNode addTwoNumbers(ListNode l1,ListNode l2){
+    ListNode dummy=new ListNode(0),cur=dummy;int carry=0;
+    while(l1!=null||l2!=null||carry!=0){
+        int s=carry+(l1!=null?l1.val:0)+(l2!=null?l2.val:0);
+        carry=s/10;cur.next=new ListNode(s%10);cur=cur.next;
+        if(l1!=null)l1=l1.next;if(l2!=null)l2=l2.next;
+    }
+    return dummy.next;
+}`,
+   py:`def add_two_numbers(l1,l2):
+    dummy=cur=type('N',(),{'val':0,'next':None})()
+    carry=0
+    while l1 or l2 or carry:
+        s=carry+(l1.val if l1 else 0)+(l2.val if l2 else 0)
+        carry,val=divmod(s,10)
+        cur.next=type('N',(),{'val':val,'next':None})()
+        cur=cur.next
+        if l1: l1=l1.next
+        if l2: l2=l2.next
+    return dummy.next`},
+  {id:'ll9',n:'Reorder List',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(1)',
+   desc:'Reorder list L0→L1→…→Ln to L0→Ln→L1→Ln-1→…',
+   ex:[{i:'1→2→3→4',o:'1→4→2→3'}],
+   ap:'Find middle, reverse second half, merge two halves alternately.',
+   hint:'Three steps: split at middle, reverse right half, interleave.',
+   java:`public static void reorderList(ListNode head){
+    ListNode s=head,f=head;
+    while(f.next!=null&&f.next.next!=null){s=s.next;f=f.next.next;}
+    ListNode rev=null,cur=s.next;s.next=null;
+    while(cur!=null){ListNode nxt=cur.next;cur.next=rev;rev=cur;cur=nxt;}
+    ListNode l1=head,l2=rev;
+    while(l2!=null){ListNode n1=l1.next,n2=l2.next;l1.next=l2;l2.next=n1;l1=n1;l2=n2;}
+}`,
+   py:`def reorder_list(head):
+    s=f=head
+    while f.next and f.next.next: s=s.next;f=f.next.next
+    prev,cur=None,s.next;s.next=None
+    while cur: nxt=cur.next;cur.next=prev;prev=cur;cur=nxt
+    l1,l2=head,prev
+    while l2:
+        n1,n2=l1.next,l2.next;l1.next=l2;l2.next=n1;l1=n1;l2=n2`},
+  {id:'ll10',n:'LRU Cache',d:'Hard',cos:['Amazon','Google'],t:'O(1)',s:'O(n)',
+   desc:'Design a data structure that follows the Least Recently Used cache policy.',
+   ex:[{i:'capacity=2; put(1,1),put(2,2),get(1),put(3,3),get(2)',o:'get(2)=-1 (evicted)'}],
+   ap:'HashMap + Doubly Linked List. Map key→node for O(1) access. DLL maintains order.',
+   hint:'Dummy head and tail simplify insertion/deletion. Move accessed node to tail (most recent).',
+   java:`class LRUCache{
+    int cap;Map<Integer,int[]> m=new LinkedHashMap<>(){protected boolean removeEldestEntry(Map.Entry e){return size()>cap;}};
+    LRUCache(int capacity){cap=capacity;}
+    public int get(int key){if(!m.containsKey(key))return -1;int v=m.remove(key)[0];m.put(key,new int[]{v});return v;}
+    public void put(int key,int value){m.remove(key);m.put(key,new int[]{value});}
+}`,
+   py:`from collections import OrderedDict
+class LRUCache:
+    def __init__(self,capacity):
+        self.cap=capacity;self.cache=OrderedDict()
+    def get(self,key):
+        if key not in self.cache: return -1
+        self.cache.move_to_end(key);return self.cache[key]
+    def put(self,key,value):
+        if key in self.cache: self.cache.move_to_end(key)
+        self.cache[key]=value
+        if len(self.cache)>self.cap: self.cache.popitem(last=False)`}
+ ]},
+
+{id:'stacks',icon:'📚',title:'Stack & Queue',meta:'Monotonic Stack · Min Stack · BFS · Deque',
+ P:[
+  {id:'sq1',n:'Valid Parentheses',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(n)',
+   desc:'Determine if a string of brackets is valid (properly opened and closed).',
+   ex:[{i:'"()[]{}"',o:'true'},{i:'"(]"',o:'false'}],
+   ap:'Use a stack. Push open brackets. On close bracket, check if top matches.',
+   hint:'Map close→open: {")":"(", "]":"[", "}":"{"}',
+   java:`public static boolean isValid(String s){
+    Deque<Character> st=new ArrayDeque<>();
+    for(char c:s.toCharArray()){
+        if(c=='('||c=='['||c=='{')st.push(c);
+        else if(st.isEmpty()||st.pop()!=(c==')'?'(':c==']'?'[':'{'))return false;
+    }
+    return st.isEmpty();
+}`,
+   py:`def is_valid(s):
+    st,m=[],{')':'(',']':'[','}':'{'}
+    for c in s:
+        if c not in m: st.append(c)
+        elif not st or st[-1]!=m[c]: return False
+        else: st.pop()
+    return not st`},
+  {id:'sq2',n:'Min Stack',d:'Easy',cos:['TCS','Amazon'],t:'O(1)',s:'O(n)',
+   desc:'Design a stack that supports push, pop, top, and retrieving minimum in O(1).',
+   ex:[{i:'push(-2),push(0),push(-3),getMin(),pop(),top(),getMin()',o:'-3,0,-2'}],
+   ap:'Maintain two stacks: main stack and min stack. Min stack stores current min at each level.',
+   hint:'Push to min stack only when value ≤ current min.',
+   java:`class MinStack{
+    Deque<Integer> st=new ArrayDeque<>(),ms=new ArrayDeque<>();
+    public void push(int v){st.push(v);if(ms.isEmpty()||v<=ms.peek())ms.push(v);}
+    public void pop(){if(st.pop().equals(ms.peek()))ms.pop();}
+    public int top(){return st.peek();}
+    public int getMin(){return ms.peek();}
+}`,
+   py:`class MinStack:
+    def __init__(self): self.st=[];self.ms=[]
+    def push(self,v): self.st.append(v);(self.ms.append(v) if not self.ms or v<=self.ms[-1] else None)
+    def pop(self):
+        if self.st.pop()==self.ms[-1]: self.ms.pop()
+    def top(self): return self.st[-1]
+    def get_min(self): return self.ms[-1]`},
+  {id:'sq3',n:'Daily Temperatures',d:'Medium',cos:['Amazon','Google'],t:'O(n)',s:'O(n)',
+   desc:'For each day, find how many days until a warmer temperature.',
+   ex:[{i:'[73,74,75,71,69,72,76,73]',o:'[1,1,4,2,1,1,0,0]'}],
+   ap:'Monotonic decreasing stack storing indices. When warmer day found, pop and compute gap.',
+   hint:'Stack stores indices of days waiting for warmer temp.',
+   java:`public static int[] dailyTemperatures(int[] t){
+    int n=t.length;int[] res=new int[n];Deque<Integer> st=new ArrayDeque<>();
+    for(int i=0;i<n;i++){while(!st.isEmpty()&&t[i]>t[st.peek()]){int j=st.pop();res[j]=i-j;}st.push(i);}
+    return res;
+}`,
+   py:`def daily_temperatures(t):
+    res,st=[0]*len(t),[]
+    for i,v in enumerate(t):
+        while st and v>t[st[-1]]: j=st.pop();res[j]=i-j
+        st.append(i)
+    return res`},
+  {id:'sq4',n:'Next Greater Element',d:'Easy',cos:['TCS','Infosys'],t:'O(n)',s:'O(n)',
+   desc:'Find the next greater element for each element in nums1 from nums2.',
+   ex:[{i:'nums1=[4,1,2], nums2=[1,3,4,2]',o:'[-1,3,-1]'}],
+   ap:'Monotonic stack on nums2 to build a map of element→next greater. Then look up nums1.',
+   hint:'Process nums2 with stack. When larger found, map smaller→larger.',
+   java:`public static int[] nextGreaterElement(int[] n1,int[] n2){
+    Map<Integer,Integer> m=new HashMap<>();Deque<Integer> st=new ArrayDeque<>();
+    for(int n:n2){while(!st.isEmpty()&&n>st.peek())m.put(st.pop(),n);st.push(n);}
+    int[] res=new int[n1.length];
+    for(int i=0;i<n1.length;i++)res[i]=m.getOrDefault(n1[i],-1);
+    return res;
+}`,
+   py:`def next_greater_element(n1,n2):
+    m,st={},[]
+    for n in n2:
+        while st and n>st[-1]: m[st.pop()]=n
+        st.append(n)
+    return [m.get(x,-1) for x in n1]`},
+  {id:'sq5',n:'Largest Rectangle in Histogram',d:'Hard',cos:['Amazon','Google'],t:'O(n)',s:'O(n)',
+   desc:'Find the largest rectangle area in a histogram.',
+   ex:[{i:'heights=[2,1,5,6,2,3]',o:'10'}],
+   ap:'Monotonic increasing stack. For each bar, pop taller bars and calculate area with them as height.',
+   hint:'When popping height h with width from stack top to current i: area = h * (i - stack.peek() - 1).',
+   java:`public static int largestRectangleArea(int[] h){
+    Deque<Integer> st=new ArrayDeque<>();int max=0;
+    for(int i=0;i<=h.length;i++){
+        int cur=i==h.length?0:h[i];
+        while(!st.isEmpty()&&cur<h[st.peek()]){int height=h[st.pop()];int width=st.isEmpty()?i:i-st.peek()-1;max=Math.max(max,height*width);}
+        st.push(i);
+    }
+    return max;
+}`,
+   py:`def largest_rectangle_area(h):
+    st,max_a=[],0
+    for i,v in enumerate(h+[0]):
+        while st and v<h[st[-1]]:
+            height=h[st.pop()]
+            width=i if not st else i-st[-1]-1
+            max_a=max(max_a,height*width)
+        st.append(i)
+    return max_a`},
+  {id:'sq6',n:'Implement Queue Using Stacks',d:'Easy',cos:['TCS','Wipro'],t:'O(1) amortized',s:'O(n)',
+   desc:'Implement a FIFO queue using only two stacks.',
+   ex:[{i:'push(1),push(2),peek(),pop(),empty()',o:'1,1,false'}],
+   ap:'Two stacks: input and output. Push to input. On pop/peek, if output empty, transfer all from input.',
+   hint:'Transfer from input to output only when output is empty (lazy transfer).',
+   java:`class MyQueue{
+    Deque<Integer> in=new ArrayDeque<>(),out=new ArrayDeque<>();
+    public void push(int x){in.push(x);}
+    private void transfer(){if(out.isEmpty())while(!in.isEmpty())out.push(in.pop());}
+    public int pop(){transfer();return out.pop();}
+    public int peek(){transfer();return out.peek();}
+    public boolean empty(){return in.isEmpty()&&out.isEmpty();}
+}`,
+   py:`class MyQueue:
+    def __init__(self): self.inp=[];self.out=[]
+    def push(self,x): self.inp.append(x)
+    def _transfer(self):
+        if not self.out:
+            while self.inp: self.out.append(self.inp.pop())
+    def pop(self): self._transfer();return self.out.pop()
+    def peek(self): self._transfer();return self.out[-1]
+    def empty(self): return not self.inp and not self.out`},
+  {id:'sq7',n:'Evaluate Reverse Polish Notation',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(n)',
+   desc:'Evaluate an expression in Reverse Polish Notation.',
+   ex:[{i:'["2","1","+","3","*"]',o:'9 ((2+1)*3)'}],
+   ap:'Stack: push numbers, on operator pop two operands and push result.',
+   hint:'Second popped is left operand, first popped is right operand.',
+   java:`public static int evalRPN(String[] tokens){
+    Deque<Integer> st=new ArrayDeque<>();
+    for(String t:tokens){
+        if("+-*/".contains(t)){int b=st.pop(),a=st.pop();st.push(t.equals("+")?a+b:t.equals("-")?a-b:t.equals("*")?a*b:a/b);}
+        else st.push(Integer.parseInt(t));
+    }
+    return st.pop();
+}`,
+   py:`def eval_rpn(tokens):
+    st=[]
+    for t in tokens:
+        if t in '+-*/':
+            b,a=st.pop(),st.pop()
+            st.append(int(a/b) if t=='/' else a+b if t=='+' else a-b if t=='-' else a*b)
+        else: st.append(int(t))
+    return st[0]`},
+  {id:'sq8',n:'Number of Recent Calls',d:'Easy',cos:['TCS','Wipro'],t:'O(1) amortized',s:'O(1)',
+   desc:'Count requests in past 3000ms window using a queue.',
+   ex:[{i:'ping(1),ping(100),ping(3001),ping(3002)',o:'1,2,3,3'}],
+   ap:'Use a queue. Add time t, remove all times < t-3000. Return queue size.',
+   hint:'Deque: offer new time, poll while front < t-3000.',
+   java:`class RecentCounter{
+    Deque<Integer> q=new ArrayDeque<>();
+    public int ping(int t){q.offer(t);while(q.peek()<t-3000)q.poll();return q.size();}
+}`,
+   py:`from collections import deque
+class RecentCounter:
+    def __init__(self): self.q=deque()
+    def ping(self,t):
+        self.q.append(t)
+        while self.q[0]<t-3000: self.q.popleft()
+        return len(self.q)`},
+  {id:'sq9',n:'Car Fleet',d:'Medium',cos:['TCS','Amazon'],t:'O(n log n)',s:'O(n)',
+   desc:'Count car fleets that arrive at destination. Cars with same arrival time form a fleet.',
+   ex:[{i:'target=12,pos=[10,8,0,5,3],speed=[2,4,1,1,3]',o:'3'}],
+   ap:'Sort by position descending. Compute time to target for each. Stack: if new time <= top, same fleet.',
+   hint:'time = (target-pos)/speed. If time > stack top, it\'s a new fleet.',
+   java:`public static int carFleet(int target,int[] pos,int[] speed){
+    int n=pos.length;Integer[] idx=new Integer[n];for(int i=0;i<n;i++)idx[i]=i;
+    Arrays.sort(idx,(a,b)->pos[b]-pos[a]);
+    Deque<Double> st=new ArrayDeque<>();
+    for(int i:idx){double t=(double)(target-pos[i])/speed[i];if(st.isEmpty()||t>st.peek())st.push(t);}
+    return st.size();
+}`,
+   py:`def car_fleet(target,pos,speed):
+    st=[]
+    for p,s in sorted(zip(pos,speed),reverse=True):
+        t=(target-p)/s
+        if not st or t>st[-1]: st.append(t)
+    return len(st)`},
+  {id:'sq10',n:'Decode String',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(n)',
+   desc:'Decode an encoded string: "3[a2[c]]" → "accaccacc".',
+   ex:[{i:'"3[a2[c]]"',o:'"accaccacc"'}],
+   ap:'Stack: push (currentString, k) when [ found. On ], pop and repeat current string k times.',
+   hint:'Two stacks: one for counts, one for strings. Or one stack of (str,count) pairs.',
+   java:`public static String decodeString(String s){
+    Deque<Integer> cnts=new ArrayDeque<>();Deque<StringBuilder> strs=new ArrayDeque<>();
+    StringBuilder cur=new StringBuilder();int k=0;
+    for(char c:s.toCharArray()){
+        if(Character.isDigit(c))k=k*10+(c-'0');
+        else if(c=='['){cnts.push(k);strs.push(cur);cur=new StringBuilder();k=0;}
+        else if(c==']'){StringBuilder prev=strs.pop();int cnt=cnts.pop();for(int i=0;i<cnt;i++)prev.append(cur);cur=prev;}
+        else cur.append(c);
+    }
+    return cur.toString();
+}`,
+   py:`def decode_string(s):
+    st,cur,k=[],''  ,0
+    for c in s:
+        if c.isdigit(): k=k*10+int(c)
+        elif c=='[': st.append((cur,k));cur='';k=0
+        elif c==']': prev,cnt=st.pop();cur=prev+cur*cnt
+        else: cur+=c
+    return cur`}
+ ]},
+
+{id:'trees',icon:'🌳',title:'Trees & BST',meta:'DFS · BFS · Inorder · Height · LCA',
+ P:[
+  {id:'tr1',n:'Maximum Depth of Binary Tree',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(h)',
+   desc:'Find the maximum depth (height) of a binary tree.',
+   ex:[{i:'[3,9,20,null,null,15,7]',o:'3'}],
+   ap:'DFS: depth = 1 + max(depth(left), depth(right)). Base case: null → 0.',
+   hint:'Recursive: return 1 + max(maxDepth(left), maxDepth(right))',
+   java:`public static int maxDepth(TreeNode root){
+    if(root==null)return 0;
+    return 1+Math.max(maxDepth(root.left),maxDepth(root.right));
+}`,
+   py:`def max_depth(root):
+    if not root: return 0
+    return 1+max(max_depth(root.left),max_depth(root.right))`},
+  {id:'tr2',n:'Invert Binary Tree',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(h)',
+   desc:'Invert a binary tree (mirror it).',
+   ex:[{i:'[4,2,7,1,3,6,9]',o:'[4,7,2,9,6,3,1]'}],
+   ap:'Recursively swap left and right subtrees for every node.',
+   hint:'TreeNode temp = root.left; root.left = invert(root.right); root.right = invert(temp)',
+   java:`public static TreeNode invertTree(TreeNode root){
+    if(root==null)return null;
+    TreeNode t=root.left;root.left=invertTree(root.right);root.right=invertTree(t);
+    return root;
+}`,
+   py:`def invert_tree(root):
+    if not root: return None
+    root.left,root.right=invert_tree(root.right),invert_tree(root.left)
+    return root`},
+  {id:'tr3',n:'Validate Binary Search Tree',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(h)',
+   desc:'Determine if a binary tree is a valid BST.',
+   ex:[{i:'[5,1,4,null,null,3,6]',o:'false (4 is not > 5)'}],
+   ap:'DFS with min/max bounds. Each node must satisfy min < node.val < max.',
+   hint:'Left child: max bound = parent val. Right child: min bound = parent val.',
+   java:`public static boolean isValidBST(TreeNode root){return valid(root,Long.MIN_VALUE,Long.MAX_VALUE);}
+static boolean valid(TreeNode n,long min,long max){
+    if(n==null)return true;
+    if(n.val<=min||n.val>=max)return false;
+    return valid(n.left,min,n.val)&&valid(n.right,n.val,max);
+}`,
+   py:`def is_valid_bst(root,mn=float('-inf'),mx=float('inf')):
+    if not root: return True
+    if root.val<=mn or root.val>=mx: return False
+    return is_valid_bst(root.left,mn,root.val) and is_valid_bst(root.right,root.val,mx)`},
+  {id:'tr4',n:'Level Order Traversal',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(n)',
+   desc:'Return level order traversal of a binary tree as a list of lists.',
+   ex:[{i:'[3,9,20,null,null,15,7]',o:'[[3],[9,20],[15,7]]'}],
+   ap:'BFS with a queue. Process all nodes at current level before moving to next.',
+   hint:'Track queue size at start of each level to know level boundary.',
+   java:`public static List<List<Integer>> levelOrder(TreeNode root){
+    List<List<Integer>> res=new ArrayList<>();if(root==null)return res;
+    Queue<TreeNode> q=new LinkedList<>();q.offer(root);
+    while(!q.isEmpty()){int sz=q.size();List<Integer> lv=new ArrayList<>();
+        for(int i=0;i<sz;i++){TreeNode n=q.poll();lv.add(n.val);if(n.left!=null)q.offer(n.left);if(n.right!=null)q.offer(n.right);}
+        res.add(lv);}
+    return res;
+}`,
+   py:`from collections import deque
+def level_order(root):
+    if not root: return []
+    q,res=deque([root]),[]
+    while q:
+        lv=[]
+        for _ in range(len(q)):
+            n=q.popleft();lv.append(n.val)
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+        res.append(lv)
+    return res`},
+  {id:'tr5',n:'Lowest Common Ancestor of BST',d:'Easy',cos:['TCS','Amazon'],t:'O(log n)',s:'O(1)',
+   desc:'Find the LCA of two nodes in a BST.',
+   ex:[{i:'root=[6,2,8,0,4,7,9], p=2, q=8',o:'6'}],
+   ap:'BST property: if both p,q < root go left; if both > root go right; else root is LCA.',
+   hint:'No recursion needed for BST — use the ordering property.',
+   java:`public static TreeNode lowestCommonAncestor(TreeNode root,TreeNode p,TreeNode q){
+    while(root!=null){
+        if(p.val<root.val&&q.val<root.val)root=root.left;
+        else if(p.val>root.val&&q.val>root.val)root=root.right;
+        else return root;
+    }
+    return null;
+}`,
+   py:`def lowest_common_ancestor(root,p,q):
+    while root:
+        if p.val<root.val and q.val<root.val: root=root.left
+        elif p.val>root.val and q.val>root.val: root=root.right
+        else: return root`},
+  {id:'tr6',n:'Symmetric Tree',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(h)',
+   desc:'Check whether a binary tree is a mirror of itself.',
+   ex:[{i:'[1,2,2,3,4,4,3]',o:'true'}],
+   ap:'Recursive: check if left.left mirrors right.right AND left.right mirrors right.left.',
+   hint:'isMirror(left, right): vals equal AND mirror(left.left,right.right) AND mirror(left.right,right.left)',
+   java:`public static boolean isSymmetric(TreeNode root){return mirror(root.left,root.right);}
+static boolean mirror(TreeNode a,TreeNode b){
+    if(a==null&&b==null)return true;if(a==null||b==null)return false;
+    return a.val==b.val&&mirror(a.left,b.right)&&mirror(a.right,b.left);
+}`,
+   py:`def is_symmetric(root):
+    def mirror(a,b):
+        if not a and not b: return True
+        if not a or not b: return False
+        return a.val==b.val and mirror(a.left,b.right) and mirror(a.right,b.left)
+    return mirror(root.left,root.right)`},
+  {id:'tr7',n:'Path Sum II',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(h)',
+   desc:'Find all root-to-leaf paths where the path sum equals target.',
+   ex:[{i:'root=[5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum=22',o:'[[5,4,11,2],[5,8,4,5]]'}],
+   ap:'DFS with backtracking. Add node to path, recurse, remove on backtrack.',
+   hint:'At leaf: check if remaining==0, add copy of path to result.',
+   java:`public static List<List<Integer>> pathSum(TreeNode root,int t){
+    List<List<Integer>> res=new ArrayList<>();dfs(root,t,new ArrayList<>(),res);return res;
+}
+static void dfs(TreeNode n,int rem,List<Integer> path,List<List<Integer>> res){
+    if(n==null)return;path.add(n.val);
+    if(n.left==null&&n.right==null&&rem==n.val){res.add(new ArrayList<>(path));}
+    else{dfs(n.left,rem-n.val,path,res);dfs(n.right,rem-n.val,path,res);}
+    path.remove(path.size()-1);
+}`,
+   py:`def path_sum(root,target):
+    res=[]
+    def dfs(node,rem,path):
+        if not node: return
+        path.append(node.val)
+        if not node.left and not node.right and rem==node.val: res.append(path[:])
+        else: dfs(node.left,rem-node.val,path);dfs(node.right,rem-node.val,path)
+        path.pop()
+    dfs(root,target,[]);return res`},
+  {id:'tr8',n:'Diameter of Binary Tree',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(h)',
+   desc:'Find the length of the diameter (longest path between any two nodes).',
+   ex:[{i:'[1,2,3,4,5]',o:'3 (path 4→2→1→3 or 5→2→1→3)'}],
+   ap:'DFS: at each node, diameter = left height + right height. Track global max.',
+   hint:'Return height from DFS, update ans = max(ans, left+right) at each node.',
+   java:`int ans=0;
+public int diameterOfBinaryTree(TreeNode root){dfs(root);return ans;}
+int dfs(TreeNode n){if(n==null)return 0;int l=dfs(n.left),r=dfs(n.right);ans=Math.max(ans,l+r);return 1+Math.max(l,r);}`,
+   py:`def diameter_of_binary_tree(root):
+    ans=[0]
+    def dfs(n):
+        if not n: return 0
+        l,r=dfs(n.left),dfs(n.right)
+        ans[0]=max(ans[0],l+r)
+        return 1+max(l,r)
+    dfs(root);return ans[0]`},
+  {id:'tr9',n:'Binary Tree Right Side View',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(n)',
+   desc:'Return values of nodes visible from the right side (one per level).',
+   ex:[{i:'[1,2,3,null,5,null,4]',o:'[1,3,4]'}],
+   ap:'BFS level order: take last node of each level. Or DFS right-first, take first node at each depth.',
+   hint:'BFS: at each level, only add the last element to result.',
+   java:`public static List<Integer> rightSideView(TreeNode root){
+    List<Integer> res=new ArrayList<>();if(root==null)return res;
+    Queue<TreeNode> q=new LinkedList<>();q.offer(root);
+    while(!q.isEmpty()){int sz=q.size();for(int i=0;i<sz;i++){TreeNode n=q.poll();if(i==sz-1)res.add(n.val);if(n.left!=null)q.offer(n.left);if(n.right!=null)q.offer(n.right);}}
+    return res;
+}`,
+   py:`from collections import deque
+def right_side_view(root):
+    if not root: return []
+    q,res=deque([root]),[]
+    while q:
+        for i in range(len(q)):
+            n=q.popleft()
+            if i==len(q): res.append(n.val)
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+        if not res or res[-1]!=n.val: res.append(n.val)
+    return res`},
+  {id:'tr10',n:'Construct BT from Pre & Inorder',d:'Medium',cos:['Amazon','Google'],t:'O(n)',s:'O(n)',
+   desc:'Construct binary tree from preorder and inorder traversal arrays.',
+   ex:[{i:'preorder=[3,9,20,15,7], inorder=[9,3,15,20,7]',o:'Tree with root 3'}],
+   ap:'Preorder[0] is root. Find it in inorder to split left/right subtrees. Recurse.',
+   hint:'HashMap for inorder index lookup. Left size = inIdx - inStart.',
+   java:`public static TreeNode buildTree(int[] pre,int[] in){
+    Map<Integer,Integer> m=new HashMap<>();for(int i=0;i<in.length;i++)m.put(in[i],i);
+    return build(pre,0,pre.length-1,in,0,in.length-1,m);
+}
+static TreeNode build(int[] pre,int ps,int pe,int[] in,int is,int ie,Map<Integer,Integer> m){
+    if(ps>pe)return null;TreeNode root=new TreeNode(pre[ps]);int ri=m.get(pre[ps]);int lsz=ri-is;
+    root.left=build(pre,ps+1,ps+lsz,in,is,ri-1,m);root.right=build(pre,ps+lsz+1,pe,in,ri+1,ie,m);return root;
+}`,
+   py:`def build_tree(preorder,inorder):
+    m={v:i for i,v in enumerate(inorder)}
+    def build(ps,pe,is_,ie):
+        if ps>pe: return None
+        root=type('N',(),{'val':preorder[ps],'left':None,'right':None})()
+        ri=m[preorder[ps]];lsz=ri-is_
+        root.left=build(ps+1,ps+lsz,is_,ri-1)
+        root.right=build(ps+lsz+1,pe,ri+1,ie)
+        return root
+    return build(0,len(preorder)-1,0,len(inorder)-1)`}
+ ]},
+
+{id:'dp',icon:'🎯',title:'Dynamic Programming',meta:'Memoization · Tabulation · Knapsack · LCS',
+ P:[
+  {id:'dp1',n:'Climbing Stairs',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Count distinct ways to climb n stairs (1 or 2 steps at a time).',
+   ex:[{i:'n=5',o:'8'}],
+   ap:'dp[i] = dp[i-1] + dp[i-2]. Base: dp[1]=1, dp[2]=2. Fibonacci pattern.',
+   hint:'Only need last two values — O(1) space.',
+   java:`public static int climbStairs(int n){
+    if(n<=2)return n;int a=1,b=2;
+    for(int i=3;i<=n;i++){int c=a+b;a=b;b=c;}return b;
+}`,
+   py:`def climb_stairs(n):
+    a,b=1,2
+    for _ in range(2,n): a,b=b,a+b
+    return b if n>1 else 1`},
+  {id:'dp2',n:'0/1 Knapsack',d:'Medium',cos:['TCS','Infosys'],t:'O(n·W)',s:'O(n·W)',
+   desc:'Maximize value of items in a knapsack of capacity W.',
+   ex:[{i:'weights=[1,3,4,5], values=[1,4,5,7], W=7',o:'9'}],
+   ap:'dp[i][w] = max value using first i items with capacity w. Either skip or take item i.',
+   hint:'dp[i][w] = max(dp[i-1][w], dp[i-1][w-wt[i]]+val[i]) if wt[i]<=w',
+   java:`public static int knapsack(int[] wt,int[] val,int W){
+    int n=wt.length;int[][] dp=new int[n+1][W+1];
+    for(int i=1;i<=n;i++)for(int w=0;w<=W;w++){dp[i][w]=dp[i-1][w];if(wt[i-1]<=w)dp[i][w]=Math.max(dp[i][w],dp[i-1][w-wt[i-1]]+val[i-1]);}
+    return dp[n][W];
+}`,
+   py:`def knapsack(wt,val,W):
+    n=len(wt);dp=[[0]*(W+1) for _ in range(n+1)]
+    for i in range(1,n+1):
+        for w in range(W+1):
+            dp[i][w]=dp[i-1][w]
+            if wt[i-1]<=w: dp[i][w]=max(dp[i][w],dp[i-1][w-wt[i-1]]+val[i-1])
+    return dp[n][W]`},
+  {id:'dp3',n:'Longest Common Subsequence',d:'Medium',cos:['TCS','Amazon'],t:'O(m·n)',s:'O(m·n)',
+   desc:'Find the length of the longest common subsequence of two strings.',
+   ex:[{i:'s1="abcde", s2="ace"',o:'3 (ace)'}],
+   ap:'dp[i][j] = LCS length for s1[:i] and s2[:j]. Match → +1+prev diagonal; no match → max of top/left.',
+   hint:'if s1[i-1]==s2[j-1]: dp[i][j]=dp[i-1][j-1]+1 else max(dp[i-1][j],dp[i][j-1])',
+   java:`public static int lcs(String s1,String s2){
+    int m=s1.length(),n=s2.length();int[][] dp=new int[m+1][n+1];
+    for(int i=1;i<=m;i++)for(int j=1;j<=n;j++){if(s1.charAt(i-1)==s2.charAt(j-1))dp[i][j]=dp[i-1][j-1]+1;else dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1]);}
+    return dp[m][n];
+}`,
+   py:`def lcs(s1,s2):
+    m,n=len(s1),len(s2)
+    dp=[[0]*(n+1) for _ in range(m+1)]
+    for i in range(1,m+1):
+        for j in range(1,n+1):
+            if s1[i-1]==s2[j-1]: dp[i][j]=dp[i-1][j-1]+1
+            else: dp[i][j]=max(dp[i-1][j],dp[i][j-1])
+    return dp[m][n]`},
+  {id:'dp4',n:'Coin Change',d:'Medium',cos:['TCS','Amazon'],t:'O(n·amount)',s:'O(amount)',
+   desc:'Find the minimum number of coins to make up a given amount.',
+   ex:[{i:'coins=[1,5,11], amount=15',o:'3 (5+5+5, not 11+1+1+1+1)'}],
+   ap:'dp[i] = min coins for amount i. For each coin, dp[i] = min(dp[i], dp[i-coin]+1).',
+   hint:'Initialize dp with amount+1 (infinity). dp[0]=0.',
+   java:`public static int coinChange(int[] coins,int amount){
+    int[] dp=new int[amount+1];Arrays.fill(dp,amount+1);dp[0]=0;
+    for(int i=1;i<=amount;i++)for(int c:coins)if(c<=i)dp[i]=Math.min(dp[i],dp[i-c]+1);
+    return dp[amount]>amount?-1:dp[amount];
+}`,
+   py:`def coin_change(coins,amount):
+    dp=[amount+1]*(amount+1);dp[0]=0
+    for i in range(1,amount+1):
+        for c in coins:
+            if c<=i: dp[i]=min(dp[i],dp[i-c]+1)
+    return -1 if dp[amount]>amount else dp[amount]`},
+  {id:'dp5',n:'Longest Increasing Subsequence',d:'Medium',cos:['TCS','Amazon'],t:'O(n log n)',s:'O(n)',
+   desc:'Find the length of the longest strictly increasing subsequence.',
+   ex:[{i:'[10,9,2,5,3,7,101,18]',o:'4 ([2,3,7,101])'}],
+   ap:'Binary search approach: maintain a "tails" array. For each element, binary search for its position.',
+   hint:'tails[i] = smallest tail of all increasing subsequences of length i+1.',
+   java:`public static int lengthOfLIS(int[] nums){
+    List<Integer> tails=new ArrayList<>();
+    for(int n:nums){int lo=0,hi=tails.size();while(lo<hi){int m=(lo+hi)/2;if(tails.get(m)<n)lo=m+1;else hi=m;}if(lo==tails.size())tails.add(n);else tails.set(lo,n);}
+    return tails.size();
+}`,
+   py:`import bisect
+def length_of_lis(nums):
+    tails=[]
+    for n in nums:
+        i=bisect.bisect_left(tails,n)
+        if i==len(tails): tails.append(n)
+        else: tails[i]=n
+    return len(tails)`},
+  {id:'dp6',n:'House Robber',d:'Easy',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Max money from houses without robbing two adjacent. Each house has some money.',
+   ex:[{i:'[2,7,9,3,1]',o:'12 (2+9+1)'}],
+   ap:'dp[i] = max(dp[i-1], dp[i-2]+nums[i]). Track only prev two values.',
+   hint:'rob1,rob2=0,0. new=max(rob2, rob1+n). rob1=rob2, rob2=new.',
+   java:`public static int rob(int[] nums){
+    int r1=0,r2=0;
+    for(int n:nums){int t=Math.max(r2,r1+n);r1=r2;r2=t;}return r2;
+}`,
+   py:`def rob(nums):
+    r1=r2=0
+    for n in nums: r1,r2=r2,max(r2,r1+n)
+    return r2`},
+  {id:'dp7',n:'Unique Paths',d:'Medium',cos:['TCS','Amazon'],t:'O(m·n)',s:'O(n)',
+   desc:'Count unique paths from top-left to bottom-right of m×n grid (right/down only).',
+   ex:[{i:'m=3, n=7',o:'28'}],
+   ap:'dp[i][j] = dp[i-1][j] + dp[i][j-1]. Can optimize to 1D array.',
+   hint:'1D dp: for each row update dp[j] += dp[j-1] from left to right.',
+   java:`public static int uniquePaths(int m,int n){
+    int[] dp=new int[n];Arrays.fill(dp,1);
+    for(int i=1;i<m;i++)for(int j=1;j<n;j++)dp[j]+=dp[j-1];
+    return dp[n-1];
+}`,
+   py:`def unique_paths(m,n):
+    dp=[1]*n
+    for _ in range(1,m):
+        for j in range(1,n): dp[j]+=dp[j-1]
+    return dp[-1]`},
+  {id:'dp8',n:'Edit Distance',d:'Hard',cos:['Amazon','Google'],t:'O(m·n)',s:'O(m·n)',
+   desc:'Find minimum operations (insert, delete, replace) to convert word1 to word2.',
+   ex:[{i:'word1="horse", word2="ros"',o:'3'}],
+   ap:'dp[i][j] = edit distance for word1[:i] and word2[:j]. Match: dp[i-1][j-1]; else 1+min(3 ops).',
+   hint:'if chars match: dp[i][j]=dp[i-1][j-1] else 1+min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1])',
+   java:`public static int minDistance(String w1,String w2){
+    int m=w1.length(),n=w2.length();int[][] dp=new int[m+1][n+1];
+    for(int i=0;i<=m;i++)dp[i][0]=i;for(int j=0;j<=n;j++)dp[0][j]=j;
+    for(int i=1;i<=m;i++)for(int j=1;j<=n;j++){if(w1.charAt(i-1)==w2.charAt(j-1))dp[i][j]=dp[i-1][j-1];else dp[i][j]=1+Math.min(dp[i-1][j-1],Math.min(dp[i-1][j],dp[i][j-1]));}
+    return dp[m][n];
+}`,
+   py:`def min_distance(w1,w2):
+    m,n=len(w1),len(w2)
+    dp=[[0]*(n+1) for _ in range(m+1)]
+    for i in range(m+1): dp[i][0]=i
+    for j in range(n+1): dp[0][j]=j
+    for i in range(1,m+1):
+        for j in range(1,n+1):
+            if w1[i-1]==w2[j-1]: dp[i][j]=dp[i-1][j-1]
+            else: dp[i][j]=1+min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1])
+    return dp[m][n]`},
+  {id:'dp9',n:'Partition Equal Subset Sum',d:'Medium',cos:['TCS','Amazon'],t:'O(n·sum)',s:'O(sum)',
+   desc:'Determine if array can be partitioned into two equal-sum subsets.',
+   ex:[{i:'[1,5,11,5]',o:'true ([1,5,5] and [11])'}],
+   ap:'Target = total/2. DP subset sum: dp[j] = can we form sum j? Knapsack-style.',
+   hint:'If total is odd, return false. Use 1D boolean DP, iterate coins in outer loop.',
+   java:`public static boolean canPartition(int[] nums){
+    int sum=Arrays.stream(nums).sum();if(sum%2!=0)return false;int t=sum/2;
+    boolean[] dp=new boolean[t+1];dp[0]=true;
+    for(int n:nums)for(int j=t;j>=n;j--)dp[j]=dp[j]||dp[j-n];
+    return dp[t];
+}`,
+   py:`def can_partition(nums):
+    s=sum(nums)
+    if s%2: return False
+    t=s//2;dp=[False]*(t+1);dp[0]=True
+    for n in nums:
+        for j in range(t,n-1,-1): dp[j]|=dp[j-n]
+    return dp[t]`},
+  {id:'dp10',n:'Matrix Chain Multiplication',d:'Hard',cos:['TCS','Infosys'],t:'O(n³)',s:'O(n²)',
+   desc:'Find minimum multiplications to chain multiply a sequence of matrices.',
+   ex:[{i:'dims=[10,30,5,60]',o:'4500'}],
+   ap:'Interval DP: dp[i][j] = min cost to multiply matrices i to j. Try all split points k.',
+   hint:'dp[i][j]=min(dp[i][k]+dp[k+1][j]+p[i-1]*p[k]*p[j]) for k in i..j-1',
+   java:`public static int matrixChain(int[] p){
+    int n=p.length-1;int[][] dp=new int[n][n];
+    for(int len=2;len<=n;len++)for(int i=0;i<=n-len;i++){int j=i+len-1;dp[i][j]=Integer.MAX_VALUE;for(int k=i;k<j;k++)dp[i][j]=Math.min(dp[i][j],dp[i][k]+dp[k+1][j]+p[i]*p[k+1]*p[j+1]);}
+    return dp[0][n-1];
+}`,
+   py:`def matrix_chain(p):
+    n=len(p)-1;dp=[[0]*n for _ in range(n)]
+    for length in range(2,n+1):
+        for i in range(n-length+1):
+            j=i+length-1;dp[i][j]=float('inf')
+            for k in range(i,j):
+                dp[i][j]=min(dp[i][j],dp[i][k]+dp[k+1][j]+p[i]*p[k+1]*p[j+1])
+    return dp[0][n-1]`}
+ ]},
+
+{id:'sorting',icon:'🔢',title:'Sorting',meta:'Merge Sort · Quick Sort · Heap Sort · Counting Sort',
+ P:[
+  {id:'so1',n:'Merge Sort',d:'Medium',cos:['TCS','Infosys'],t:'O(n log n)',s:'O(n)',
+   desc:'Sort an array using the merge sort algorithm.',
+   ex:[{i:'[38,27,43,3,9,82,10]',o:'[3,9,10,27,38,43,82]'}],
+   ap:'Divide array in half, recursively sort each half, merge sorted halves.',
+   hint:'Merge function: compare heads of two halves, pick smaller.',
+   java:`public static void mergeSort(int[] arr,int l,int r){
+    if(l>=r)return;int m=(l+r)/2;mergeSort(arr,l,m);mergeSort(arr,m+1,r);
+    int[] tmp=new int[r-l+1];int i=l,j=m+1,k=0;
+    while(i<=m&&j<=r)tmp[k++]=arr[i]<=arr[j]?arr[i++]:arr[j++];
+    while(i<=m)tmp[k++]=arr[i++];while(j<=r)tmp[k++]=arr[j++];
+    for(int x=0;x<tmp.length;x++)arr[l+x]=tmp[x];
+}`,
+   py:`def merge_sort(arr):
+    if len(arr)<=1: return arr
+    m=len(arr)//2
+    l,r=merge_sort(arr[:m]),merge_sort(arr[m:])
+    res=[];i=j=0
+    while i<len(l) and j<len(r):
+        if l[i]<=r[j]: res.append(l[i]);i+=1
+        else: res.append(r[j]);j+=1
+    return res+l[i:]+r[j:]`},
+  {id:'so2',n:'Quick Sort',d:'Medium',cos:['TCS','Amazon'],t:'O(n log n) avg',s:'O(log n)',
+   desc:'Sort an array using the quicksort algorithm with pivot partition.',
+   ex:[{i:'[3,6,8,10,1,2,1]',o:'[1,1,2,3,6,8,10]'}],
+   ap:'Pick pivot, partition array (smaller left, larger right), recurse on both halves.',
+   hint:'Lomuto partition: pivot = arr[high]. Swap elements smaller than pivot to the left.',
+   java:`public static void quickSort(int[] arr,int lo,int hi){
+    if(lo<hi){int p=partition(arr,lo,hi);quickSort(arr,lo,p-1);quickSort(arr,p+1,hi);}
+}
+static int partition(int[] arr,int lo,int hi){
+    int pv=arr[hi],i=lo-1;
+    for(int j=lo;j<hi;j++)if(arr[j]<=pv){i++;int t=arr[i];arr[i]=arr[j];arr[j]=t;}
+    int t=arr[i+1];arr[i+1]=arr[hi];arr[hi]=t;return i+1;
+}`,
+   py:`def quick_sort(arr,lo,hi):
+    if lo<hi:
+        pv=arr[hi];i=lo-1
+        for j in range(lo,hi):
+            if arr[j]<=pv: i+=1;arr[i],arr[j]=arr[j],arr[i]
+        arr[i+1],arr[hi]=arr[hi],arr[i+1]
+        p=i+1
+        quick_sort(arr,lo,p-1);quick_sort(arr,p+1,hi)`},
+  {id:'so3',n:'Count Inversions',d:'Medium',cos:['TCS','Amazon'],t:'O(n log n)',s:'O(n)',
+   desc:'Count pairs (i,j) where i<j and arr[i]>arr[j]. Use merge sort.',
+   ex:[{i:'[2,4,1,3,5]',o:'3 inversions: (2,1),(4,1),(4,3)'}],
+   ap:'Modified merge sort: while merging, count how many elements from right half are smaller than left half element.',
+   hint:'When arr[j] < arr[i] during merge, count += (mid-i+1).',
+   java:`public static long countInversions(int[] arr,int l,int r){
+    if(l>=r)return 0;int m=(l+r)/2;
+    long cnt=countInversions(arr,l,m)+countInversions(arr,m+1,r);
+    int[] tmp=new int[r-l+1];int i=l,j=m+1,k=0;
+    while(i<=m&&j<=r){if(arr[i]<=arr[j])tmp[k++]=arr[i++];else{cnt+=m-i+1;tmp[k++]=arr[j++];}}
+    while(i<=m)tmp[k++]=arr[i++];while(j<=r)tmp[k++]=arr[j++];
+    for(int x=0;x<tmp.length;x++)arr[l+x]=tmp[x];return cnt;
+}`,
+   py:`def count_inversions(arr,l,r):
+    if l>=r: return 0
+    m=(l+r)//2
+    cnt=count_inversions(arr,l,m)+count_inversions(arr,m+1,r)
+    tmp=[];i,j=l,m+1
+    while i<=m and j<=r:
+        if arr[i]<=arr[j]: tmp.append(arr[i]);i+=1
+        else: cnt+=m-i+1;tmp.append(arr[j]);j+=1
+    tmp+=arr[i:m+1]+arr[j:r+1]
+    arr[l:r+1]=tmp;return cnt`},
+  {id:'so4',n:'Kth Largest Element',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(1)',
+   desc:'Find the kth largest element in an unsorted array.',
+   ex:[{i:'[3,2,1,5,6,4], k=2',o:'5'}],
+   ap:'QuickSelect: partition like quicksort but only recurse into the side containing kth element.',
+   hint:'After partition, if pivot index == n-k, that\'s your answer.',
+   java:`public static int findKthLargest(int[] nums,int k){
+    return quickSelect(nums,0,nums.length-1,nums.length-k);
+}
+static int quickSelect(int[] arr,int lo,int hi,int k){
+    int pv=arr[hi],i=lo-1;
+    for(int j=lo;j<hi;j++)if(arr[j]<=pv){i++;int t=arr[i];arr[i]=arr[j];arr[j]=t;}
+    int t=arr[i+1];arr[i+1]=arr[hi];arr[hi]=t;int pi=i+1;
+    if(pi==k)return arr[pi];return pi<k?quickSelect(arr,pi+1,hi,k):quickSelect(arr,lo,pi-1,k);
+}`,
+   py:`import random
+def find_kth_largest(nums,k):
+    k=len(nums)-k
+    def qs(lo,hi):
+        pv=nums[hi];i=lo
+        for j in range(lo,hi):
+            if nums[j]<=pv: nums[i],nums[j]=nums[j],nums[i];i+=1
+        nums[i],nums[hi]=nums[hi],nums[i]
+        if i==k: return nums[i]
+        return qs(lo,i-1) if i>k else qs(i+1,hi)
+    return qs(0,len(nums)-1)`},
+  {id:'so5',n:'Sort Colors (Dutch Flag)',d:'Medium',cos:['TCS','Amazon'],t:'O(n)',s:'O(1)',
+   desc:'Sort array of 0s, 1s, 2s in-place in one pass (Dutch National Flag).',
+   ex:[{i:'[2,0,2,1,1,0]',o:'[0,0,1,1,2,2]'}],
+   ap:'Three pointers: low, mid, high. 0→swap with low, 2→swap with high, 1→just advance mid.',
+   hint:'lo=0,mid=0,hi=n-1. Process while mid<=hi.',
+   java:`public static void sortColors(int[] nums){
+    int lo=0,mid=0,hi=nums.length-1;
+    while(mid<=hi){int t;if(nums[mid]==0){t=nums[lo];nums[lo++]=nums[mid];nums[mid++]=t;}else if(nums[mid]==2){t=nums[mid];nums[mid]=nums[hi];nums[hi--]=t;}else mid++;}
+}`,
+   py:`def sort_colors(nums):
+    lo=mid=0;hi=len(nums)-1
+    while mid<=hi:
+        if nums[mid]==0: nums[lo],nums[mid]=nums[mid],nums[lo];lo+=1;mid+=1
+        elif nums[mid]==2: nums[mid],nums[hi]=nums[hi],nums[mid];hi-=1
+        else: mid+=1`},
+  {id:'so6',n:'Meeting Rooms II',d:'Medium',cos:['Amazon','TCS'],t:'O(n log n)',s:'O(n)',
+   desc:'Find the minimum number of conference rooms needed for a list of meetings.',
+   ex:[{i:'[[0,30],[5,10],[15,20]]',o:'2'}],
+   ap:'Sort by start time. Use min-heap of end times. If earliest end <= current start, reuse room.',
+   hint:'PriorityQueue of end times. Poll if pq.peek() <= start.',
+   java:`public static int minMeetingRooms(int[][] intervals){
+    Arrays.sort(intervals,(a,b)->a[0]-b[0]);PriorityQueue<Integer> pq=new PriorityQueue<>();
+    for(int[] iv:intervals){if(!pq.isEmpty()&&pq.peek()<=iv[0])pq.poll();pq.offer(iv[1]);}
+    return pq.size();
+}`,
+   py:`import heapq
+def min_meeting_rooms(intervals):
+    intervals.sort();heap=[]
+    for s,e in intervals:
+        if heap and heap[0]<=s: heapq.heapreplace(heap,e)
+        else: heapq.heappush(heap,e)
+    return len(heap)`},
+  {id:'so7',n:'Counting Sort',d:'Easy',cos:['TCS','Wipro'],t:'O(n+k)',s:'O(k)',
+   desc:'Sort an array of integers in range [0,k] using counting sort.',
+   ex:[{i:'[4,2,2,8,3,3,1], k=8',o:'[1,2,2,3,3,4,8]'}],
+   ap:'Count occurrences of each value, accumulate prefix sums, place elements in output array.',
+   hint:'Three arrays: count[k+1], prefix cumulative, output[n].',
+   java:`public static int[] countingSort(int[] arr,int k){
+    int[] cnt=new int[k+1];for(int n:arr)cnt[n]++;
+    for(int i=1;i<=k;i++)cnt[i]+=cnt[i-1];
+    int[] out=new int[arr.length];for(int i=arr.length-1;i>=0;i--)out[--cnt[arr[i]]]=arr[i];
+    return out;
+}`,
+   py:`def counting_sort(arr,k):
+    cnt=[0]*(k+1)
+    for n in arr: cnt[n]+=1
+    for i in range(1,k+1): cnt[i]+=cnt[i-1]
+    out=[0]*len(arr)
+    for i in range(len(arr)-1,-1,-1):
+        cnt[arr[i]]-=1;out[cnt[arr[i]]]=arr[i]
+    return out`},
+  {id:'so8',n:'Merge Intervals',d:'Medium',cos:['TCS','Amazon'],t:'O(n log n)',s:'O(n)',
+   desc:'Merge all overlapping intervals and return non-overlapping intervals.',
+   ex:[{i:'[[1,3],[2,6],[8,10],[15,18]]',o:'[[1,6],[8,10],[15,18]]'}],
+   ap:'Sort by start. Merge current with last output if they overlap (start <= last end).',
+   hint:'Overlap condition: intervals[i][0] <= merged.last[1].',
+   java:`public static int[][] merge(int[][] iv){
+    Arrays.sort(iv,(a,b)->a[0]-b[0]);List<int[]> res=new ArrayList<>();
+    for(int[] i:iv){if(res.isEmpty()||i[0]>res.get(res.size()-1)[1])res.add(i);else res.get(res.size()-1)[1]=Math.max(res.get(res.size()-1)[1],i[1]);}
+    return res.toArray(new int[0][]);
+}`,
+   py:`def merge_intervals(intervals):
+    intervals.sort();res=[]
+    for s,e in intervals:
+        if res and s<=res[-1][1]: res[-1][1]=max(res[-1][1],e)
+        else: res.append([s,e])
+    return res`},
+  {id:'so9',n:'Heap Sort',d:'Medium',cos:['TCS','Infosys'],t:'O(n log n)',s:'O(1)',
+   desc:'Sort an array using heap sort algorithm.',
+   ex:[{i:'[12,11,13,5,6,7]',o:'[5,6,7,11,12,13]'}],
+   ap:'Build max-heap, then repeatedly extract max to end. Heapify after each extraction.',
+   hint:'Build heap bottom-up: heapify from n/2-1 to 0. Then swap root with last, reduce heap size.',
+   java:`public static void heapSort(int[] arr){
+    int n=arr.length;for(int i=n/2-1;i>=0;i--)heapify(arr,n,i);
+    for(int i=n-1;i>0;i--){int t=arr[0];arr[0]=arr[i];arr[i]=t;heapify(arr,i,0);}
+}
+static void heapify(int[] arr,int n,int i){
+    int lg=i,l=2*i+1,r=2*i+2;
+    if(l<n&&arr[l]>arr[lg])lg=l;if(r<n&&arr[r]>arr[lg])lg=r;
+    if(lg!=i){int t=arr[i];arr[i]=arr[lg];arr[lg]=t;heapify(arr,n,lg);}
+}`,
+   py:`def heap_sort(arr):
+    n=len(arr)
+    def heapify(i,size):
+        lg,l,r=i,2*i+1,2*i+2
+        if l<size and arr[l]>arr[lg]: lg=l
+        if r<size and arr[r]>arr[lg]: lg=r
+        if lg!=i: arr[i],arr[lg]=arr[lg],arr[i];heapify(lg,size)
+    for i in range(n//2-1,-1,-1): heapify(i,n)
+    for i in range(n-1,0,-1): arr[0],arr[i]=arr[i],arr[0];heapify(0,i)`},
+  {id:'so10',n:'Sort Nearly Sorted Array',d:'Medium',cos:['TCS','Amazon'],t:'O(n log k)',s:'O(k)',
+   desc:'Sort an array where each element is at most k positions away from its sorted position.',
+   ex:[{i:'arr=[6,5,3,2,8,10,9], k=3',o:'[2,3,5,6,8,9,10]'}],
+   ap:'Use a min-heap of size k+1. Insert first k+1 elements, then for each new element insert and extract min.',
+   hint:'PriorityQueue with at most k+1 elements at a time.',
+   java:`public static int[] sortNearlySorted(int[] arr,int k){
+    PriorityQueue<Integer> pq=new PriorityQueue<>();int n=arr.length;
+    for(int i=0;i<Math.min(k+1,n);i++)pq.offer(arr[i]);
+    int idx=0;for(int i=k+1;i<n;i++){arr[idx++]=pq.poll();pq.offer(arr[i]);}
+    while(!pq.isEmpty())arr[idx++]=pq.poll();return arr;
+}`,
+   py:`import heapq
+def sort_nearly_sorted(arr,k):
+    n=len(arr);heap=arr[:min(k+1,n)];heapq.heapify(heap);res=[]
+    for i in range(k+1,n): res.append(heapq.heapreplace(heap,arr[i]))
+    while heap: res.append(heapq.heappop(heap))
+    return res`}
+ ]},
+
+{id:'hashing',icon:'🗃️',title:'Hashing',meta:'HashMap · HashSet · Frequency Count · Two Sum',
+ P:[
+  {id:'h1',n:'Two Sum',d:'Easy',cos:['TCS','Amazon','Google'],t:'O(n)',s:'O(n)',
+   desc:'Given an array of integers and a target, return indices of two numbers that add up to target.',
+   ex:[{i:'nums=[2,7,11,15], target=9',o:'[0,1]'}],
+   ap:'Use a HashMap: for each element, check if (target - element) exists in map. If yes, return indices. If no, store element→index in map.',
+   hint:'map.get(target - nums[i]) gives the complement index.',
+   java:`public static int[] twoSum(int[] nums, int target) {
+    Map<Integer,Integer> m = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+        int comp = target - nums[i];
+        if (m.containsKey(comp)) return new int[]{m.get(comp), i};
+        m.put(nums[i], i);
+    }
+    return new int[]{};
+}`,
+   py:`def two_sum(nums, target):
+    m = {}
+    for i, n in enumerate(nums):
+        comp = target - n
+        if comp in m:
+            return [m[comp], i]
+        m[n] = i
+    return []`},
+
+  {id:'h2',n:'Longest Consecutive Sequence',d:'Medium',cos:['Amazon','Google'],t:'O(n)',s:'O(n)',
+   desc:'Find the length of the longest consecutive elements sequence in an unsorted array.',
+   ex:[{i:'[100,4,200,1,3,2]',o:'4 (sequence: 1,2,3,4)'}],
+   ap:'Add all elements to a HashSet. For each number that is the start of a sequence (num-1 not in set), count consecutive elements.',
+   hint:'Only start counting when num-1 is not in the set — this avoids redundant work.',
+   java:`public static int longestConsecutive(int[] nums) {
+    Set<Integer> s = new HashSet<>();
+    for (int n : nums) s.add(n);
+    int best = 0;
+    for (int n : s) {
+        if (!s.contains(n - 1)) {
+            int cur = n, len = 1;
+            while (s.contains(cur + 1)) { cur++; len++; }
+            best = Math.max(best, len);
+        }
+    }
+    return best;
+}`,
+   py:`def longest_consecutive(nums):
+    s = set(nums)
+    best = 0
+    for n in s:
+        if n - 1 not in s:
+            cur, length = n, 1
+            while cur + 1 in s:
+                cur += 1; length += 1
+            best = max(best, length)
+    return best`},
+
+  {id:'h3',n:'Contains Duplicate',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(n)',
+   desc:'Return true if any value appears at least twice in the array.',
+   ex:[{i:'[1,2,3,1]',o:'true'}],
+   ap:'Use a HashSet. Add each element — if add() returns false (already present), return true.',
+   hint:'set.add() in Java returns false if element already exists.',
+   java:`public static boolean containsDuplicate(int[] nums) {
+    Set<Integer> s = new HashSet<>();
+    for (int n : nums) {
+        if (!s.add(n)) return true;
+    }
+    return false;
+}`,
+   py:`def contains_duplicate(nums):
+    return len(nums) != len(set(nums))`},
+
+  {id:'h4',n:'Top K Frequent Elements',d:'Medium',cos:['Amazon','TCS'],t:'O(n log k)',s:'O(n)',
+   desc:'Given an integer array, return the k most frequent elements.',
+   ex:[{i:'nums=[1,1,1,2,2,3], k=2',o:'[1,2]'}],
+   ap:'Count frequencies with a HashMap, then use a min-heap of size k to keep the top-k elements.',
+   hint:'Use PriorityQueue with comparator on frequency. Poll when size > k.',
+   java:`public static int[] topKFrequent(int[] nums, int k) {
+    Map<Integer,Integer> cnt = new HashMap<>();
+    for (int n : nums) cnt.merge(n, 1, Integer::sum);
+    PriorityQueue<Integer> pq = new PriorityQueue<>((a,b)->cnt.get(a)-cnt.get(b));
+    for (int n : cnt.keySet()) { pq.offer(n); if (pq.size() > k) pq.poll(); }
+    int[] res = new int[k];
+    for (int i = k-1; i >= 0; i--) res[i] = pq.poll();
+    return res;
+}`,
+   py:`from collections import Counter
+def top_k_frequent(nums, k):
+    return [x for x,_ in Counter(nums).most_common(k)]`},
+
+  {id:'h5',n:'Valid Anagram',d:'Easy',cos:['TCS','Infosys'],t:'O(n)',s:'O(1)',
+   desc:'Given two strings s and t, return true if t is an anagram of s.',
+   ex:[{i:'s="anagram", t="nagaram"',o:'true'}],
+   ap:'Count character frequencies in s and t using a HashMap (or int[26]). Compare the two maps.',
+   hint:'You can use one array of 26 ints: increment for s, decrement for t, check all zeros.',
+   java:`public static boolean isAnagram(String s, String t) {
+    if (s.length() != t.length()) return false;
+    int[] cnt = new int[26];
+    for (char c : s.toCharArray()) cnt[c-'a']++;
+    for (char c : t.toCharArray()) cnt[c-'a']--;
+    for (int v : cnt) if (v != 0) return false;
+    return true;
+}`,
+   py:`from collections import Counter
+def is_anagram(s, t):
+    return Counter(s) == Counter(t)`},
+
+  {id:'h6',n:'4Sum Count',d:'Medium',cos:['Amazon','Google'],t:'O(n²)',s:'O(n²)',
+   desc:'Given four integer arrays A,B,C,D, count tuples (i,j,k,l) such that A[i]+B[j]+C[k]+D[l]==0.',
+   ex:[{i:'A=[1,2],B=[-2,-1],C=[-1,2],D=[0,2]',o:'2'}],
+   ap:'Use a HashMap for all A[i]+B[j] sums. Then for each C[k]+D[l], check if -(C[k]+D[l]) is in map. Sum up counts.',
+   hint:'Map<Sum,Count> for A+B. For each c in C, d in D: count+=map.get(-(c+d)).',
+   java:`public static int fourSumCount(int[] A,int[] B,int[] C,int[] D){
+    Map<Integer,Integer> m=new HashMap<>();
+    for(int a:A)for(int b:B)m.merge(a+b,1,Integer::sum);
+    int cnt=0;
+    for(int c:C)for(int d:D)cnt+=m.getOrDefault(-(c+d),0);
+    return cnt;
+}`,
+   py:`from collections import Counter
+def four_sum_count(A,B,C,D):
+    ab=Counter(a+b for a in A for b in B)
+    return sum(ab[-(c+d)] for c in C for d in D)`},
+
+  {id:'h7',n:'Group by First Letter',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(n)',
+   desc:'Group words by their first character.',
+   ex:[{i:'["apple","ant","banana","avocado","berry"]',o:'{a:[apple,ant,avocado], b:[banana,berry]}'}],
+   ap:'HashMap: key=first char, value=list of words. Iterate words and group.',
+   hint:'map.computeIfAbsent(word.charAt(0),k->new ArrayList<>()).add(word).',
+   java:`public static Map<Character,List<String>> groupByFirst(String[] words){
+    Map<Character,List<String>> map=new HashMap<>();
+    for(String w:words)map.computeIfAbsent(w.charAt(0),k->new ArrayList<>()).add(w);
+    return map;
+}`,
+   py:`from collections import defaultdict
+def group_by_first(words):
+    d=defaultdict(list)
+    for w in words:d[w[0]].append(w)
+    return dict(d)`},
+
+  {id:'h8',n:'Longest Subarray with Equal 0s and 1s',d:'Medium',cos:['TCS','Infosys'],t:'O(n)',s:'O(n)',
+   desc:'Find length of longest subarray with equal count of 0s and 1s.',
+   ex:[{i:'[0,1,0,1,1,1,0]',o:'6'},{i:'[0,0,1,1,0]',o:'4'}],
+   ap:'Replace 0 with -1. Find longest subarray with sum 0. Track first occurrence of each prefix sum.',
+   hint:'map.put(0,-1). if prefixSum seen before: length=i-map.get(prefixSum).',
+   java:`public static int maxEqual(int[] arr){
+    Map<Integer,Integer> map=new HashMap<>();map.put(0,-1);
+    int sum=0,max=0;
+    for(int i=0;i<arr.length;i++){
+        sum+=arr[i]==1?1:-1;
+        if(map.containsKey(sum))max=Math.max(max,i-map.get(sum));
+        else map.put(sum,i);
+    }
+    return max;
+}`,
+   py:`def max_equal(arr):
+    mp={0:-1};s=mx=0
+    for i,x in enumerate(arr):
+        s+=1 if x==1 else -1
+        if s in mp:mx=max(mx,i-mp[s])
+        else:mp[s]=i
+    return mx`},
+
+  {id:'h9',n:'Intersection of Two Arrays',d:'Easy',cos:['TCS','Wipro'],t:'O(n+m)',s:'O(n)',
+   desc:'Find unique elements in the intersection of two arrays.',
+   ex:[{i:'[1,2,2,1] [2,2]',o:'[2]'},{i:'[4,9,5] [9,4,9,8,4]',o:'[4,9]'}],
+   ap:'Put all nums1 in a HashSet. For each nums2: if in set, add to result set.',
+   hint:'Set<Integer> set1, set2. For n in nums2: if set1.contains(n): set2.add(n).',
+   java:`public static int[] intersection(int[] a,int[] b){
+    Set<Integer> s=new HashSet<>();for(int n:a)s.add(n);
+    Set<Integer> res=new HashSet<>();for(int n:b)if(s.contains(n))res.add(n);
+    return res.stream().mapToInt(Integer::intValue).toArray();
+}`,
+   py:`def intersection(a,b): return list(set(a)&set(b))`},
+
+  {id:'h10',n:'Frequency of Each Element',d:'Easy',cos:['TCS','Cognizant'],t:'O(n)',s:'O(n)',
+   desc:'Find frequency of each element in array and sort by frequency descending.',
+   ex:[{i:'[1,1,2,2,2,3]',o:'2 appears 3 times, 1 appears 2 times, 3 appears 1 time'}],
+   ap:'HashMap for frequency count. Sort entries by value descending.',
+   hint:'freq.merge(n,1,Integer::sum). Sort by freq.get(a)-freq.get(b) descending.',
+   java:`public static Map<Integer,Integer> freqSort(int[] arr){
+    Map<Integer,Integer> freq=new HashMap<>();
+    for(int n:arr)freq.merge(n,1,Integer::sum);
+    return freq.entrySet().stream()
+        .sorted(Map.Entry.<Integer,Integer>comparingByValue().reversed())
+        .collect(java.util.LinkedHashMap::new,(m,e)->m.put(e.getKey(),e.getValue()),(m1,m2)->m1.putAll(m2));
+}`,
+   py:`from collections import Counter
+def freq_sort(arr):
+    cnt=Counter(arr)
+    return sorted(cnt.items(),key=lambda x:-x[1])`}
+ ]},
+
+{id:'graphs',icon:'🕸️',title:'Graphs',meta:'BFS · DFS · Shortest Path · Topological Sort',
+ P:[
+  {id:'g1',n:'Number of Islands',d:'Medium',cos:['Amazon','Google'],t:'O(mn)',s:'O(mn)',
+   desc:'Count connected groups of 1s (islands) in a 2D grid.',
+   ex:[{i:'Grid of 1s and 0s',o:'Count of islands'}],
+   ap:'DFS from each unvisited 1: mark all connected 1s as 0 (visited). Count DFS calls.',
+   hint:'for each cell: if grid[i][j]==\'1\': dfs(i,j); count++. DFS marks connected 1s as \'0\'.',
+   java:`public static int numIslands(char[][] g){
+    int count=0;
+    for(int i=0;i<g.length;i++)for(int j=0;j<g[0].length;j++)
+        if(g[i][j]=='1'){dfs(g,i,j);count++;}
+    return count;
+}
+static void dfs(char[][] g,int i,int j){
+    if(i<0||i>=g.length||j<0||j>=g[0].length||g[i][j]!='1')return;
+    g[i][j]='0';dfs(g,i+1,j);dfs(g,i-1,j);dfs(g,i,j+1);dfs(g,i,j-1);
+}`,
+   py:`def num_islands(grid):
+    def dfs(i,j):
+        if i<0 or i>=len(grid) or j<0 or j>=len(grid[0]) or grid[i][j]!='1':return
+        grid[i][j]='0';dfs(i+1,j);dfs(i-1,j);dfs(i,j+1);dfs(i,j-1)
+    cnt=0
+    for i in range(len(grid)):
+        for j in range(len(grid[0])):
+            if grid[i][j]=='1':dfs(i,j);cnt+=1
+    return cnt`},
+  {id:'g2',n:'BFS Shortest Path',d:'Medium',cos:['TCS','Infosys'],t:'O(V+E)',s:'O(V)',
+   desc:'Find shortest path from source to target in unweighted graph.',
+   ex:[{i:'Graph adj list, src=0, tgt=5',o:'shortest path distance'}],
+   ap:'BFS level by level. dist[v]=dist[u]+1 for each unvisited neighbor.',
+   hint:'Queue, dist array init -1. dist[src]=0. While queue: poll u, for each neighbor v: if dist[v]==-1: dist[v]=dist[u]+1.',
+   java:`public static int bfsSP(List<List<Integer>> adj,int src,int tgt){
+    int V=adj.size();int[] dist=new int[V];Arrays.fill(dist,-1);
+    Queue<Integer> q=new LinkedList<>();q.offer(src);dist[src]=0;
+    while(!q.isEmpty()){int u=q.poll();if(u==tgt)return dist[u];
+        for(int v:adj.get(u))if(dist[v]==-1){dist[v]=dist[u]+1;q.offer(v);}}
+    return -1;
+}`,
+   py:`from collections import deque
+def bfs_sp(adj,src,tgt):
+    dist=[-1]*len(adj);dist[src]=0;q=deque([src])
+    while q:
+        u=q.popleft()
+        if u==tgt:return dist[u]
+        for v in adj[u]:
+            if dist[v]==-1:dist[v]=dist[u]+1;q.append(v)
+    return -1`},
+  {id:'g3',n:'Detect Cycle in Undirected Graph',d:'Medium',cos:['TCS','Infosys'],t:'O(V+E)',s:'O(V)',
+   desc:'Detect if an undirected graph has a cycle.',
+   ex:[{i:'Graph with 4 nodes forming a cycle',o:'true'}],
+   ap:'DFS with parent tracking. If we visit an already-visited node that is not the parent → cycle.',
+   hint:'dfs(u,parent): for each v in adj[u]: if !visited[v]: dfs(v,u). elif v!=parent: cycle.',
+   java:`public static boolean hasCycleU(int V,List<List<Integer>> adj){
+    boolean[] vis=new boolean[V];
+    for(int i=0;i<V;i++)if(!vis[i]&&dfsCycle(adj,vis,i,-1))return true;
+    return false;
+}
+static boolean dfsCycle(List<List<Integer>> adj,boolean[] vis,int u,int par){
+    vis[u]=true;
+    for(int v:adj.get(u)){
+        if(!vis[v]){if(dfsCycle(adj,vis,v,u))return true;}
+        else if(v!=par)return true;
+    }
+    return false;
+}`,
+   py:`def has_cycle_u(V,adj):
+    vis=[False]*V
+    def dfs(u,par):
+        vis[u]=True
+        for v in adj[u]:
+            if not vis[v]:
+                if dfs(v,u):return True
+            elif v!=par:return True
+        return False
+    return any(dfs(i,-1) for i in range(V) if not vis[i])`},
+  {id:'g4',n:'Topological Sort — Kahn\'s BFS',d:'Medium',cos:['Amazon','Google'],t:'O(V+E)',s:'O(V)',
+   desc:'Linear ordering of DAG vertices: for every u→v, u comes before v.',
+   ex:[{i:'DAG 5→2, 5→0, 4→0, 4→1, 2→3, 3→1',o:'[5,4,2,3,0,1] or valid order'}],
+   ap:'Compute in-degrees. Queue: all zero in-degree nodes. Pop, add to order, decrement neighbor in-degrees.',
+   hint:'inDegree array. Queue all nodes with inDegree==0. Pop: add to order, for each neighbor: if --inDegree[v]==0: queue.add(v).',
+   java:`public static int[] topoSort(int V,List<List<Integer>> adj){
+    int[] ind=new int[V];
+    for(int u=0;u<V;u++)for(int v:adj.get(u))ind[v]++;
+    Queue<Integer> q=new LinkedList<>();
+    for(int i=0;i<V;i++)if(ind[i]==0)q.offer(i);
+    int[] order=new int[V];int idx=0;
+    while(!q.isEmpty()){int u=q.poll();order[idx++]=u;
+        for(int v:adj.get(u))if(--ind[v]==0)q.offer(v);}
+    return idx==V?order:new int[]{};
+}`,
+   py:`from collections import deque
+def topo_sort(V,adj):
+    ind=[0]*V
+    for u in range(V):
+        for v in adj[u]:ind[v]+=1
+    q=deque(i for i in range(V) if ind[i]==0);order=[]
+    while q:
+        u=q.popleft();order.append(u)
+        for v in adj[u]:
+            ind[v]-=1
+            if ind[v]==0:q.append(v)
+    return order if len(order)==V else []`},
+  {id:'g5',n:'Rotten Oranges — Multi-source BFS',d:'Medium',cos:['Amazon','TCS'],t:'O(mn)',s:'O(mn)',
+   desc:'Minimum minutes for all oranges to rot. Rot spreads to adjacent each minute.',
+   ex:[{i:'[[2,1,1],[1,1,0],[0,1,1]]',o:'4'},{i:'[[0,2]]',o:'0'}],
+   ap:'Start BFS from all rotten oranges simultaneously. Each BFS level = 1 minute.',
+   hint:'Add all rotten to queue. BFS level by level. Count fresh. Return mins or -1.',
+   java:`public static int rottenOranges(int[][] g){
+    Queue<int[]> q=new LinkedList<>();int fresh=0;
+    for(int i=0;i<g.length;i++)for(int j=0;j<g[0].length;j++){
+        if(g[i][j]==2)q.offer(new int[]{i,j});else if(g[i][j]==1)fresh++;}
+    int mins=0;int[][] d={{0,1},{0,-1},{1,0},{-1,0}};
+    while(!q.isEmpty()&&fresh>0){mins++;
+        for(int k=q.size();k>0;k--){int[] c=q.poll();
+            for(int[] dir:d){int r=c[0]+dir[0],col=c[1]+dir[1];
+                if(r>=0&&r<g.length&&col>=0&&col<g[0].length&&g[r][col]==1){g[r][col]=2;fresh--;q.offer(new int[]{r,col});}}}}
+    return fresh==0?mins:-1;
+}`,
+   py:`from collections import deque
+def rotten_oranges(g):
+    q,fresh=deque(),0
+    for i in range(len(g)):
+        for j in range(len(g[0])):
+            if g[i][j]==2:q.append((i,j))
+            elif g[i][j]==1:fresh+=1
+    mins,dirs=0,[(0,1),(0,-1),(1,0),(-1,0)]
+    while q and fresh>0:
+        mins+=1
+        for _ in range(len(q)):
+            r,c=q.popleft()
+            for dr,dc in dirs:
+                nr,nc=r+dr,c+dc
+                if 0<=nr<len(g) and 0<=nc<len(g[0]) and g[nr][nc]==1:
+                    g[nr][nc]=2;fresh-=1;q.append((nr,nc))
+    return -1 if fresh else mins`},
+  {id:'g6',n:'Flood Fill',d:'Easy',cos:['TCS','Wipro'],t:'O(mn)',s:'O(mn)',
+   desc:'Replace all connected pixels of same color starting from (sr,sc) with new color.',
+   ex:[{i:'[[1,1,1],[1,1,0],[1,0,1]] sr=1,sc=1,color=2',o:'[[2,2,2],[2,2,0],[2,0,1]]'}],
+   ap:'DFS from (sr,sc): if current pixel equals original color, change to new color and DFS 4 directions.',
+   hint:'origColor=image[sr][sc]. DFS: if color==origColor && !=newColor: change and recurse.',
+   java:`public static int[][] floodFill(int[][] img,int sr,int sc,int color){
+    int orig=img[sr][sc];if(orig!=color)fill(img,sr,sc,orig,color);return img;
+}
+static void fill(int[][] img,int r,int c,int orig,int nc){
+    if(r<0||r>=img.length||c<0||c>=img[0].length||img[r][c]!=orig)return;
+    img[r][c]=nc;fill(img,r+1,c,orig,nc);fill(img,r-1,c,orig,nc);fill(img,r,c+1,orig,nc);fill(img,r,c-1,orig,nc);
+}`,
+   py:`def flood_fill(img,sr,sc,color):
+    orig=img[sr][sc]
+    def dfs(r,c):
+        if r<0 or r>=len(img) or c<0 or c>=len(img[0]) or img[r][c]!=orig:return
+        img[r][c]=color;dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1)
+    if orig!=color:dfs(sr,sc)
+    return img`},
+  {id:'g7',n:'Course Schedule — Cycle Detection',d:'Medium',cos:['Amazon','Google'],t:'O(V+E)',s:'O(V+E)',
+   desc:'Can you finish all courses given prerequisites? Detect if DAG.',
+   ex:[{i:'n=2 prereqs=[[1,0]]',o:'true'},{i:'prereqs=[[1,0],[0,1]]',o:'false'}],
+   ap:'DFS cycle detection with 3 states: 0=unvisited, 1=in-progress, 2=done.',
+   hint:'state 1 in DFS path means cycle. state 2 means already fully processed.',
+   java:`public static boolean canFinish(int n,int[][] pre){
+    List<List<Integer>> adj=new ArrayList<>();
+    for(int i=0;i<n;i++)adj.add(new ArrayList<>());
+    for(int[] p:pre)adj.get(p[0]).add(p[1]);
+    int[] state=new int[n];
+    for(int i=0;i<n;i++)if(hasCycleD(adj,state,i))return false;
+    return true;
+}
+static boolean hasCycleD(List<List<Integer>> adj,int[] s,int u){
+    if(s[u]==1)return true;if(s[u]==2)return false;
+    s[u]=1;for(int v:adj.get(u))if(hasCycleD(adj,s,v))return true;
+    s[u]=2;return false;
+}`,
+   py:`def can_finish(n,prereqs):
+    adj=[[] for _ in range(n)]
+    for a,b in prereqs:adj[a].append(b)
+    state=[0]*n
+    def dfs(u):
+        if state[u]==1:return True
+        if state[u]==2:return False
+        state[u]=1
+        if any(dfs(v) for v in adj[u]):return True
+        state[u]=2;return False
+    return not any(dfs(i) for i in range(n))`},
+  {id:'g8',n:'Dijkstra\'s Shortest Path',d:'Hard',cos:['Google','Amazon'],t:'O((V+E)logV)',s:'O(V)',
+   desc:'Shortest path from source to all vertices in weighted graph.',
+   ex:[{i:'Weighted adjacency list, source=0',o:'dist array with shortest distances'}],
+   ap:'Min-heap (priority queue). Always process minimum distance vertex. Relax neighbors.',
+   hint:'PQ of (dist,vertex). While PQ: pop min. For each neighbor: if dist[u]+w<dist[v]: update and push.',
+   java:`public static int[] dijkstra(int V,List<int[]>[] adj,int src){
+    int[] dist=new int[V];Arrays.fill(dist,Integer.MAX_VALUE);dist[src]=0;
+    PriorityQueue<int[]> pq=new PriorityQueue<>((a,b)->a[0]-b[0]);pq.offer(new int[]{0,src});
+    while(!pq.isEmpty()){int[] curr=pq.poll();int d=curr[0],u=curr[1];
+        if(d>dist[u])continue;
+        for(int[] e:adj[u])if(dist[u]+e[1]<dist[e[0]]){dist[e[0]]=dist[u]+e[1];pq.offer(new int[]{dist[e[0]],e[0]});}}
+    return dist;
+}`,
+   py:`import heapq
+def dijkstra(V,adj,src):
+    dist=[float('inf')]*V;dist[src]=0;pq=[(0,src)]
+    while pq:
+        d,u=heapq.heappop(pq)
+        if d>dist[u]:continue
+        for v,w in adj[u]:
+            if dist[u]+w<dist[v]:dist[v]=dist[u]+w;heapq.heappush(pq,(dist[v],v))
+    return dist`},
+  {id:'g9',n:'Clone Graph',d:'Medium',cos:['Amazon','Google'],t:'O(V+E)',s:'O(V)',
+   desc:'Return deep copy of a connected undirected graph.',
+   ex:[{i:'Node 1 connected to 2 and 4',o:'Deep cloned identical graph'}],
+   ap:'BFS + HashMap: original→clone. For each node, create clone. Set neighbor pointers from map.',
+   hint:'map[original]=new Node(val). BFS: for each neighbor: if not in map create and queue. Add to cloned neighbors.',
+   java:`public static Node cloneGraph(Node node){
+    if(node==null)return null;
+    Map<Node,Node> map=new HashMap<>();
+    Queue<Node> q=new LinkedList<>();map.put(node,new Node(node.val));q.offer(node);
+    while(!q.isEmpty()){Node curr=q.poll();
+        for(Node nb:curr.neighbors){
+            if(!map.containsKey(nb)){map.put(nb,new Node(nb.val));q.offer(nb);}
+            map.get(curr).neighbors.add(map.get(nb));}}
+    return map.get(node);
+}`,
+   py:`def clone_graph(node):
+    if not node:return None
+    from collections import deque
+    mp={node:type(node)(node.val)};q=deque([node])
+    while q:
+        curr=q.popleft()
+        for nb in curr.neighbors:
+            if nb not in mp:mp[nb]=type(nb)(nb.val);q.append(nb)
+            mp[curr].neighbors.append(mp[nb])
+    return mp[node]`},
+  {id:'g10',n:'Word Ladder',d:'Hard',cos:['Google','Amazon'],t:'O(N·L²)',s:'O(N)',
+   desc:'Shortest transformation sequence from beginWord to endWord, one letter at a time.',
+   ex:[{i:'begin="hit" end="cog" dict=["hot","dot","dog","lot","log","cog"]',o:'5'}],
+   ap:'BFS where neighbors differ by one letter. Try all 26 replacements at each position.',
+   hint:'For each word in queue: try all positions, all 26 chars. If next==end return level. If in dict, add to queue.',
+   java:`public static int ladderLen(String begin,String end,List<String> list){
+    Set<String> dict=new HashSet<>(list);Queue<String> q=new LinkedList<>();q.offer(begin);int level=1;
+    while(!q.isEmpty()){level++;for(int k=q.size();k>0;k--){
+        char[] w=q.poll().toCharArray();
+        for(int i=0;i<w.length;i++){char orig=w[i];
+            for(char c='a';c<='z';c++){w[i]=c;String next=new String(w);
+                if(next.equals(end))return level;if(dict.remove(next))q.offer(next);}
+            w[i]=orig;}}}
+    return 0;
+}`,
+   py:`from collections import deque
+def ladder_len(begin,end,words):
+    ws=set(words);q=deque([(begin,1)])
+    while q:
+        word,dist=q.popleft()
+        for i in range(len(word)):
+            for c in 'abcdefghijklmnopqrstuvwxyz':
+                nw=word[:i]+c+word[i+1:]
+                if nw==end:return dist+1
+                if nw in ws:ws.remove(nw);q.append((nw,dist+1))
+    return 0`}
+ ]},
+
+{id:'greedy',icon:'🏆',title:'Greedy Algorithms',meta:'Optimal Local Choices · Activity Selection · Jump Game',
+ P:[
+  {id:'gr1',n:'Activity Selection',d:'Medium',cos:['TCS','Infosys'],t:'O(n log n)',s:'O(1)',
+   desc:'Select maximum non-overlapping activities given start/end times.',
+   ex:[{i:'start=[1,3,0,5,8,5] end=[2,4,6,7,9,9]',o:'4 activities'}],
+   ap:'Sort by end time. Greedily pick activity that ends earliest.',
+   hint:'Sort by end. count=1,lastEnd=end[0]. For each i: if start[i]>=lastEnd: count++,lastEnd=end[i].',
+   java:`public static int maxActivities(int[] start,int[] end){
+    Integer[] idx=new Integer[start.length];
+    for(int i=0;i<idx.length;i++)idx[i]=i;
+    Arrays.sort(idx,(a,b)->end[a]-end[b]);
+    int cnt=1,lastEnd=end[idx[0]];
+    for(int i=1;i<idx.length;i++)if(start[idx[i]]>=lastEnd){cnt++;lastEnd=end[idx[i]];}
+    return cnt;
+}`,
+   py:`def max_activities(start,end):
+    acts=sorted(zip(end,start));cnt,last=1,acts[0][0]
+    for e,s in acts[1:]:
+        if s>=last:cnt+=1;last=e
+    return cnt`},
+  {id:'gr2',n:'Fractional Knapsack',d:'Medium',cos:['TCS','Wipro'],t:'O(n log n)',s:'O(1)',
+   desc:'Maximize value — items can be taken fractionally.',
+   ex:[{i:'values=[60,100,120] weights=[10,20,30] W=50',o:'240.0'}],
+   ap:'Sort by value/weight ratio descending. Take greedily. If item doesn\'t fit fully, take fraction.',
+   hint:'Sort by v/w desc. For each: if W>=weight take all. Else take W/weight fraction.',
+   java:`public static double fracKnapsack(int[] val,int[] wt,int W){
+    int n=val.length;Integer[] idx=new Integer[n];for(int i=0;i<n;i++)idx[i]=i;
+    Arrays.sort(idx,(a,b)->Double.compare((double)val[b]/wt[b],(double)val[a]/wt[a]));
+    double total=0;
+    for(int i:idx){if(W>=wt[i]){total+=val[i];W-=wt[i];}else{total+=((double)W/wt[i])*val[i];break;}}
+    return total;
+}`,
+   py:`def frac_knapsack(val,wt,W):
+    items=sorted(zip(val,wt),key=lambda x:-x[0]/x[1]);total=0
+    for v,w in items:
+        if W>=w:total+=v;W-=w
+        else:total+=v*(W/w);break
+    return total`},
+  {id:'gr3',n:'Jump Game',d:'Medium',cos:['Amazon','TCS'],t:'O(n)',s:'O(1)',
+   desc:'Can you reach the last index? Each element = max jump from that position.',
+   ex:[{i:'[2,3,1,1,4]',o:'true'},{i:'[3,2,1,0,4]',o:'false'}],
+   ap:'Track maxReach. If current index > maxReach: can\'t proceed → false.',
+   hint:'maxReach=0. for i in range(n): if i>maxReach return false. maxReach=max(maxReach,i+nums[i]).',
+   java:`public static boolean canJump(int[] nums){
+    int maxR=0;
+    for(int i=0;i<nums.length;i++){if(i>maxR)return false;maxR=Math.max(maxR,i+nums[i]);}
+    return true;
+}`,
+   py:`def can_jump(nums):
+    mx=0
+    for i,n in enumerate(nums):
+        if i>mx:return False
+        mx=max(mx,i+n)
+    return True`},
+  {id:'gr4',n:'Minimum Platforms for Trains',d:'Medium',cos:['TCS','Infosys'],t:'O(n log n)',s:'O(1)',
+   desc:'Find minimum platforms needed given arrival and departure times.',
+   ex:[{i:'arr=[900,940,950,1100,1500,1800] dep=[910,1200,1120,1130,1900,2000]',o:'3'}],
+   ap:'Sort arrivals and departures separately. Two pointers: count platforms in use at each arrival.',
+   hint:'Sort arr,dep. i=j=0. if arr[i]<=dep[j]: plat++,i++. else: plat--,j++. Track max.',
+   java:`public static int minPlatforms(int[] arr,int[] dep){
+    Arrays.sort(arr);Arrays.sort(dep);
+    int plat=0,max=0,i=0,j=0;
+    while(i<arr.length){if(arr[i]<=dep[j]){plat++;i++;}else{plat--;j++;}max=Math.max(max,plat);}
+    return max;
+}`,
+   py:`def min_platforms(arr,dep):
+    arr.sort();dep.sort();plat=mx=i=j=0
+    while i<len(arr):
+        if arr[i]<=dep[j]:plat+=1;i+=1
+        else:plat-=1;j+=1
+        mx=max(mx,plat)
+    return mx`},
+  {id:'gr5',n:'Assign Cookies',d:'Easy',cos:['TCS','Wipro'],t:'O(n log n)',s:'O(1)',
+   desc:'Maximize satisfied children. Child i needs greed[i] size cookie.',
+   ex:[{i:'greed=[1,2,3] size=[1,1]',o:'1'},{i:'greed=[1,2] size=[1,2,3]',o:'2'}],
+   ap:'Sort both. Two pointers: match smallest sufficient cookie to smallest greedy child.',
+   hint:'Sort both. i=child,j=cookie. if size[j]>=greed[i]: i++. j++ always.',
+   java:`public static int assignCookies(int[] g,int[] s){
+    Arrays.sort(g);Arrays.sort(s);int i=0,j=0;
+    while(i<g.length&&j<s.length){if(s[j]>=g[i])i++;j++;}
+    return i;
+}`,
+   py:`def assign_cookies(g,s):
+    g.sort();s.sort();i=j=0
+    while i<len(g) and j<len(s):
+        if s[j]>=g[i]:i+=1
+        j+=1
+    return i`},
+  {id:'gr6',n:'Gas Station Circuit',d:'Medium',cos:['Amazon','Google'],t:'O(n)',s:'O(1)',
+   desc:'Find starting station to complete circular route. Return -1 if impossible.',
+   ex:[{i:'gas=[1,2,3,4,5] cost=[3,4,5,1,2]',o:'3'},{i:'gas=[2,3,4] cost=[3,4,3]',o:'-1'}],
+   ap:'If total gas>=total cost: solution exists. Track running tank, reset start when tank goes negative.',
+   hint:'total=tank=start=0. for each i: diff=gas[i]-cost[i]. tank+=diff,total+=diff. if tank<0: start=i+1,tank=0.',
+   java:`public static int gasStation(int[] gas,int[] cost){
+    int total=0,tank=0,start=0;
+    for(int i=0;i<gas.length;i++){int d=gas[i]-cost[i];tank+=d;total+=d;if(tank<0){start=i+1;tank=0;}}
+    return total>=0?start:-1;
+}`,
+   py:`def gas_station(gas,cost):
+    total=tank=start=0
+    for i,(g,c) in enumerate(zip(gas,cost)):
+        tank+=g-c;total+=g-c
+        if tank<0:start=i+1;tank=0
+    return start if total>=0 else -1`},
+  {id:'gr7',n:'Minimum Arrows to Burst Balloons',d:'Medium',cos:['Amazon','Google'],t:'O(n log n)',s:'O(1)',
+   desc:'Find minimum arrows to burst all balloons (each balloon occupies [x_start,x_end]).',
+   ex:[{i:'[[10,16],[2,8],[1,6],[7,12]]',o:'2'},{i:'[[1,2],[3,4],[5,6]]',o:'3'}],
+   ap:'Sort by end. Arrow at end of first balloon bursts all overlapping. Move to next unbursted.',
+   hint:'Sort by x[1]. arrows=1,end=points[0][1]. For each: if points[i][0]>end: arrows++,end=points[i][1].',
+   java:`public static int minArrows(int[][] pts){
+    Arrays.sort(pts,(a,b)->Integer.compare(a[1],b[1]));
+    int arrows=1,end=pts[0][1];
+    for(int i=1;i<pts.length;i++)if(pts[i][0]>end){arrows++;end=pts[i][1];}
+    return arrows;
+}`,
+   py:`def min_arrows(pts):
+    pts.sort(key=lambda x:x[1]);arrows,end=1,pts[0][1]
+    for s,e in pts[1:]:
+        if s>end:arrows+=1;end=e
+    return arrows`},
+  {id:'gr8',n:'Minimum Number of Coins (Greedy)',d:'Easy',cos:['TCS','Wipro'],t:'O(n)',s:'O(1)',
+   desc:'Minimum coins using standard denominations [1,2,5,10,20,50,100,200,500,2000].',
+   ex:[{i:'amount=93',o:'5 (50+20+20+2+1)'},{i:'amount=41',o:'4 (20+20+1)... wait, 41=20+20+1=3? Check'}],
+   ap:'Sort denominations descending. Greedily use largest that fits.',
+   hint:'Sort desc. For each coin: count+=amount/coin; amount%=coin.',
+   java:`public static int minCoins(int amount){
+    int[] coins={2000,500,200,100,50,20,10,5,2,1};int count=0;
+    for(int c:coins){count+=amount/c;amount%=c;}
+    return count;
+}`,
+   py:`def min_coins(amount):
+    coins=[2000,500,200,100,50,20,10,5,2,1];count=0
+    for c in coins:count+=amount//c;amount%=c
+    return count`},
+  {id:'gr9',n:'Job Sequencing for Max Profit',d:'Medium',cos:['TCS','Infosys'],t:'O(n²)',s:'O(n)',
+   desc:'Select jobs to maximize profit. Each job has deadline and profit. One job per time unit.',
+   ex:[{i:'jobs: (A,2,100),(B,1,19),(C,2,27),(D,1,25),(E,3,15)',o:'profit=142 (A,C,E)'}],
+   ap:'Sort by profit descending. For each job: try to assign latest available slot before deadline.',
+   hint:'Sort desc by profit. slots array. For each job: find slot d=deadline down to 1, first free slot.',
+   java:`public static int jobSeq(int[] profit,int[] deadline){
+    int n=profit.length,maxD=0;for(int d:deadline)maxD=Math.max(maxD,d);
+    Integer[] idx=new Integer[n];for(int i=0;i<n;i++)idx[i]=i;
+    Arrays.sort(idx,(a,b)->profit[b]-profit[a]);
+    boolean[] slots=new boolean[maxD+1];int total=0;
+    for(int i:idx)for(int d=deadline[i];d>=1;d--)if(!slots[d]){slots[d]=true;total+=profit[i];break;}
+    return total;
+}`,
+   py:`def job_seq(profits,deadlines):
+    jobs=sorted(zip(profits,deadlines),reverse=True)
+    max_d=max(deadlines);slots=[False]*(max_d+1);total=0
+    for p,d in jobs:
+        for t in range(d,0,-1):
+            if not slots[t]:slots[t]=True;total+=p;break
+    return total`},
+  {id:'gr10',n:'Huffman Encoding',d:'Hard',cos:['TCS','Amazon'],t:'O(n log n)',s:'O(n)',
+   desc:'Build Huffman tree to assign minimum-length binary codes to characters.',
+   ex:[{i:'chars=[a,b,c,d,e,f] freq=[5,9,12,13,16,45]',o:'Huffman codes minimizing total bits'}],
+   ap:'Min-heap: repeatedly merge two smallest frequency nodes. New node frequency = sum of both.',
+   hint:'PQ of HuffmanNodes. While size>1: poll two, create merged node, push. Traverse for codes.',
+   java:`static class HN{char c;int f;HN l,r;HN(char c,int f){this.c=c;this.f=f;}}
+public static void huffman(char[] chars,int[] freq){
+    PriorityQueue<HN> pq=new PriorityQueue<>((a,b)->a.f-b.f);
+    for(int i=0;i<chars.length;i++)pq.offer(new HN(chars[i],freq[i]));
+    while(pq.size()>1){HN l=pq.poll(),r=pq.poll();HN m=new HN('\\0',l.f+r.f);m.l=l;m.r=r;pq.offer(m);}
+    printCodes(pq.poll(),"");
+}
+static void printCodes(HN n,String code){
+    if(n==null)return;
+    if(n.l==null&&n.r==null)System.out.println(n.c+": "+code);
+    printCodes(n.l,code+"0");printCodes(n.r,code+"1");
+}`,
+   py:`import heapq
+def huffman(chars,freqs):
+    heap=[[f,[c,""]] for f,c in zip(freqs,chars)];heapq.heapify(heap)
+    while len(heap)>1:
+        f1,d1=heapq.heappop(heap);f2,d2=heapq.heappop(heap)
+        for x in d1:x[1]='0'+x[1]
+        for x in d2:x[1]='1'+x[1]
+        heapq.heappush(heap,[f1+f2,d1+d2])
+    return {c:code for c,code in heap[0][1]}`}
+ ]}
+];
+
+// ── STATE & RENDER ──────────────────────────────────────────────────────────
+let aDiff='',aCo='',aSearch='',curProb=null,curTab='java';
+
+function sc(id){
+  const el=document.getElementById('s-'+id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+function fd(d){aDiff=d;renderAll();}
+function fc(c){aCo=c;renderAll();}
+function fs(q){aSearch=q.toLowerCase();renderAll();}
+function fdb(d,btn){aDiff=d;document.querySelectorAll('.fd').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAll();}
+function dcls(d){return d==='Easy'?'Easy':d==='Medium'?'Medium':'Hard';}
+
+function renderAll(){
+  const cont=document.getElementById('cont');let html='';
+  T.forEach(topic=>{
+    const probs=topic.P.filter(p=>{
+      const md=!aDiff||p.d===aDiff;
+      const mc=!aCo||p.cos.includes(aCo);
+      const ms=!aSearch||p.n.toLowerCase().includes(aSearch)||p.desc.toLowerCase().includes(aSearch);
+      return md&&mc&&ms;
+    });
+    if(!probs.length)return;
+    html+=`<div class="ts" id="s-${topic.id}">
+      <div class="th">
+        <div class="ti">${topic.icon}</div>
+        <div><div class="tn">${topic.title}</div><div class="tm">${topic.meta}</div></div>
+        <button class="dl-all" onclick="dlAll('${topic.id}')">⬇ Download All PDF</button>
+      </div>`;
+    probs.forEach((p,i)=>{
+      html+=`<div class="pr" onclick="openProb('${p.id}')">
+        <div class="pn">${i+1}</div>
+        <div class="pt">${p.n}</div>
+        <div class="dtags">
+          <span class="de ${dcls(p.d)}">${p.d}</span>
+          ${p.cos.slice(0,2).map(c=>`<span class="ct">${c}</span>`).join('')}
+        </div>
+        <div class="ptm">${p.t}</div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  cont.innerHTML=html||'<div style="text-align:center;padding:60px;color:var(--text2)">No problems match filters.</div>';
+}
+
+function openProb(id){
+  let p=null;for(const t of T){p=t.P.find(x=>x.id===id);if(p)break;}
+  if(!p)return;
+  curProb=p;curTab='java';
+  document.getElementById('ml').innerHTML=buildLeft(p);
+  document.getElementById('mr').innerHTML=buildRight(p,'java');
+  document.getElementById('mo').classList.add('active');
+}
+
+function buildLeft(p){
+  const dcl=p.d==='Easy'?'diff-easy':p.d==='Medium'?'diff-med':'diff-hard';
+  const dStyle=p.d==='Easy'?'background:rgba(16,185,129,.15);color:var(--accent3);border:1px solid rgba(16,185,129,.3)':p.d==='Medium'?'background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.3)':'background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)';
+  return `<div class="mh"><div class="mtit">${p.n}</div><button class="cx" onclick="document.getElementById('mo').classList.remove('active')">✕</button></div>
+    <span class="dc" style="${dStyle}">${p.d}</span>
+    ${p.cos.map(c=>`<span class="ct" style="margin-right:5px">${c}</span>`).join('')}
+    <p class="desc" style="margin-top:10px">${p.desc}</p>
+    <div class="cpx"><div class="cpchip"><label>Time</label><span>${p.t}</span></div><div class="cpchip"><label>Space</label><span>${p.s}</span></div></div>
+    <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Examples</div>
+    ${p.ex.map((e,i)=>`<div class="ex"><div class="exl">Example ${i+1}</div><div class="exc">Input: ${e.i}\nOutput: ${e.o}</div></div>`).join('')}
+    <div class="ap"><div class="apl">💡 Approach</div>${p.ap}</div>
+    <button class="cx2" onclick="document.getElementById('hint-box').style.display=document.getElementById('hint-box').style.display==='none'?'block':'none'">🔮 Hint</button>
+    <button class="sx" onclick="buildRight_switch('java')">✅ Solution</button>
+    <div class="hint" id="hint-box">${p.hint}</div>`;
+}
+
+function buildRight(p,lang){
+  return `<div class="tabs">
+    <button class="tab ${lang==='java'?'active':''}" onclick="buildRight_switch('java')">☕ Java</button>
+    <button class="tab ${lang==='python'?'active':''}" onclick="buildRight_switch('python')">🐍 Python</button>
+  </div>
+  <div class="code">${esc(lang==='java'?p.java:p.py)}</div>
+  <button class="cx3" onclick="dlPDF()">⬇ Download Solution PDF</button>`;
+}
+
+function buildRight_switch(lang){curTab=lang;document.getElementById('mr').innerHTML=buildRight(curProb,lang);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── PDF DOWNLOAD ────────────────────────────────────────────────────────────
+function loadJsPDF(cb){
+  if(window.jspdf){cb();return;}
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload=cb;s.onerror=()=>alert('PDF library failed to load.');
+  document.head.appendChild(s);
+}
+
+function dlPDF(){loadJsPDF(()=>makePDF(curProb));}
+
+function dlAll(topicId){
+  loadJsPDF(()=>{
+    const topic=T.find(t=>t.id===topicId);if(!topic)return;
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF('p','mm','a4');
+    const mg=18,pW=210,pH=297,uw=pW-2*mg;let y=mg;
+    function cp(n){if(y+(n||8)>pH-mg){doc.addPage();y=mg;}}
+    // Cover
+    doc.setFillColor(10,14,26);doc.rect(0,0,pW,pH,'F');
+    doc.setTextColor(0,212,255);doc.setFontSize(28);doc.setFont('helvetica','bold');doc.text('CareerOS',pW/2,60,{align:'center'});
+    doc.setTextColor(255,255,255);doc.setFontSize(20);doc.text(topic.title+' — Problems',pW/2,82,{align:'center'});
+    doc.setTextColor(148,163,184);doc.setFontSize(12);doc.text('Java & Python Solutions | '+topic.P.length+' Problems',pW/2,100,{align:'center'});
+    doc.addPage();y=mg;
+    topic.P.forEach((p,pi)=>{
+      cp(22);
+      const dc=p.d==='Easy'?[16,185,129]:p.d==='Medium'?[245,158,11]:[239,68,68];
+      doc.setFillColor(...dc);doc.rect(mg,y,uw,10,'F');
+      doc.setTextColor(255,255,255);doc.setFontSize(11);doc.setFont('helvetica','bold');
+      doc.text((pi+1)+'. '+p.n+'  ['+p.d+']  Time:'+p.t+'  Space:'+p.s,mg+3,y+7);y+=14;
+      doc.setTextColor(40,40,40);doc.setFontSize(9.5);doc.setFont('helvetica','normal');
+      const dl=doc.splitTextToSize(p.desc,uw-4);dl.forEach(l=>{cp(5);doc.text(l,mg+2,y);y+=4.5;});
+      p.ex.slice(0,1).forEach(e=>{cp(6);doc.setTextColor(80,80,80);const el=doc.splitTextToSize('In: '+e.i+'  →  Out: '+e.o,uw-4);el.forEach(l=>{cp(4);doc.text(l,mg+4,y);y+=4;});});
+      y+=3;
+      doc.setTextColor(0,80,160);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Java:',mg+2,y);y+=5;
+      doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+      p.java.split('\n').forEach(l=>{cp(4);doc.text(l.substring(0,115),mg+4,y);y+=3.8;});
+      y+=4;
+      cp(8);doc.setTextColor(0,120,80);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Python:',mg+2,y);y+=5;
+      doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.setFontSize(7.5);
+      p.py.split('\n').forEach(l=>{cp(4);doc.text(l.substring(0,115),mg+4,y);y+=3.8;});
+      y+=8;
+    });
+    const pc=doc.internal.getNumberOfPages();
+    for(let i=2;i<=pc;i++){doc.setPage(i);doc.setFillColor(240,240,240);doc.rect(0,pH-10,pW,10,'F');doc.setFontSize(7);doc.setTextColor(130,130,130);doc.text('CareerOS | '+topic.title,mg,pH-3.5);doc.text('Page '+(i-1)+' of '+(pc-1),pW-mg,pH-3.5,{align:'right'});}
+    doc.save('CareerOS_'+topic.title.replace(/\s+/g,'_')+'_Problems.pdf');
+  });
+}
+
+function makePDF(p){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF('p','mm','a4');
+  const mg=18,pW=210,pH=297,uw=pW-2*mg;let y=mg;
+  function cp(n){if(y+(n||8)>pH-mg){doc.addPage();y=mg;}}
+  doc.setFillColor(10,14,26);doc.rect(0,0,pW,22,'F');
+  doc.setTextColor(0,212,255);doc.setFontSize(16);doc.setFont('helvetica','bold');doc.text('CareerOS',mg,14);
+  doc.setTextColor(148,163,184);doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text('Coding Practice',mg+38,14);
+  y=30;
+  const dc=p.d==='Easy'?[16,185,129]:p.d==='Medium'?[245,158,11]:[239,68,68];
+  doc.setFillColor(...dc);doc.rect(mg,y,uw,12,'F');
+  doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(p.n,mg+4,y+8.5);y+=18;
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(80,80,80);
+  doc.text('Difficulty: '+p.d+'  |  Time: '+p.t+'  |  Space: '+p.s+'  |  Companies: '+p.cos.join(', '),mg,y);y+=8;
+  doc.setFillColor(0,100,180);doc.rect(mg,y,uw,7,'F');doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PROBLEM',mg+3,y+5);y+=11;
+  const dl=doc.splitTextToSize(p.desc,uw-4);dl.forEach(l=>{cp(5);doc.setTextColor(40,40,40);doc.setFontSize(9.5);doc.setFont('helvetica','normal');doc.text(l,mg+2,y);y+=5;});y+=4;
+  p.ex.forEach((e,i)=>{cp(6);doc.setTextColor(0,80,150);doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('Example '+(i+1)+':',mg+2,y);y+=4;doc.setTextColor(60,60,60);doc.setFont('helvetica','normal');const t=doc.splitTextToSize('Input: '+e.i,uw-6);t.forEach(l=>{cp(4);doc.text(l,mg+6,y);y+=4;});doc.text('Output: '+e.o,mg+6,y);y+=6;});
+  y+=2;
+  doc.setFillColor(0,150,100);doc.rect(mg,y,uw,7,'F');doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('APPROACH',mg+3,y+5);y+=11;
+  const al=doc.splitTextToSize(p.ap,uw-4);al.forEach(l=>{cp(5);doc.setTextColor(40,40,40);doc.setFontSize(9.5);doc.setFont('helvetica','normal');doc.text(l,mg+2,y);y+=5;});y+=4;
+  const hl=doc.splitTextToSize('Hint: '+p.hint,uw-4);hl.forEach(l=>{cp(5);doc.setTextColor(100,80,0);doc.setFontSize(9);doc.text(l,mg+2,y);y+=4.5;});y+=6;
+  doc.setFillColor(80,40,180);doc.rect(mg,y,uw,7,'F');doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('JAVA SOLUTION',mg+3,y+5);y+=11;
+  doc.setFontSize(8.5);doc.setFont('helvetica','normal');doc.setTextColor(30,30,30);
+  p.java.split('\n').forEach(l=>{cp(5);doc.text(l.substring(0,110),mg+2,y);y+=4.2;});y+=8;
+  cp(12);doc.setFillColor(0,130,80);doc.rect(mg,y,uw,7,'F');doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PYTHON SOLUTION',mg+3,y+5);y+=11;
+  doc.setFontSize(8.5);doc.setFont('helvetica','normal');doc.setTextColor(30,30,30);
+  p.py.split('\n').forEach(l=>{cp(5);doc.text(l.substring(0,110),mg+2,y);y+=4.2;});
+  const pc=doc.internal.getNumberOfPages();
+  for(let i=1;i<=pc;i++){doc.setPage(i);doc.setFillColor(240,240,240);doc.rect(0,pH-10,pW,10,'F');doc.setFontSize(7.5);doc.setFont('helvetica','normal');doc.setTextColor(130,130,130);doc.text('CareerOS | '+p.n,mg,pH-3.5);doc.text('Page '+i+' of '+pc,pW-mg,pH-3.5,{align:'right'});}
+  doc.save('CareerOS_'+p.n.replace(/\s+/g,'_')+'.pdf');
+}
+
+document.getElementById('mo').addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');});
+renderAll();
+</script>
+</body>
+</html>

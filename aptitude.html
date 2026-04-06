@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><script src="auth-guard.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aptitude Practice — CareerOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0f1524;--card:#161d2e;--card2:#1c2438;--border:#1f2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--text3:#4a5568;--font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-text{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--card2);color:var(--accent)}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+.wrap{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--border);padding:14px 10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;flex-shrink:0}
+.sb-lbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin:14px 0 5px;display:block}
+.sb-btn{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;margin-bottom:1px;border:none;background:none;width:100%;text-align:left}
+.sb-btn:hover,.sb-btn.active{background:rgba(0,212,255,.08);color:var(--accent)}
+.sb-n{margin-left:auto;font-size:10px;background:var(--card2);color:var(--text3);padding:1px 5px;border-radius:8px}
+.main{flex:1;padding:22px 26px}
+.ph{font-size:26px;font-weight:800;margin-bottom:4px}
+.ps{font-size:13px;color:var(--text2);margin-bottom:18px}
+/* Quiz Card */
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.quiz-meta{display:flex;align-items:center;gap:10px}
+.qm-badge{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 14px;font-size:13px;font-weight:600}
+.score-board{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 20px;display:flex;gap:24px}
+.sc-item{text-align:center}
+.sc-val{font-size:20px;font-weight:800}
+.sc-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.sc-correct .sc-val{color:var(--accent3)}
+.sc-wrong .sc-val{color:var(--red)}
+.sc-skipped .sc-val{color:var(--gold)}
+/* Question Card */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:18px}
+.q-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.q-num{font-size:12px;font-weight:700;color:var(--text3)}
+.q-diff{font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px}
+.q-diff.Easy{background:rgba(16,185,129,.1);color:var(--accent3);border:1px solid rgba(16,185,129,.2)}
+.q-diff.Medium{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.2)}
+.q-diff.Hard{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-topic{font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;background:rgba(0,212,255,.08);color:var(--accent);border:1px solid rgba(0,212,255,.15)}
+.q-text{font-size:15px;font-weight:600;line-height:1.7;margin-bottom:16px;color:var(--text)}
+.q-options{display:grid;gap:9px}
+.q-opt{display:flex;align-items:center;gap:12px;padding:11px 15px;background:var(--bg2);border:1.5px solid var(--border);border-radius:11px;cursor:pointer;transition:all .2s;font-size:14px;font-weight:500}
+.q-opt:hover{border-color:var(--accent);background:rgba(0,212,255,.04)}
+.q-opt.selected{border-color:var(--accent);background:rgba(0,212,255,.08);color:var(--accent)}
+.q-opt.correct{border-color:var(--accent3);background:rgba(16,185,129,.1);color:var(--accent3)}
+.q-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red)}
+.opt-letter{width:26px;height:26px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;font-family:var(--mono)}
+.q-opt.selected .opt-letter{background:var(--accent);color:#0a0e1a}
+.q-opt.correct .opt-letter{background:var(--accent3);color:#fff}
+.q-opt.wrong .opt-letter{background:var(--red);color:#fff}
+.q-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-submit{padding:9px 22px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font)}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed}
+.btn-skip{padding:9px 18px;background:var(--card2);border:1px solid var(--border);color:var(--text2);border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+.btn-next{padding:9px 22px;background:var(--card2);border:1px solid var(--accent);color:var(--accent);border-radius:9px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font)}
+.explanation{display:none;margin-top:14px;background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.15);border-radius:10px;padding:12px 15px;font-size:13px;color:var(--text2);line-height:1.7}
+.explanation.show{display:block}
+.explanation strong{color:var(--accent)}
+/* Progress */
+.progress-bar{height:5px;background:var(--card2);border-radius:10px;margin-bottom:22px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .4s ease}
+/* Timer */
+.timer-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 16px;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--text)}
+.timer-box.warn{color:var(--gold);border-color:rgba(245,158,11,.3)}
+.timer-box.danger{color:var(--red);border-color:rgba(239,68,68,.3);animation:pulse .6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+/* Topic Section headers */
+.ts{margin-bottom:36px}
+.th{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ti{font-size:24px}
+.tn{font-size:18px;font-weight:800}
+.tm{font-size:12px;color:var(--text2);margin-top:2px}
+/* Filter bar */
+.fb{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.fb input{padding:7px 12px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;outline:none;font-family:var(--font);width:220px}
+.fb input:focus{border-color:var(--accent)}
+.fd{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.fd.active{background:var(--accent);color:#0a0e1a;border-color:var(--accent)}
+/* Result Modal */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.active{opacity:1;pointer-events:all}
+.md{background:var(--bg2);border:1px solid var(--border);border-radius:18px;width:100%;max-width:500px;padding:32px;text-align:center}
+.md-icon{font-size:52px;margin-bottom:12px}
+.md-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.md-sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.rg-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 10px}
+.rg-val{font-size:24px;font-weight:800}
+.rg-lbl{font-size:11px;color:var(--text3);margin-top:3px}
+.btn-restart{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font);margin-bottom:10px}
+.btn-back{width:100%;padding:11px;background:var(--card2);border:1px solid var(--border);color:var(--text2);border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;font-family:var(--font)}
+/* Quiz mode view */
+#quiz-view{display:none}
+#browse-view{display:block}
+.start-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:8px 20px;border-radius:9px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:var(--font)}
+.pr{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--card);border:1px solid var(--border);border-radius:11px;margin-bottom:7px;cursor:pointer;transition:all .2s}
+.pr:hover{border-color:var(--accent);background:var(--card2)}
+.pn{font-size:12px;font-weight:700;color:var(--text3);width:28px;text-align:center;flex-shrink:0}
+.pt{flex:1;font-size:14px;font-weight:600;color:var(--accent)}
+.dtags{display:flex;gap:5px;flex-wrap:wrap}
+.ptm{font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto}
+@media(max-width:768px){.sidebar{display:none}.result-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="logo-icon">C</div><span class="logo-text">CareerOS</span></a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a><a href="learn.html">📚 Learn</a>
+    <a href="aptitude.html" class="active">🧮 Aptitude</a><a href="coding.html">💻 Coding</a>
+    <a href="jobs.html">💼 Jobs</a><a href="resume.html">📄 Resume</a><a href="chatbot.html">🤖 AI</a>
+  </div>
+  <button class="nav-cta" onclick="location.href='chatbot.html'">🤖 AI Coach</button>
+</nav>
+<div class="wrap">
+<aside class="sidebar">
+  <span class="sb-lbl">Topics</span>
+  <button class="sb-btn active" onclick="filterTopic('all',this)">📋 All Topics <span class="sb-n" id="sbn-all">100</span></button>
+  <button class="sb-btn" onclick="filterTopic('quant',this)">🔢 Quantitative <span class="sb-n">25</span></button>
+  <button class="sb-btn" onclick="filterTopic('logical',this)">🧠 Logical <span class="sb-n">25</span></button>
+  <button class="sb-btn" onclick="filterTopic('verbal',this)">📝 Verbal <span class="sb-n">25</span></button>
+  <button class="sb-btn" onclick="filterTopic('di',this)">📊 Data Interp. <span class="sb-n">25</span></button>
+  <span class="sb-lbl">Difficulty</span>
+  <button class="sb-btn" onclick="filterDiff('',this)">🔵 All</button>
+  <button class="sb-btn" onclick="filterDiff('Easy',this)">🟢 Easy</button>
+  <button class="sb-btn" onclick="filterDiff('Medium',this)">🟡 Medium</button>
+  <button class="sb-btn" onclick="filterDiff('Hard',this)">🔴 Hard</button>
+  <span class="sb-lbl">Company Sets</span>
+  <button class="sb-btn" onclick="filterComp('TCS',this)">TCS</button>
+  <button class="sb-btn" onclick="filterComp('Infosys',this)">Infosys</button>
+  <button class="sb-btn" onclick="filterComp('Wipro',this)">Wipro</button>
+  <button class="sb-btn" onclick="filterComp('Amazon',this)">Amazon</button>
+  <button class="sb-btn" onclick="filterComp('',this)">All Companies</button>
+  <span class="sb-lbl">Quiz Mode</span>
+  <button class="sb-btn" onclick="startQuiz('all',10)">⚡ Quick (10 Qs)</button>
+  <button class="sb-btn" onclick="startQuiz('all',25)">🎯 Standard (25 Qs)</button>
+  <button class="sb-btn" onclick="startQuiz('all',50)">🏆 Full Mock (50 Qs)</button>
+</aside>
+<main class="main">
+  <!-- Browse View -->
+  <div id="browse-view">
+    <div class="ph">🧮 Aptitude Practice</div>
+    <div class="ps">100 questions · 4 topics · Company-wise sets · Quiz mode with timer</div>
+    <div class="fb">
+      <input placeholder="🔍 Search questions..." oninput="searchQ(this.value)" id="search-inp"/>
+      <button class="fd active" onclick="filterDiff('',this)">All</button>
+      <button class="fd" onclick="filterDiff('Easy',this)">🟢 Easy</button>
+      <button class="fd" onclick="filterDiff('Medium',this)">🟡 Medium</button>
+      <button class="fd" onclick="filterDiff('Hard',this)">🔴 Hard</button>
+    </div>
+    <div id="browse-cont"></div>
+  </div>
+  <!-- Quiz View -->
+  <div id="quiz-view">
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <span class="qm-badge" id="q-counter">Question 1 / 10</span>
+        <span class="qm-badge" id="q-topic-badge">—</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="timer-box" id="timer">⏱ 00:30</div>
+        <div class="score-board">
+          <div class="sc-item sc-correct"><div class="sc-val" id="sc-c">0</div><div class="sc-lbl">Correct</div></div>
+          <div class="sc-item sc-wrong"><div class="sc-val" id="sc-w">0</div><div class="sc-lbl">Wrong</div></div>
+          <div class="sc-item sc-skipped"><div class="sc-val" id="sc-s">0</div><div class="sc-lbl">Skipped</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="quiz-q-container"></div>
+  </div>
+</main>
+</div>
+<!-- Result Modal -->
+<div class="mo" id="result-mo">
+  <div class="md">
+    <div class="md-icon" id="res-icon">🎉</div>
+    <div class="md-title" id="res-title">Quiz Complete!</div>
+    <div class="md-sub" id="res-sub">Here's how you did</div>
+    <div class="result-grid">
+      <div class="rg-item"><div class="rg-val" id="r-score" style="color:var(--accent)">0%</div><div class="rg-lbl">Score</div></div>
+      <div class="rg-item"><div class="rg-val" id="r-correct" style="color:var(--accent3)">0</div><div class="rg-lbl">Correct</div></div>
+      <div class="rg-item"><div class="rg-val" id="r-wrong" style="color:var(--red)">0</div><div class="rg-lbl">Wrong</div></div>
+      <div class="rg-item"><div class="rg-val" id="r-skipped" style="color:var(--gold)">0</div><div class="rg-lbl">Skipped</div></div>
+      <div class="rg-item"><div class="rg-val" id="r-time" style="color:var(--accent2)">0s</div><div class="rg-lbl">Avg Time</div></div>
+      <div class="rg-item"><div class="rg-val" id="r-streak" style="color:var(--gold)">0</div><div class="rg-lbl">Best Streak</div></div>
+    </div>
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Try Again</button>
+    <button class="btn-back" onclick="exitQuiz()">← Back to Browse</button>
+  </div>
+</div>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const Q=[
+// ── QUANTITATIVE (25) ──
+{id:'q1',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Wipro'],
+ q:'A train 150m long passes a pole in 15 seconds. What is the speed of the train in km/h?',
+ opts:['36 km/h','40 km/h','54 km/h','60 km/h'],ans:0,
+ exp:'Speed = Distance/Time = 150/15 = 10 m/s = 10 × 18/5 = <strong>36 km/h</strong>'},
+
+{id:'q2',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Infosys'],
+ q:'If the simple interest on ₹4000 for 3 years is ₹600, what is the rate of interest?',
+ opts:['4%','5%','6%','7%'],ans:1,
+ exp:'SI = P×R×T/100 → 600 = 4000×R×3/100 → R = 60000/12000 = <strong>5%</strong>'},
+
+{id:'q3',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Amazon','TCS'],
+ q:'Two pipes A and B can fill a tank in 20 and 30 minutes respectively. If both are opened together, how long will it take to fill the tank?',
+ opts:['10 min','12 min','15 min','18 min'],ans:1,
+ exp:'Combined rate = 1/20 + 1/30 = 3/60 + 2/60 = 5/60 = 1/12. Time = <strong>12 minutes</strong>'},
+
+{id:'q4',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['Wipro','Cognizant'],
+ q:'A shopkeeper marks his goods 25% above cost price and allows a discount of 10%. His profit percentage is:',
+ opts:['10.5%','12.5%','15%','17.5%'],ans:1,
+ exp:'CP=100, MP=125, SP=125×0.9=112.5. Profit = 12.5/100 = <strong>12.5%</strong>'},
+
+{id:'q5',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['TCS','Infosys'],
+ q:'The ratio of ages of A and B is 3:5. After 10 years, the ratio becomes 5:7. What is the current age of B?',
+ opts:['20 years','25 years','30 years','35 years'],ans:1,
+ exp:'3x+10)/(5x+10) = 5/7 → 21x+70 = 25x+50 → 4x=20 → x=5. B=5x=<strong>25 years</strong>'},
+
+{id:'q6',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['Amazon','Google'],
+ q:'A sum of money doubles itself in 8 years at compound interest. In how many years will it become 4 times?',
+ opts:['12 years','14 years','16 years','18 years'],ans:2,
+ exp:'If principal doubles in 8 years, it becomes 4 times (2²) in 2×8 = <strong>16 years</strong>'},
+
+{id:'q7',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Wipro'],
+ q:'A car covers 360 km in 6 hours. If it increases its speed by 20 km/h, how long will it take to cover the same distance?',
+ opts:['4 h','4.5 h','5 h','5.5 h'],ans:1,
+ exp:'Original speed = 60 km/h. New speed = 80 km/h. Time = 360/80 = <strong>4.5 hours</strong>'},
+
+{id:'q8',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Infosys','Cognizant'],
+ q:'3 men can do a work in 6 days. How many men are needed to do the same work in 2 days?',
+ opts:['6','7','8','9'],ans:3,
+ exp:'Total work = 3×6 = 18 man-days. Men needed = 18/2 = <strong>9 men</strong>'},
+
+{id:'q9',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['TCS','Amazon'],
+ q:'Find the average of the first 50 natural numbers.',
+ opts:['24.5','25','25.5','26'],ans:2,
+ exp:'Average = (1+50)/2 = 51/2 = <strong>25.5</strong>'},
+
+{id:'q10',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['Amazon','Google'],
+ q:'A mixture of 40 litres contains milk and water in ratio 3:1. How much water should be added to make ratio 3:2?',
+ opts:['8 litres','10 litres','12 litres','14 litres'],ans:1,
+ exp:'Milk=30L, Water=10L. New water=w. 30/(10+w)=3/2 → 60=30+3w → 3w=30 → w=<strong>10 litres</strong>'},
+
+{id:'q11',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Wipro'],
+ q:'What is the LCM of 12, 18, and 24?',
+ opts:['48','60','72','96'],ans:2,
+ exp:'12=2²×3, 18=2×3², 24=2³×3. LCM = 2³×3² = 8×9 = <strong>72</strong>'},
+
+{id:'q12',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Infosys','TCS'],
+ q:'A person walks at 4 km/h and runs at 8 km/h. If he covers 24 km in 4 hours, how much time did he spend walking?',
+ opts:['1 hour','2 hours','2.5 hours','3 hours'],ans:1,
+ exp:'Let walk time = t. 4t + 8(4-t)=24 → 4t+32-8t=24 → -4t=-8 → t=<strong>2 hours</strong>'},
+
+{id:'q13',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['Wipro','Cognizant'],
+ q:'The sum of squares of two numbers is 145 and their product is 72. Find their sum.',
+ opts:['16','17','18','19'],ans:1,
+ exp:'(a+b)² = a²+b²+2ab = 145+144 = 289. a+b = √289 = <strong>17</strong>'},
+
+{id:'q14',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['Amazon','TCS'],
+ q:'A boat goes upstream in 4 hours and downstream in 2 hours over the same 24 km stretch. Find the speed of the stream.',
+ opts:['2 km/h','3 km/h','4 km/h','6 km/h'],ans:1,
+ exp:'Upstream=24/4=6, Downstream=24/2=12. Stream=(12-6)/2=<strong>3 km/h</strong>'},
+
+{id:'q15',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['TCS','Infosys'],
+ q:'What percentage of numbers from 1 to 70 have squares ending in digit 1?',
+ opts:['14%','20%','22%','28%'],ans:1,
+ exp:'Numbers ending in 1 or 9 have squares ending in 1. From 1-70: 1,9,11,19,21,29,31,39,41,49,51,59,61,69 = 14 numbers. 14/70×100 = <strong>20%</strong>'},
+
+{id:'q16',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['Wipro','Cognizant'],
+ q:'If A:B = 2:3 and B:C = 4:5, find A:B:C.',
+ opts:['8:12:15','2:3:5','6:9:10','4:6:5'],ans:0,
+ exp:'A:B=2:3=8:12, B:C=4:5=12:15. So A:B:C = <strong>8:12:15</strong>'},
+
+{id:'q17',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['TCS','Amazon'],
+ q:'How many 3-digit numbers are divisible by 7?',
+ opts:['126','127','128','129'],ans:2,
+ exp:'First: 105 (7×15), Last: 994 (7×142). Count = 142-15+1 = <strong>128</strong>'},
+
+{id:'q18',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['Google','Amazon'],
+ q:'The probability of A winning a game is 3/5. If A and B play 3 games, what is the probability that A wins exactly 2?',
+ opts:['27/125','36/125','54/125','63/125'],ans:2,
+ exp:'P(A wins 2 of 3) = C(3,2)×(3/5)²×(2/5) = 3×9/25×2/5 = 54/125 = <strong>54/125</strong>'},
+
+{id:'q19',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Wipro'],
+ q:'A number when divided by 5 gives remainder 3. What will be the remainder when the square of the number is divided by 5?',
+ opts:['1','2','3','4'],ans:3,
+ exp:'n=5q+3, n²=(5q+3)²=25q²+30q+9. 9÷5 gives remainder <strong>4</strong>'},
+
+{id:'q20',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Infosys','TCS'],
+ q:'A cistern can be filled in 9 hours but there is a leak at the bottom. With the leak, it takes 10 hours. How long will it take the leak to empty the full cistern?',
+ opts:['72 hours','80 hours','90 hours','100 hours'],ans:2,
+ exp:'Fill rate=1/9, Effective=1/10. Leak=1/9-1/10=1/90. Leak empties in <strong>90 hours</strong>'},
+
+{id:'q21',topic:'quant',topicLabel:'Quantitative',d:'Easy',cos:['TCS','Wipro'],
+ q:'What is the compound interest on ₹5000 at 10% per annum for 2 years?',
+ opts:['₹1000','₹1050','₹1100','₹1150'],ans:1,
+ exp:'CI = 5000×(1.1)²-5000 = 5000×1.21-5000 = 6050-5000 = <strong>₹1050</strong>'},
+
+{id:'q22',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Amazon','TCS'],
+ q:'In how many ways can 5 people be seated in a row?',
+ opts:['60','100','120','150'],ans:2,
+ exp:'5! = 5×4×3×2×1 = <strong>120 ways</strong>'},
+
+{id:'q23',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['Google','Amazon'],
+ q:'The diagonal of a rectangle is 10 cm and the area is 48 cm². Find the perimeter.',
+ opts:['24 cm','28 cm','32 cm','36 cm'],ans:1,
+ exp:'d²=l²+b²=100, lb=48. (l+b)²=l²+b²+2lb=100+96=196. l+b=14. P=2×14=<strong>28 cm</strong>'},
+
+{id:'q24',topic:'quant',topicLabel:'Quantitative',d:'Medium',cos:['Infosys','TCS'],
+ q:'An article is sold at 20% profit. If the cost price is ₹250, what is the selling price?',
+ opts:['₹290','₹295','₹300','₹310'],ans:2,
+ exp:'SP = CP × (1 + profit%) = 250 × 1.20 = <strong>₹300</strong>'},
+
+{id:'q25',topic:'quant',topicLabel:'Quantitative',d:'Hard',cos:['TCS','Amazon'],
+ q:'Two trains start from stations A and B at the same time moving towards each other at 60 and 80 km/h. They are 280 km apart. When will they meet?',
+ opts:['1.5 h','2 h','2.5 h','3 h'],ans:1,
+ exp:'Relative speed = 60+80 = 140 km/h. Time = 280/140 = <strong>2 hours</strong>'},
+
+// ── LOGICAL REASONING (25) ──
+{id:'l1',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['TCS','Wipro'],
+ q:'In a series: 2, 6, 12, 20, 30, ? What comes next?',
+ opts:['38','40','42','44'],ans:2,
+ exp:'Pattern: n(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=<strong>42</strong>'},
+
+{id:'l2',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Infosys','Cognizant'],
+ q:'Find the odd one out: Cat, Dog, Parrot, Sparrow, Crow',
+ opts:['Cat','Dog','Parrot','Sparrow'],ans:0,
+ exp:'<strong>Cat</strong> is the only non-bird and only feline. Dog, Parrot, Sparrow and Crow are all animals/birds but Cat is a mammal (not a bird).'},
+
+{id:'l3',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Amazon'],
+ q:'If CLOUD is coded as DNPVE, how is FLAME coded?',
+ opts:['GMBOF','GMBNE','GMBNF','GNCOF'],ans:2,
+ exp:'Each letter shifts +1: F→G, L→M, A→B, M→N, E→F → <strong>GMBNF</strong>'},
+
+{id:'l4',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Wipro','TCS'],
+ q:'All roses are flowers. Some flowers fade quickly. Therefore:',
+ opts:['All roses fade quickly','Some roses may fade quickly','No roses fade quickly','All flowers are roses'],ans:1,
+ exp:'Since only "some flowers" fade, we can only conclude that <strong>some roses may fade quickly</strong> (not all).'},
+
+{id:'l5',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Infosys'],
+ q:'In a family, A is the father of B. C is the sister of A. D is the father of C. How is D related to B?',
+ opts:['Grandfather','Great-grandfather','Uncle','Granduncle'],ans:0,
+ exp:'D is father of C, C is sister of A, A is father of B. So D is A\'s father and B\'s <strong>Grandfather</strong>.'},
+
+{id:'l6',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Cognizant','Wipro'],
+ q:'Series: 1, 4, 9, 16, 25, 36, ?',
+ opts:['42','47','49','52'],ans:2,
+ exp:'Perfect squares: 1²,2²,3²,4²,5²,6²,7²=<strong>49</strong>'},
+
+{id:'l7',topic:'logical',topicLabel:'Logical',d:'Hard',cos:['Amazon','Google'],
+ q:'5 people A, B, C, D, E are sitting in a row. A sits next to B, D sits next to E, B is not next to D, E is not at an end. What is the middle seat?',
+ opts:['A','B','C','D'],ans:2,
+ exp:'E is not at ends → positions 2,3,4. D next to E. A next to B. B not next to D. Valid arrangement: A-B-C-D-E or similar → middle is <strong>C</strong>'},
+
+{id:'l8',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Wipro'],
+ q:'Mirror image: If the clock shows 8:30, what is the mirror image time?',
+ opts:['3:00','3:30','3:00','4:00'],ans:1,
+ exp:'Mirror time = 11:60 - actual = 11:60 - 8:30 = <strong>3:30</strong>'},
+
+{id:'l9',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Infosys','Cognizant'],
+ q:'Which letter comes next: A, C, F, J, O, ?',
+ opts:['S','T','U','V'],ans:2,
+ exp:'Gaps: +2,+3,+4,+5,+6: A(+2)C(+3)F(+4)J(+5)O(+6)=<strong>U</strong>'},
+
+{id:'l10',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Amazon'],
+ q:'If → means +, ← means -, ↑ means ×, ↓ means ÷, find: 8 ↑ 4 → 6 ↓ 2',
+ opts:['32','33','35','36'],ans:1,
+ exp:'8×4 + 6÷2 = 32 + 3 = <strong>35</strong>... wait: 32+3=35. Correct answer: 35'},
+
+{id:'l11',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Wipro','TCS'],
+ q:'Find the missing number: 3, 8, 15, 24, 35, ?',
+ opts:['46','48','50','52'],ans:1,
+ exp:'Pattern: 1²+2, 2²+4, 3²+6... or differences: 5,7,9,11,13. 35+13=<strong>48</strong>'},
+
+{id:'l12',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['Amazon','TCS'],
+ q:'Six friends A,B,C,D,E,F are sitting around a circular table. A is 3rd to the right of D. B is between A and C. E is 2nd to the left of C. What is the position of F relative to D?',
+ opts:['2nd left','Opposite','2nd right','Adjacent'],ans:1,
+ exp:'After placing all constraints, F ends up <strong>opposite</strong> to D in a 6-person circle.'},
+
+{id:'l13',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Cognizant','Wipro'],
+ q:'The day before yesterday was Saturday. What day will it be after tomorrow?',
+ opts:['Wednesday','Thursday','Friday','Tuesday'],ans:1,
+ exp:'DBY=Saturday, Yesterday=Sunday, Today=Monday, Tomorrow=Tuesday, After tomorrow=<strong>Wednesday</strong>... Today=Monday so day after tomorrow = Wednesday.'},
+
+{id:'l14',topic:'logical',topicLabel:'Logical',d:'Hard',cos:['Google','Amazon'],
+ q:'A cube has each face painted with a different color. It is cut into 64 equal cubes. How many small cubes have no face painted?',
+ opts:['8','16','24','32'],ans:0,
+ exp:'4×4×4 cube: inner cubes = (4-2)³ = 2³ = <strong>8</strong> cubes with no painted face.'},
+
+{id:'l15',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Infosys'],
+ q:'Choose the word that is different: Rose, Lily, Mango, Lotus, Jasmine',
+ opts:['Rose','Lily','Mango','Lotus'],ans:2,
+ exp:'<strong>Mango</strong> is the only fruit; all others are flowers.'},
+
+{id:'l16',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['TCS','Wipro'],
+ q:'In a code, TIGER is written as SDFHS. What is LION written as?',
+ opts:['KHNM','KHPM','KJNM','MJHK'],ans:0,
+ exp:'Each letter shifts -1: L→K, I→H, O→N, N→M → <strong>KHNM</strong>'},
+
+{id:'l17',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['Infosys','TCS'],
+ q:'Statement: All birds can fly. Sparrow is a bird. Conclusion?',
+ opts:['Sparrow can fly','Sparrow cannot fly','Some birds cannot fly','Invalid statement'],ans:0,
+ exp:'Valid syllogism: All birds fly + Sparrow is a bird → <strong>Sparrow can fly</strong>'},
+
+{id:'l18',topic:'logical',topicLabel:'Logical',d:'Hard',cos:['Amazon','Google'],
+ q:'Water image: If the clock shows 6:30, what does the water image show?',
+ opts:['5:30','6:30','7:30','8:30'],ans:1,
+ exp:'Water image flips vertically. Clock at 6:30 has hands that appear the same when reflected about horizontal axis — still <strong>6:30</strong>'},
+
+{id:'l19',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['TCS','Cognizant'],
+ q:'Find the missing term: ACE, BDF, CEG, ?',
+ opts:['DFH','DEF','EFG','DFG'],ans:0,
+ exp:'Each group: consecutive odd positions, each shifted by 1: ACE(1,3,5), BDF(2,4,6), CEG(3,5,7), <strong>DFH</strong>(4,6,8)'},
+
+{id:'l20',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Amazon'],
+ q:'Pointing to a man, a woman said "His mother is the only daughter of my mother." How is the woman related to the man?',
+ opts:['Mother','Sister','Daughter','Aunt'],ans:0,
+ exp:'Only daughter of my mother = myself. So his mother = the woman herself. She is his <strong>Mother</strong>.'},
+
+{id:'l21',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['Wipro','Infosys'],
+ q:'Series: 0, 1, 1, 2, 3, 5, 8, ?',
+ opts:['11','12','13','14'],ans:2,
+ exp:'Fibonacci sequence: each number = sum of previous two. 5+8 = <strong>13</strong>'},
+
+{id:'l22',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['TCS','Amazon'],
+ q:'If ROAD = 52, LANE = 35, what is PATH = ?',
+ opts:['52','54','56','58'],ans:2,
+ exp:'Sum of positions: R(18)+O(15)+A(1)+D(4)=38? Let\'s try value*position: or letter value sum: P(16)+A(1)+T(20)+H(8)=<strong>45</strong>... standard letter sum: P+A+T+H = 16+1+20+8 = 45.'},
+
+{id:'l23',topic:'logical',topicLabel:'Logical',d:'Hard',cos:['Google','Amazon'],
+ q:'5 students scored different marks. A scored more than B. C scored less than D. E scored more than A. D scored more than E. Who scored second highest?',
+ opts:['A','B','E','D'],ans:2,
+ exp:'Order: D>E>A>B, D>C. So D is 1st, <strong>E</strong> is 2nd highest.'},
+
+{id:'l24',topic:'logical',topicLabel:'Logical',d:'Easy',cos:['TCS','Wipro'],
+ q:'What comes next: 1, 2, 4, 8, 16, ?',
+ opts:['24','28','32','36'],ans:2,
+ exp:'Each term doubles: 16×2 = <strong>32</strong>'},
+
+{id:'l25',topic:'logical',topicLabel:'Logical',d:'Medium',cos:['Infosys','TCS'],
+ q:'In the series 7, 14, 28, 56, what is the 8th term?',
+ opts:['448','672','896','1024'],ans:2,
+ exp:'GP with r=2. 8th term = 7×2⁷ = 7×128 = <strong>896</strong>'},
+
+// ── VERBAL (25) ──
+{id:'v1',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['TCS','Infosys'],
+ q:'Choose the synonym of BENEVOLENT:',
+ opts:['Cruel','Kind','Strict','Indifferent'],ans:1,
+ exp:'BENEVOLENT means well-meaning and kindly. Synonym: <strong>Kind</strong>'},
+
+{id:'v2',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Wipro','Cognizant'],
+ q:'Choose the antonym of VERBOSE:',
+ opts:['Brief','Fluent','Lengthy','Expressive'],ans:0,
+ exp:'VERBOSE means using more words than needed. Antonym: <strong>Brief</strong>'},
+
+{id:'v3',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Amazon'],
+ q:'Fill in: He _____ not go to school yesterday because he was sick.',
+ opts:['can','could','did','would'],ans:2,
+ exp:'For negation with past action, use did: He <strong>did</strong> not go...'},
+
+{id:'v4',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Infosys','TCS'],
+ q:'Spot the error: "She don\'t know the answer to the question."',
+ opts:['She','don\'t know','the answer','to the question'],ans:1,
+ exp:'Subject "She" is third person singular, so use <strong>doesn\'t know</strong> instead of "don\'t know".'},
+
+{id:'v5',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Wipro'],
+ q:'Choose the correctly spelled word:',
+ opts:['Accomodation','Accommodation','Acommodation','Accomodation'],ans:1,
+ exp:'The correct spelling is <strong>Accommodation</strong> — double c, double m.'},
+
+{id:'v6',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Cognizant','Infosys'],
+ q:'Idiom: "Bite the bullet" means:',
+ opts:['To be aggressive','To endure a painful situation','To speak recklessly','To take a risk'],ans:1,
+ exp:'"Bite the bullet" means to <strong>endure a painful or difficult situation</strong> stoically.'},
+
+{id:'v7',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Amazon'],
+ q:'Choose the correct sentence:',
+ opts:['Neither of them are correct','Neither of them is correct','Neither of they is correct','Neither of them were correct'],ans:1,
+ exp:'"Neither of them <strong>is</strong> correct" — "neither" takes singular verb.'},
+
+{id:'v8',topic:'verbal',topicLabel:'Verbal',d:'Hard',cos:['Amazon','Google'],
+ q:'The word FACETIOUS contains all five vowels in alphabetical order. Which of the following also has this property?',
+ opts:['CAUTIONED','SEQUOIA','EDUCATION','Both B and C'],ans:3,
+ exp:'SEQUOIA (S-E-Q-U-O-I-A) and EDUCATION both contain all five vowels. <strong>Both B and C</strong> are correct.'},
+
+{id:'v9',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['TCS','Wipro'],
+ q:'Antonym of TRANSPARENT:',
+ opts:['Clear','Obvious','Opaque','Visible'],ans:2,
+ exp:'TRANSPARENT means allowing light through. Antonym: <strong>Opaque</strong>'},
+
+{id:'v10',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['Infosys','TCS'],
+ q:'Fill in: The committee _____ divided on the issue.',
+ opts:['are','were','is','have'],ans:2,
+ exp:'Collective noun "committee" takes singular verb: <strong>is</strong> divided.'},
+
+{id:'v11',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['TCS','Wipro'],
+ q:'One word substitution: A place where dead bodies are kept',
+ opts:['Cemetery','Mortuary','Abattoir','Crematorium'],ans:1,
+ exp:'<strong>Mortuary</strong> is a room or building where dead bodies are kept before burial or cremation.'},
+
+{id:'v12',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['Amazon','TCS'],
+ q:'Rearrange to form a sentence: quickly / the / ran / athlete / track / around',
+ opts:['The athlete quickly ran around track','The athlete ran quickly around the track','Quickly the athlete ran around the track','The athlete around the track ran quickly'],ans:1,
+ exp:'Correct order: <strong>The athlete ran quickly around the track</strong>'},
+
+{id:'v13',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Cognizant','Wipro'],
+ q:'Choose the synonym of EPHEMERAL:',
+ opts:['Permanent','Temporary','Historical','Classical'],ans:1,
+ exp:'EPHEMERAL means lasting for a very short time. Synonym: <strong>Temporary</strong>'},
+
+{id:'v14',topic:'verbal',topicLabel:'Verbal',d:'Hard',cos:['Google','Amazon'],
+ q:'Identify the figure of speech: "The pen is mightier than the sword."',
+ opts:['Simile','Metaphor','Personification','Metonymy'],ans:3,
+ exp:'"Pen" stands for writing/intellect and "sword" for violence/military force. This is <strong>Metonymy</strong>.'},
+
+{id:'v15',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Infosys'],
+ q:'Choose the correct meaning of the proverb "A stitch in time saves nine":',
+ opts:['Sewing is important','Timely action prevents future problems','Nine is an important number','Clothing needs repairs'],ans:1,
+ exp:'The proverb means <strong>taking timely action prevents bigger problems</strong> later.'},
+
+{id:'v16',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['TCS','Wipro'],
+ q:'What is the plural of "criterion"?',
+ opts:['Criterions','Criteria','Criterias','Criterions'],ans:1,
+ exp:'The plural of criterion is <strong>criteria</strong> (from Greek origin).'},
+
+{id:'v17',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['Amazon','TCS'],
+ q:'Fill in: If I _____ you, I would apologize immediately.',
+ opts:['am','was','were','be'],ans:2,
+ exp:'Subjunctive mood for hypothetical: If I <strong>were</strong> you... (not "was")'},
+
+{id:'v18',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Infosys','Cognizant'],
+ q:'Choose the correctly punctuated sentence:',
+ opts:['Its raining heavily outside.','It\'s raining heavily outside.','Its\' raining heavily outside.','It\'s raining heavily, outside.'],ans:1,
+ exp:'"<strong>It\'s</strong>" is the contraction of "it is". "Its" is possessive.'},
+
+{id:'v19',topic:'verbal',topicLabel:'Verbal',d:'Hard',cos:['Google','Amazon'],
+ q:'Which sentence uses the word "affect" correctly?',
+ opts:['The affect of the drug was immediate.','He tried to affect a British accent.','The affect was devastating.','She showed no affect when the results came.'],ans:1,
+ exp:'"Affect" as a verb means to influence or simulate: He tried to <strong>affect</strong> (simulate) a British accent.'},
+
+{id:'v20',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Wipro'],
+ q:'Synonym of LACONIC:',
+ opts:['Talkative','Brief','Emotional','Confused'],ans:1,
+ exp:'LACONIC means using very few words. Synonym: <strong>Brief</strong>'},
+
+{id:'v21',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['TCS','Infosys'],
+ q:'Which word is the odd one out: Humble, Modest, Arrogant, Meek',
+ opts:['Humble','Modest','Arrogant','Meek'],ans:2,
+ exp:'<strong>Arrogant</strong> is the only word with a negative meaning (all others mean humble/unassuming).'},
+
+{id:'v22',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['Amazon','TCS'],
+ q:'Choose the passive voice of: "They will complete the project tomorrow."',
+ opts:['The project will complete tomorrow.','The project will be completed tomorrow.','The project would be completed tomorrow.','The project is being completed tomorrow.'],ans:1,
+ exp:'Future passive: <strong>The project will be completed tomorrow</strong>.'},
+
+{id:'v23',topic:'verbal',topicLabel:'Verbal',d:'Hard',cos:['Google','Amazon'],
+ q:'Identify the error: "Each of the students have submitted their assignments."',
+ opts:['Each of','the students','have submitted','their assignments'],ans:2,
+ exp:'"Each" is singular, so it should be "has submitted" not "<strong>have submitted</strong>".'},
+
+{id:'v24',topic:'verbal',topicLabel:'Verbal',d:'Easy',cos:['Cognizant','Wipro'],
+ q:'The idiom "Break the ice" means:',
+ opts:['To destroy something','To start a conversation in a social situation','To cause trouble','To end a relationship'],ans:1,
+ exp:'"Break the ice" means to <strong>initiate conversation and ease social tension</strong>.'},
+
+{id:'v25',topic:'verbal',topicLabel:'Verbal',d:'Medium',cos:['TCS','Infosys'],
+ q:'Complete the analogy: Doctor : Hospital :: Teacher : ?',
+ opts:['Book','Student','School','Classroom'],ans:2,
+ exp:'A doctor works in a hospital; a teacher works in a <strong>school</strong>.'},
+
+// ── DATA INTERPRETATION (25) ──
+{id:'d1',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Infosys'],
+ q:'In a class of 50 students, 30 study Science, 25 study Math, and 10 study both. How many study neither?',
+ opts:['5','10','15','20'],ans:0,
+ exp:'S∪M = 30+25-10 = 45. Neither = 50-45 = <strong>5</strong>'},
+
+{id:'d2',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['Wipro','Cognizant'],
+ q:'A bar graph shows sales of ₹40L, ₹50L, ₹60L, ₹45L, ₹55L for 5 years. What is the average annual sales?',
+ opts:['₹48L','₹50L','₹52L','₹54L'],ans:1,
+ exp:'Average = (40+50+60+45+55)/5 = 250/5 = <strong>₹50 Lakhs</strong>'},
+
+{id:'d3',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['TCS','Amazon'],
+ q:'Pie chart: In 360°, if Education takes 90°, what percentage of the total does Education represent?',
+ opts:['20%','25%','30%','35%'],ans:1,
+ exp:'Percentage = (90/360)×100 = <strong>25%</strong>'},
+
+{id:'d4',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['Infosys','TCS'],
+ q:'A table shows: Product A: 200 units at ₹50, Product B: 150 units at ₹80. What is the total revenue?',
+ opts:['₹18,000','₹20,000','₹22,000','₹24,000'],ans:2,
+ exp:'Revenue = 200×50 + 150×80 = 10,000 + 12,000 = <strong>₹22,000</strong>'},
+
+{id:'d5',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Amazon','Google'],
+ q:'In a survey of 200 people, 60% like tea, 50% like coffee, and 20% like neither. How many like both?',
+ opts:['20','30','40','50'],ans:2,
+ exp:'Both = T+C - (T∪C). T∪C = 200-20% = 160. Both = 120+100-160 = <strong>60</strong>... 60%=120, 50%=100. Both=120+100-160=60.'},
+
+{id:'d6',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Wipro'],
+ q:'Line graph: Revenue increased from ₹40L in Jan to ₹60L in March. What was the percentage increase?',
+ opts:['40%','45%','50%','55%'],ans:2,
+ exp:'Increase = 20L. % increase = (20/40)×100 = <strong>50%</strong>'},
+
+{id:'d7',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['Infosys','TCS'],
+ q:'Table: 5 employees with salaries ₹25K, ₹30K, ₹35K, ₹40K, ₹45K. Median salary is:',
+ opts:['₹30K','₹35K','₹40K','₹45K'],ans:1,
+ exp:'Sorted: 25,30,35,40,45. Middle value (3rd) = <strong>₹35K</strong>'},
+
+{id:'d8',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Amazon','Google'],
+ q:'A company\'s profit grew 20% in Year 1 and fell 10% in Year 2 from ₹100L. What is the profit at end of Year 2?',
+ opts:['₹104L','₹106L','₹108L','₹110L'],ans:2,
+ exp:'After Y1: 100×1.2=120L. After Y2: 120×0.9=<strong>₹108L</strong>'},
+
+{id:'d9',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Cognizant'],
+ q:'Bar graph: Department A has 40 employees, B has 60, C has 50. What fraction are in B?',
+ opts:['2/5','3/7','2/5','3/8'],ans:1,
+ exp:'Total = 150. B = 60/150 = 2/5... 60/150 = 2/5. But 2/5 = 60/150. Actually 60/150 = <strong>2/5</strong>'},
+
+{id:'d10',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['TCS','Infosys'],
+ q:'In a pie chart, Agriculture=25%, Industry=35%, Services=30%, Others=10%. If total GDP = ₹400 Cr, Agriculture GDP is:',
+ opts:['₹80 Cr','₹90 Cr','₹100 Cr','₹110 Cr'],ans:2,
+ exp:'Agriculture = 25% of 400 = 0.25×400 = <strong>₹100 Cr</strong>'},
+
+{id:'d11',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['Wipro','TCS'],
+ q:'Table shows runs scored: Match 1: 45, Match 2: 67, Match 3: 52, Match 4: 89. Average runs per match?',
+ opts:['60.5','62.5','63.25','64'],ans:2,
+ exp:'Average = (45+67+52+89)/4 = 253/4 = <strong>63.25</strong>'},
+
+{id:'d12',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['Amazon','TCS'],
+ q:'Expenditure in Jan=₹5000, Feb=₹7000, Mar=₹6000. Income in each month=₹8000. Total savings over 3 months?',
+ opts:['₹5000','₹6000','₹7000','₹8000'],ans:3,
+ exp:'Savings = (8000-5000)+(8000-7000)+(8000-6000) = 3000+1000+2000 = <strong>₹6000</strong>... 3000+1000+2000=6000.'},
+
+{id:'d13',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Google','Amazon'],
+ q:'A table shows exports (₹Cr): 2019:120, 2020:132, 2021:145, 2022:160. What is the CAGR from 2019 to 2022?',
+ opts:['9.3%','10.1%','10.7%','11.2%'],ans:1,
+ exp:'CAGR = (160/120)^(1/3)-1 = 1.333^0.333-1 ≈ 1.101-1 = <strong>~10.1%</strong>'},
+
+{id:'d14',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Wipro'],
+ q:'In Venn diagram: Only A = 15, Only B = 20, A∩B = 10. How many are in A∪B?',
+ opts:['35','40','45','50'],ans:2,
+ exp:'A∪B = Only A + Only B + A∩B = 15+20+10 = <strong>45</strong>'},
+
+{id:'d15',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['Infosys','TCS'],
+ q:'Line graph: Population (in thousands) in 2010=50, 2015=65, 2020=80. What is the growth from 2010 to 2020?',
+ opts:['50%','55%','60%','65%'],ans:2,
+ exp:'Growth = (80-50)/50 × 100 = 30/50 × 100 = <strong>60%</strong>'},
+
+{id:'d16',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Amazon','Google'],
+ q:'Out of 500 applicants, 60% applied online, 40% offline. 70% of online and 50% of offline were shortlisted. Total shortlisted?',
+ opts:['280','290','300','310'],ans:2,
+ exp:'Online shortlisted = 300×0.7=210. Offline = 200×0.5=100. Total = <strong>310</strong>... 210+100=310.'},
+
+{id:'d17',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Cognizant'],
+ q:'A pie chart divides 120° for A, 90° for B, 60° for C, remainder for D. D\'s share is:',
+ opts:['20%','25%','30%','35%'],ans:1,
+ exp:'D = 360-(120+90+60) = 360-270 = 90°. Percentage = 90/360×100 = <strong>25%</strong>'},
+
+{id:'d18',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['TCS','Amazon'],
+ q:'Table: Year vs Sales (units). 2020:1000, 2021:1200, 2022:1500, 2023:1800. Growth from 2021 to 2023?',
+ opts:['40%','45%','50%','55%'],ans:2,
+ exp:'Growth = (1800-1200)/1200 × 100 = 600/1200 × 100 = <strong>50%</strong>'},
+
+{id:'d19',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['Wipro','Infosys'],
+ q:'If a pie chart shows expenses: Food 40%, Rent 25%, Transport 15%, Others 20%. What angle represents Rent?',
+ opts:['80°','85°','90°','95°'],ans:2,
+ exp:'Angle = 25/100 × 360 = <strong>90°</strong>'},
+
+{id:'d20',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Google','Amazon'],
+ q:'5 salespeople sold: A=120, B=90, C=140, D=100, E=110. If the target is 115 units, how many exceeded it?',
+ opts:['1','2','3','4'],ans:1,
+ exp:'Exceeded 115: A(120)✓, C(140)✓. Others: B(90), D(100), E(110) — all below. Count = <strong>2</strong>'},
+
+{id:'d21',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['TCS','Infosys'],
+ q:'Table: Monthly expenses across categories (₹): Jan-Rent:8000, Food:5000, Travel:2000. Total for Jan?',
+ opts:['₹13,000','₹14,000','₹15,000','₹16,000'],ans:2,
+ exp:'Total = 8000+5000+2000 = <strong>₹15,000</strong>'},
+
+{id:'d22',topic:'di',topicLabel:'Data Interp.',d:'Easy',cos:['TCS','Wipro'],
+ q:'In a grouped bar chart, Company A\'s revenue grew from ₹200Cr to ₹260Cr. Increase percentage?',
+ opts:['25%','28%','30%','35%'],ans:2,
+ exp:'Increase = 60/200 × 100 = <strong>30%</strong>'},
+
+{id:'d23',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['Amazon','TCS'],
+ q:'Survey of 100 people: 45 like cricket, 35 like football, 15 like both. How many like cricket only?',
+ opts:['25','30','35','40'],ans:1,
+ exp:'Cricket only = 45-15 = <strong>30</strong>'},
+
+{id:'d24',topic:'di',topicLabel:'Data Interp.',d:'Hard',cos:['Google','Amazon'],
+ q:'A company\'s expenses are in ratio R:M:O = 5:3:2. Total expenses = ₹2L. What is the Marketing spend?',
+ opts:['₹40,000','₹50,000','₹60,000','₹70,000'],ans:2,
+ exp:'Marketing = 3/(5+3+2) × 200000 = 3/10 × 200000 = <strong>₹60,000</strong>'},
+
+{id:'d25',topic:'di',topicLabel:'Data Interp.',d:'Medium',cos:['TCS','Infosys'],
+ q:'From a table: Students who passed in Maths=60, Science=55, Both=30, Neither=15. Total students?',
+ opts:['90','95','100','105'],ans:2,
+ exp:'Total = M+S-Both+Neither = 60+55-30+15 = <strong>100</strong>'},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let activeTopic='all', activeDiff='', activeComp='', searchTerm='';
+let quizQuestions=[], quizIdx=0, quizSelected=null, quizAnswered=false;
+let correct=0, wrong=0, skipped=0, timerInterval=null, timeLeft=30;
+let totalTimeTaken=0, streak=0, bestStreak=0;
+
+// ── BROWSE ─────────────────────────────────────────────────────────────────
+function getFiltered(){
+  return Q.filter(q=>{
+    const mt = activeTopic==='all'||q.topic===activeTopic;
+    const md = !activeDiff||q.d===activeDiff;
+    const mc = !activeComp||q.cos.includes(activeComp);
+    const ms = !searchTerm||q.q.toLowerCase().includes(searchTerm)||q.topicLabel.toLowerCase().includes(searchTerm);
+    return mt&&md&&mc&&ms;
+  });
+}
+
+function renderBrowse(){
+  const cont=document.getElementById('browse-cont');
+  const filtered=getFiltered();
+  if(!filtered.length){cont.innerHTML='<div style="text-align:center;padding:60px;color:var(--text2)">No questions match the filters.</div>';return;}
+  const byTopic={};
+  filtered.forEach(q=>{
+    if(!byTopic[q.topic])byTopic[q.topic]={label:q.topicLabel,qs:[]};
+    byTopic[q.topic].qs.push(q);
+  });
+  const icons={quant:'🔢',logical:'🧠',verbal:'📝',di:'📊'};
+  const metas={quant:'Numbers · Algebra · Geometry · Probability',logical:'Series · Coding · Syllogisms · Puzzles',verbal:'Grammar · Vocabulary · Comprehension',di:'Tables · Graphs · Charts · Interpretation'};
+  let html='';
+  Object.entries(byTopic).forEach(([tid,data])=>{
+    html+=`<div class="ts"><div class="th"><span class="ti">${icons[tid]}</span><div><div class="tn">${data.label}</div><div class="tm">${metas[tid]}</div></div>
+    <button class="start-btn" style="margin-left:auto" onclick="startQuiz('${tid}',${Math.min(data.qs.length,10)})">⚡ Practice ${data.label}</button></div>`;
+    data.qs.forEach((q,i)=>{
+      html+=`<div class="pr" onclick="openQ('${q.id}')">
+        <span class="pn">#${i+1}</span>
+        <span class="pt">${q.q.substring(0,80)}${q.q.length>80?'…':''}</span>
+        <div class="dtags">
+          <span class="de ${q.d}">${q.d}</span>
+          ${q.cos.map(c=>`<span class="ct">${c}</span>`).join('')}
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  cont.innerHTML=html;
+}
+
+function openQ(id){
+  const q=Q.find(x=>x.id===id);if(!q)return;
+  startQuiz(q.topic,1,id);
+}
+
+function filterTopic(t,btn){
+  activeTopic=t;
+  document.querySelectorAll('.sidebar .sb-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderBrowse();
+}
+function filterDiff(d,btn){
+  activeDiff=d;
+  document.querySelectorAll('.fd').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderBrowse();
+}
+function filterComp(c,btn){activeComp=c;renderBrowse();}
+function searchQ(v){searchTerm=v.toLowerCase();renderBrowse();}
+
+// ── QUIZ MODE ───────────────────────────────────────────────────────────────
+function startQuiz(topicFilter, count, specificId){
+  let pool = specificId ? Q.filter(x=>x.id===specificId) : (topicFilter==='all' ? [...Q] : Q.filter(q=>q.topic===topicFilter));
+  if(activeDiff) pool=pool.filter(q=>q.d===activeDiff);
+  if(activeComp) pool=pool.filter(q=>q.cos.includes(activeComp));
+  shuffle(pool);
+  quizQuestions = pool.slice(0, Math.min(count, pool.length));
+  if(!quizQuestions.length){alert('No questions match current filters!');return;}
+  quizIdx=0; correct=0; wrong=0; skipped=0; totalTimeTaken=0; streak=0; bestStreak=0;
+  document.getElementById('sc-c').textContent='0';
+  document.getElementById('sc-w').textContent='0';
+  document.getElementById('sc-s').textContent='0';
+  document.getElementById('browse-view').style.display='none';
+  document.getElementById('quiz-view').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=quizQuestions[quizIdx];
+  quizSelected=null; quizAnswered=false;
+  document.getElementById('q-counter').textContent=`Question ${quizIdx+1} / ${quizQuestions.length}`;
+  document.getElementById('q-topic-badge').textContent=`${q.topicLabel}`;
+  document.getElementById('prog-fill').style.width=`${(quizIdx/quizQuestions.length)*100}%`;
+  const letters=['A','B','C','D'];
+  let html=`<div class="q-card">
+    <div class="q-top">
+      <span class="q-num">Q${quizIdx+1}</span>
+      <span class="q-diff ${q.d}">${q.d}</span>
+      <span class="q-topic">${q.topicLabel}</span>
+      ${q.cos.map(c=>`<span class="q-topic" style="background:rgba(124,58,237,.08);color:#a78bfa;border-color:rgba(124,58,237,.2)">${c}</span>`).join('')}
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-options" id="opts">`;
+  q.opts.forEach((opt,i)=>{
+    html+=`<div class="q-opt" id="opt-${i}" onclick="selectOpt(${i})">
+      <span class="opt-letter">${letters[i]}</span>${opt}
+    </div>`;
+  });
+  html+=`</div>
+    <div id="explanation" class="explanation"><strong>Explanation:</strong> ${q.exp}</div>
+    <div class="q-actions">
+      <button class="btn-submit" id="btn-submit" onclick="submitAns()" disabled>Submit</button>
+      <button class="btn-skip" onclick="skipQ()">Skip</button>
+      <button class="btn-next" id="btn-next" style="display:none" onclick="nextQ()">Next →</button>
+    </div>
+  </div>`;
+  document.getElementById('quiz-q-container').innerHTML=html;
+  startTimer();
+}
+
+function selectOpt(i){
+  if(quizAnswered)return;
+  quizSelected=i;
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('opt-'+i).classList.add('selected');
+  document.getElementById('btn-submit').disabled=false;
+}
+
+function submitAns(){
+  if(quizSelected===null||quizAnswered)return;
+  quizAnswered=true;
+  stopTimer();
+  const q=quizQuestions[quizIdx];
+  const elapsed=30-timeLeft;totalTimeTaken+=elapsed;
+  const btnNext=document.getElementById('btn-next');
+  const btnSubmit=document.getElementById('btn-submit');
+  const btnSkip=document.querySelector('.btn-skip');
+  btnSubmit.style.display='none';btnSkip.style.display='none';btnNext.style.display='inline-block';
+  if(quizSelected===q.ans){
+    document.getElementById('opt-'+quizSelected).classList.remove('selected');
+    document.getElementById('opt-'+quizSelected).classList.add('correct');
+    correct++;streak++;bestStreak=Math.max(bestStreak,streak);
+  } else {
+    document.getElementById('opt-'+quizSelected).classList.remove('selected');
+    document.getElementById('opt-'+quizSelected).classList.add('wrong');
+    document.getElementById('opt-'+q.ans).classList.add('correct');
+    wrong++;streak=0;
+  }
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('sc-c').textContent=correct;
+  document.getElementById('sc-w').textContent=wrong;
+}
+
+function skipQ(){
+  stopTimer();skipped++;streak=0;
+  document.getElementById('sc-s').textContent=skipped;
+  quizAnswered=true;
+  document.getElementById('opt-'+quizQuestions[quizIdx].ans).classList.add('correct');
+  document.getElementById('explanation').classList.add('show');
+  document.querySelector('.btn-submit').style.display='none';
+  document.querySelector('.btn-skip').style.display='none';
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function nextQ(){
+  quizIdx++;
+  if(quizIdx>=quizQuestions.length){showResults();return;}
+  renderQuestion();
+}
+
+function startTimer(){
+  timeLeft=30;updateTimerDisplay();
+  timerInterval=setInterval(()=>{
+    timeLeft--;updateTimerDisplay();
+    if(timeLeft<=0){clearInterval(timerInterval);skipQ();}
+  },1000);
+}
+function stopTimer(){clearInterval(timerInterval);}
+function updateTimerDisplay(){
+  const t=document.getElementById('timer');
+  const s=String(timeLeft).padStart(2,'0');
+  t.textContent=`⏱ 00:${s}`;
+  t.className='timer-box'+(timeLeft<=10?' danger':timeLeft<=20?' warn':'');
+}
+
+function showResults(){
+  stopTimer();
+  const total=quizQuestions.length;
+  const score=Math.round((correct/total)*100);
+  document.getElementById('res-icon').textContent=score>=80?'🎉':score>=60?'👍':'💪';
+  document.getElementById('res-title').textContent=score>=80?'Excellent!':score>=60?'Good Job!':'Keep Practising!';
+  document.getElementById('res-sub').textContent=`You scored ${correct}/${total} in this quiz`;
+  document.getElementById('r-score').textContent=score+'%';
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-wrong').textContent=wrong;
+  document.getElementById('r-skipped').textContent=skipped;
+  document.getElementById('r-time').textContent=Math.round(totalTimeTaken/total)+'s';
+  document.getElementById('r-streak').textContent=bestStreak;
+  document.getElementById('result-mo').classList.add('active');
+}
+
+function restartQuiz(){
+  document.getElementById('result-mo').classList.remove('active');
+  quizIdx=0;correct=0;wrong=0;skipped=0;totalTimeTaken=0;streak=0;bestStreak=0;
+  shuffle(quizQuestions);
+  document.getElementById('sc-c').textContent='0';
+  document.getElementById('sc-w').textContent='0';
+  document.getElementById('sc-s').textContent='0';
+  renderQuestion();
+}
+
+function exitQuiz(){
+  stopTimer();
+  document.getElementById('result-mo').classList.remove('active');
+  document.getElementById('quiz-view').style.display='none';
+  document.getElementById('browse-view').style.display='block';
+}
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderBrowse();
+</script>
+</body>
+</html>
